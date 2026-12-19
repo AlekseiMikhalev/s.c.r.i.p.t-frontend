@@ -1,0 +1,1656 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>S.C.R.I.P.T. Learner Studio — User flows</title>
+    <style>
+      :root {
+        --bg: #fbfaf7;
+        --surface: #ffffff;
+        --ink: #1f1b16;
+        --ink-2: #5b5349;
+        --ink-3: #8a8177;
+        --line: #ebe6de;
+        --accent: #a9773b;
+        --accent-soft: #f6ecdd;
+        --get: #2f6f4f;
+        --get-bg: #e6f2ea;
+        --post: #2f5b8f;
+        --post-bg: #e5eef8;
+        --put: #7a5a1c;
+        --put-bg: #f6eedb;
+        --patch: #6b4c8a;
+        --patch-bg: #efe8f6;
+        --delete: #9a3b32;
+        --delete-bg: #f8e6e3;
+        --radius: 14px;
+        --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+        --sans: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 24px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 15px/1.6 var(--sans);
+      }
+      a {
+        color: inherit;
+      }
+      code,
+      .mono {
+        font-family: var(--mono);
+        font-size: 0.86em;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        line-height: 1.25;
+        margin: 0;
+        letter-spacing: -0.01em;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        max-width: 1440px;
+        margin: 0 auto;
+      }
+      nav.toc {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        padding: 32px 20px 32px 28px;
+        border-right: 1px solid var(--line);
+      }
+      .brand {
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+      .brand small {
+        display: block;
+        color: var(--ink-3);
+        font-weight: 400;
+        letter-spacing: 0;
+      }
+      .toc ol {
+        list-style: none;
+        margin: 24px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 2px;
+      }
+      .toc a {
+        display: block;
+        padding: 6px 10px;
+        border-radius: 8px;
+        color: var(--ink-2);
+        text-decoration: none;
+        font-size: 14px;
+      }
+      .toc a:hover {
+        background: var(--accent-soft);
+        color: var(--ink);
+      }
+      .toc .group {
+        margin: 18px 0 4px 10px;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink-3);
+      }
+
+      .toggle {
+        margin-top: 28px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+      .toggle label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .toggle p {
+        margin: 6px 0 0;
+        font-size: 12px;
+        color: var(--ink-3);
+        line-height: 1.4;
+      }
+      .switch {
+        appearance: none;
+        width: 38px;
+        height: 22px;
+        border-radius: 22px;
+        background: var(--line);
+        position: relative;
+        cursor: pointer;
+        flex: none;
+        transition: background 0.15s;
+      }
+      .switch::after {
+        content: '';
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+        transition: transform 0.15s;
+      }
+      .switch:checked {
+        background: var(--accent);
+      }
+      .switch:checked::after {
+        transform: translateX(16px);
+      }
+      .switch:focus-visible,
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      main {
+        padding: 48px 56px 96px;
+        min-width: 0;
+      }
+      section {
+        margin-bottom: 72px;
+      }
+      .eyebrow {
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+      .hero h1 {
+        font-size: 40px;
+        margin: 8px 0 12px;
+      }
+      .lead {
+        color: var(--ink-2);
+        font-size: 17px;
+        max-width: 72ch;
+        margin: 0;
+      }
+      .section-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      .section-head h2 {
+        font-size: 26px;
+      }
+      .muted {
+        color: var(--ink-3);
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .stat {
+        padding: 16px 18px;
+      }
+      .stat strong {
+        display: block;
+        font-size: 26px;
+      }
+      .stat span {
+        color: var(--ink-3);
+        font-size: 13px;
+      }
+
+      /* App map */
+      .map {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .lane {
+        padding: 16px;
+      }
+      .lane h3 {
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .lane .rule {
+        margin: 4px 0 12px;
+        font-size: 12.5px;
+        color: var(--ink-3);
+        line-height: 1.45;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex: none;
+      }
+      .route {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 7px 10px;
+        margin-top: 6px;
+        border-radius: 8px;
+        background: var(--bg);
+        font-size: 13px;
+      }
+      .route code {
+        color: var(--ink-2);
+      }
+      .route span {
+        white-space: nowrap;
+      }
+      .route code {
+        text-align: right;
+        word-break: break-all;
+      }
+      .lane.public .dot {
+        background: #8a8177;
+      }
+      .lane.session .dot {
+        background: #c99a4b;
+      }
+      .lane.app .dot {
+        background: #2f6f4f;
+      }
+      .lane.immersive .dot {
+        background: #2f5b8f;
+      }
+
+      /* Flows */
+      .flow {
+        padding: 28px;
+        margin-bottom: 20px;
+      }
+      .flow-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 24px;
+        align-items: start;
+      }
+      .flow-head h3 {
+        font-size: 20px;
+      }
+      .flow-id {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--accent);
+        background: var(--accent-soft);
+        padding: 2px 8px;
+        border-radius: 6px;
+        margin-right: 8px;
+        vertical-align: 3px;
+      }
+      .goal {
+        color: var(--ink-2);
+        margin: 6px 0 0;
+        max-width: 80ch;
+      }
+      .metric {
+        font-size: 12.5px;
+        color: var(--ink-3);
+        text-align: right;
+      }
+      .metric b {
+        display: block;
+        color: var(--ink-2);
+        font-weight: 600;
+      }
+
+      .steps {
+        display: flex;
+        flex-wrap: wrap;
+        row-gap: 24px;
+        margin: 24px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .step {
+        flex: 1 1 150px;
+        max-width: 240px;
+        min-width: 0;
+        position: relative;
+        padding-right: 30px;
+      }
+      .step:last-child {
+        padding-right: 0;
+      }
+      .step:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        top: 62px;
+        right: 8px;
+        width: 14px;
+        height: 14px;
+        border-top: 2px solid var(--accent);
+        border-right: 2px solid var(--accent);
+        transform: rotate(45deg);
+        opacity: 0.7;
+      }
+      .shot {
+        display: block;
+        aspect-ratio: 16 / 9.4;
+        width: 100%;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--accent-soft) center / cover no-repeat;
+        position: relative;
+        overflow: hidden;
+      }
+      .shot img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .shot .num {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        background: rgb(255 255 255 / 0.9);
+        color: var(--ink);
+        font: 600 11px var(--mono);
+        padding: 1px 6px;
+        border-radius: 5px;
+      }
+      .shot.none {
+        display: grid;
+        place-items: center;
+        color: var(--ink-3);
+        font-size: 12px;
+      }
+      .step h4 {
+        font-size: 14.5px;
+        margin-top: 10px;
+      }
+      .step .path {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        color: var(--accent);
+        word-break: break-all;
+      }
+      .step p {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: var(--ink-2);
+        line-height: 1.45;
+      }
+      .calls {
+        list-style: none;
+        padding: 0;
+        margin: 10px 0 0;
+        display: grid;
+        gap: 4px;
+      }
+      .calls li {
+        font-family: var(--mono);
+        font-size: 11px;
+        line-height: 1.35;
+        display: flex;
+        gap: 6px;
+        align-items: baseline;
+        color: var(--ink-2);
+        word-break: break-all;
+      }
+
+      .m {
+        font: 600 10px var(--mono);
+        padding: 1px 5px;
+        border-radius: 4px;
+        flex: none;
+        letter-spacing: 0.02em;
+      }
+      .m.GET {
+        color: var(--get);
+        background: var(--get-bg);
+      }
+      .m.POST {
+        color: var(--post);
+        background: var(--post-bg);
+      }
+      .m.PUT {
+        color: var(--put);
+        background: var(--put-bg);
+      }
+      .m.PATCH {
+        color: var(--patch);
+        background: var(--patch-bg);
+      }
+      .m.DELETE {
+        color: var(--delete);
+        background: var(--delete-bg);
+      }
+
+      .notes {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+        margin-top: 18px;
+      }
+      .note {
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: var(--bg);
+        font-size: 13.5px;
+      }
+      .note h5 {
+        margin: 0 0 6px;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink-3);
+      }
+      .note ul {
+        margin: 0;
+        padding-left: 18px;
+      }
+      .note li + li {
+        margin-top: 4px;
+      }
+      .note.be {
+        background: #f3f6fb;
+      }
+
+      /* API table */
+      details.domain {
+        margin-bottom: 10px;
+      }
+      details.domain > summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 14px 18px;
+        display: flex;
+        align-items: baseline;
+        font-weight: 600;
+      }
+      details.domain > summary::-webkit-details-marker {
+        display: none;
+      }
+      details.domain > summary::after {
+        content: '+';
+        margin-left: auto;
+        color: var(--ink-3);
+        font-weight: 400;
+        font-size: 18px;
+      }
+      details.domain[open] > summary::after {
+        content: '–';
+      }
+      details.domain > summary span {
+        color: var(--ink-3);
+        font-weight: 400;
+        font-size: 13px;
+        margin-left: 8px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 10px 18px;
+        border-top: 1px solid var(--line);
+        vertical-align: top;
+      }
+      th {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink-3);
+        font-weight: 600;
+      }
+      td.ep {
+        white-space: nowrap;
+      }
+      td.ep code {
+        font-size: 12px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      td .used {
+        color: var(--ink-3);
+        font-size: 12px;
+      }
+
+      .conv {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 12px;
+      }
+      .conv .card {
+        padding: 18px 20px;
+      }
+      .conv h3 {
+        font-size: 15px;
+        margin-bottom: 6px;
+      }
+      .conv p,
+      .conv ul {
+        margin: 0;
+        color: var(--ink-2);
+        font-size: 13.5px;
+      }
+      .conv ul {
+        padding-left: 18px;
+      }
+
+      /* Screens */
+      .screens {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 14px;
+      }
+      .screen {
+        padding: 8px 8px 12px;
+      }
+      .screen h4 {
+        font-size: 13.5px;
+        margin: 8px 4px 0;
+      }
+      .screen .path {
+        font: 11.5px var(--mono);
+        color: var(--accent);
+        margin: 2px 4px 0;
+        overflow-wrap: anywhere;
+      }
+      .screen .feat {
+        font-size: 12px;
+        color: var(--ink-3);
+        margin: 0 4px;
+      }
+
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      body.pm .tech {
+        display: none !important;
+      }
+
+      @media (max-width: 1100px) {
+        .map {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 860px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        nav.toc {
+          position: static;
+          height: auto;
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .toc ol {
+          display: flex;
+          flex-wrap: wrap;
+        }
+        .toc .group {
+          width: 100%;
+        }
+        main {
+          padding: 32px 20px 64px;
+        }
+        .stats,
+        .map {
+          grid-template-columns: 1fr 1fr;
+        }
+        .flow-head {
+          grid-template-columns: 1fr;
+        }
+        .metric {
+          text-align: left;
+        }
+      }
+      @media (max-width: 600px) {
+        .stats,
+        .map {
+          grid-template-columns: 1fr;
+        }
+        thead {
+          display: none;
+        }
+        table,
+        tbody,
+        tr,
+        td {
+          display: block;
+        }
+        tr {
+          border-top: 1px solid var(--line);
+          padding: 8px 0;
+        }
+        td {
+          border-top: 0;
+          padding: 3px 18px;
+          overflow-wrap: anywhere;
+        }
+        td code,
+        .section-head code {
+          word-break: break-all;
+        }
+        .toc ol {
+          display: none;
+        }
+      }
+      @media print {
+        nav.toc {
+          display: none;
+        }
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .steps {
+          flex-wrap: wrap;
+          overflow: visible;
+        }
+        .flow,
+        details.domain {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <nav class="toc" aria-label="Contents">
+        <div class="brand">S.C.R.I.P.T.<small>Learner Studio · User flows</small></div>
+        <ol id="toc">
+          <li class="group">Overview</li>
+          <li><a href="#map">App map</a></li>
+        </ol>
+        <div class="toggle">
+          <label for="tech"
+            >Technical details <input id="tech" class="switch" type="checkbox" checked
+          /></label>
+          <p>Turn off for a product view: hides routes, API calls and backend notes.</p>
+        </div>
+      </nav>
+
+      <main>
+        <section class="hero" aria-labelledby="title">
+          <div class="eyebrow">Product &amp; engineering reference</div>
+          <h1 id="title">User flows</h1>
+          <p class="lead">
+            Every journey a learner takes through Learner Studio, from the first visit to a finished
+            episode and a renewed subscription. Each flow lists its screens, URLs, the API calls
+            behind every step, and what the backend must guarantee.
+          </p>
+          <div class="stats" id="stats"></div>
+        </section>
+
+        <section id="map" aria-labelledby="map-title">
+          <div class="section-head">
+            <h2 id="map-title">App map</h2>
+            <span class="muted tech">Guards run in route loaders: <code>app/guards.ts</code></span>
+          </div>
+          <div class="map" id="app-map"></div>
+        </section>
+
+        <section id="flows" aria-labelledby="flows-title">
+          <div class="section-head">
+            <h2 id="flows-title">Flows</h2>
+            <div class="legend tech" aria-label="HTTP methods">
+              <span class="muted" style="font-size: 12.5px; margin-right: 6px"
+                >… = <code>/shows/:showId/episodes/:episodeId</code></span
+              >
+              <span class="m GET">GET</span><span class="m POST">POST</span
+              ><span class="m PUT">PUT</span><span class="m PATCH">PATCH</span
+              ><span class="m DELETE">DELETE</span>
+            </div>
+          </div>
+          <div id="flow-list"></div>
+        </section>
+
+        <section id="api" class="tech" aria-labelledby="api-title">
+          <div class="section-head">
+            <h2 id="api-title">API contract</h2>
+            <span class="muted"
+              >Base <code>/api/v1</code> · schemas in
+              <code>src/features/*/api/schemas.ts</code></span
+            >
+          </div>
+          <div id="api-list"></div>
+        </section>
+
+        <section id="conventions" class="tech" aria-labelledby="conv-title">
+          <div class="section-head"><h2 id="conv-title">Backend conventions</h2></div>
+          <div class="conv" id="conv"></div>
+        </section>
+
+        <section id="screens" aria-labelledby="screens-title">
+          <div class="section-head">
+            <h2 id="screens-title">Screen index</h2>
+            <span class="muted"
+              >19 approved designs ·
+              <span class="tech">originals at <code>/mockups/*</code> in dev</span></span
+            >
+          </div>
+          <div class="screens" id="screen-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const IMG = (n) => `../public/images/mockups/${n}.webp`;
+      const SHOTS = {
+        1: '01-welcome',
+        2: '02-sign-in',
+        3: '03-language-profile',
+        4: '04-voice-assessment',
+        5: '05-home',
+        6: '06-explore',
+        7: '07-show-details',
+        8: '08-character-selection',
+        9: '09-episode-briefing',
+        10: '10-cinematic-player',
+        11: '11-interactive-conversation',
+        12: '12-learning-assistance',
+        13: '13-narrative-decision',
+        14: '14-episode-recap',
+        15: '15-vocabulary-review',
+        16: '16-learning-progress',
+        17: '17-profile-settings',
+        18: '18-subscription-usage',
+        19: '19-notifications-activity',
+      };
+      const EP = '/shows/:showId/episodes/:episodeId';
+
+      const SCREENS = [
+        [1, 'Welcome', '/', 'auth'],
+        [2, 'Sign in / Sign up', '/signin', 'auth'],
+        [3, 'Language profile', '/onboarding/profile', 'onboarding'],
+        [4, 'Voice assessment', '/onboarding/voice', 'onboarding'],
+        [5, 'Home', '/home', 'catalog'],
+        [6, 'Explore', '/explore', 'catalog'],
+        [7, 'Show details', '/shows/:showId', 'catalog'],
+        [8, 'Character selection', `${EP}/character`, 'episode'],
+        [9, 'Episode briefing', `${EP}/briefing`, 'episode'],
+        [10, 'Cinematic player', `${EP}/watch`, 'episode'],
+        [11, 'Interactive conversation', `${EP}/practice`, 'episode'],
+        [12, 'Learning assistance', `${EP}/practice (panel)`, 'episode'],
+        [13, 'Narrative decision', `${EP}/decide`, 'episode'],
+        [14, 'Episode recap', `${EP}/recap`, 'episode'],
+        [15, 'Vocabulary review', '/vocabulary', 'learning'],
+        [16, 'Learning progress', '/progress', 'learning'],
+        [17, 'Profile & settings', '/profile', 'account'],
+        [18, 'Subscription & usage', '/plan', 'account'],
+        [19, 'Notifications & activity', '/activity', 'activity'],
+      ];
+
+      const MAP = [
+        {
+          cls: 'public',
+          title: 'Public',
+          rule: 'Guests only. A signed-in learner is sent to ?next, Home, or onboarding.',
+          routes: [
+            ['/', 'Welcome'],
+            ['/signin', 'Sign in'],
+            ['/signin?mode=signup', 'Sign up'],
+            ['/signin?mode=reset', 'Reset'],
+          ],
+        },
+        {
+          cls: 'session',
+          title: 'Signed in',
+          rule: 'Needs a session. Guests go to /signin?next=…',
+          routes: [
+            ['/onboarding/profile', 'Profile'],
+            ['/onboarding/voice', 'Voice'],
+            ['/onboarding/preferences', 'Preferences'],
+          ],
+        },
+        {
+          cls: 'app',
+          title: 'App shell',
+          rule: 'Signed in and onboarded; otherwise back to onboarding. Header nav + bell + account menu.',
+          routes: [
+            ['/home', 'Home'],
+            ['/explore', 'Explore'],
+            ['/shows/:id', 'Show'],
+            ['…/character', 'Character'],
+            ['…/briefing', 'Briefing'],
+            ['/vocabulary', 'Vocabulary'],
+            ['/progress', 'Progress'],
+            ['/profile', 'Profile'],
+            ['/plan', 'Subscription'],
+            ['/activity', 'Activity'],
+          ],
+        },
+        {
+          cls: 'immersive',
+          title: 'Immersive episode',
+          rule: 'Same guard as the app shell, full-screen with a Watch → Practice → Choose → Recap stepper.',
+          routes: [
+            ['…/watch', 'Player'],
+            ['…/practice', 'Practice'],
+            ['…/decide', 'Decision'],
+            ['…/recap', 'Recap'],
+          ],
+        },
+      ];
+
+      const FLOWS = [
+        {
+          id: 'F1',
+          title: 'First visit → sign up → onboarding',
+          group: 'Getting started',
+          goal: 'Turn a curious visitor into a learner with a level and a goal, in under three minutes.',
+          metric: ['Activation', 'Sign-up → onboarding complete'],
+          steps: [
+            {
+              shot: 1,
+              name: 'Welcome',
+              path: '/',
+              does: 'Pitch, demo video if available, "Start learning".',
+              calls: [['GET', '/public/landing']],
+            },
+            {
+              shot: 2,
+              name: 'Sign up',
+              path: '/signin?mode=signup',
+              does: 'Name, email, password, or Google / Apple.',
+              calls: [
+                ['POST', '/auth/sign-up'],
+                ['POST', '/auth/oauth/{provider}/start'],
+              ],
+            },
+            {
+              shot: 3,
+              name: 'Language profile',
+              path: '/onboarding/profile',
+              does: 'Language, self-assessed level, main goal.',
+              calls: [
+                ['GET', '/onboarding/options'],
+                ['PATCH', '/me/learning-profile'],
+              ],
+            },
+            {
+              shot: 4,
+              name: 'Voice assessment',
+              path: '/onboarding/voice',
+              does: 'Answers a character by voice or typing; level is measured.',
+              calls: [
+                ['GET', '/onboarding/voice-assessment'],
+                ['POST', '…/answers'],
+                ['POST', '…/complete'],
+              ],
+            },
+            {
+              shot: null,
+              name: 'Preferences',
+              path: '/onboarding/preferences',
+              does: 'Interests and daily minutes (no mockup; reuses the step layout).',
+              calls: [
+                ['PATCH', '/me/learning-profile'],
+                ['POST', '/me/onboarding/complete'],
+              ],
+            },
+            {
+              shot: 5,
+              name: 'Home',
+              path: '/home',
+              does: 'Lands on personalised Home.',
+              calls: [['GET', '/me/home']],
+            },
+          ],
+          pm: [
+            'Every step can be skipped; skipping still lands on Home with defaults.',
+            'The voice step works without a microphone (typed answers).',
+            'Mic permission is requested only when the learner taps the mic.',
+          ],
+          be: [
+            'Sign-up sets the HttpOnly session cookie and the csrf_token cookie; 409 {detail:{code:"email_taken"}} for duplicates.',
+            'OAuth start returns {authorizationUrl}; the client refuses any origin except accounts.google.com and appleid.apple.com.',
+            'Answers are JSON {text} or multipart audio. /complete returns the measured CEFR level.',
+            '/me/onboarding/complete returns the session user with onboardingCompleted: true.',
+          ],
+        },
+        {
+          id: 'F2',
+          title: 'Returning learner signs in',
+          group: 'Getting started',
+          goal: 'Get a returning learner back to where they were heading with zero friction.',
+          metric: ['Sign-in success rate', 'Failed attempts, resets'],
+          steps: [
+            {
+              shot: 2,
+              name: 'Sign in',
+              path: '/signin?next=/progress',
+              does: 'Email + password or Google / Apple.',
+              calls: [['POST', '/auth/sign-in']],
+            },
+            {
+              shot: 2,
+              name: 'Forgot password',
+              path: '/signin?mode=reset',
+              does: 'Requests a reset link; same message whether or not the email exists.',
+              calls: [['POST', '/auth/password-reset']],
+            },
+            {
+              shot: 16,
+              name: 'Original destination',
+              path: '?next → /progress',
+              does: 'Returns to the page that required sign-in, else Home.',
+              calls: [['GET', '/auth/session']],
+            },
+          ],
+          pm: [
+            'Deep links survive sign-in: a guest opening /vocabulary?term=viaje lands there after signing in.',
+            'Signing out clears every learner-specific cached screen.',
+          ],
+          be: [
+            '401 for wrong credentials; 429 after 5 failed attempts.',
+            'Password reset answers 202 regardless of account existence (no enumeration).',
+            '?next is accepted only as a same-origin path (open-redirect safe).',
+          ],
+        },
+        {
+          id: 'F3',
+          title: 'Discover a series',
+          group: 'Learning',
+          goal: 'Help the learner find a story that matches their level and interests, and start it.',
+          metric: ['Discovery → first episode', 'Shows added to My Learning'],
+          steps: [
+            {
+              shot: 5,
+              name: 'Home',
+              path: '/home',
+              does: 'Continue watching, featured and recommended series.',
+              calls: [['GET', '/me/home']],
+            },
+            {
+              shot: 6,
+              name: 'Explore',
+              path: '/explore?q=&category=&level=',
+              does: 'Search and filter; filters live in the URL (shareable).',
+              calls: [['GET', '/shows?q&category&level']],
+            },
+            {
+              shot: 7,
+              name: 'Show details',
+              path: '/shows/:showId',
+              does: 'Seasons, episodes, learning focus; add to My Learning.',
+              calls: [
+                ['GET', '/shows/{showId}'],
+                ['PUT', '/me/learning-list/{showId}'],
+                ['DELETE', '/me/learning-list/{showId}'],
+              ],
+            },
+            {
+              shot: 8,
+              name: 'Character',
+              path: `${EP}/character`,
+              does: 'First episode of a show: pick whose story to live.',
+              calls: [['GET', '/shows/{showId}/characters']],
+            },
+          ],
+          pm: [
+            '"Add to My Learning" updates instantly and rolls back if saving fails.',
+            'Episode progress and "Continue watching" come from playback position.',
+          ],
+          be: [
+            'Content strings are localised by Accept-Language; Spanish content keeps its contentLanguage.',
+            'Unknown show → 404 (renders the not-found page).',
+          ],
+        },
+        {
+          id: 'F4',
+          title: 'Play an episode end to end',
+          group: 'Learning',
+          goal: 'The core loop: watch in context, speak with a character, make a story decision, see what was learned.',
+          metric: ['Episode completion', 'Practice answers per episode, verdict mix'],
+          steps: [
+            {
+              shot: 8,
+              name: 'Choose character',
+              path: `${EP}/character`,
+              does: 'Choose perspective; all characters share goals.',
+              calls: [['PUT', '/shows/{showId}/character']],
+            },
+            {
+              shot: 9,
+              name: 'Briefing',
+              path: `${EP}/briefing?tab=`,
+              does: 'Objectives, key moments (deep-link to watch?t=), vocabulary, grammar.',
+              calls: [
+                [
+                  'GET',
+                  `${EP.replace(':showId', '{showId}').replace(':episodeId', '{episodeId}')}`,
+                ],
+              ],
+            },
+            {
+              shot: 10,
+              name: 'Watch',
+              path: `${EP}/watch?t=`,
+              does: 'Interactive subtitles; tap a word for meaning and save it.',
+              calls: [
+                ['GET', '…/script'],
+                ['PUT', '…/position'],
+                ['POST', '/me/vocabulary'],
+              ],
+            },
+            {
+              shot: 11,
+              name: 'Practice',
+              path: `${EP}/practice`,
+              does: 'Reply to a character by voice or typing; get feedback; support panel (screen 12).',
+              calls: [
+                ['GET', '…/practice'],
+                ['POST', '…/practice/{turnId}/answers'],
+                ['POST', '…/steps/practice/complete'],
+              ],
+            },
+            {
+              shot: 13,
+              name: 'Decide',
+              path: `${EP}/decide`,
+              does: 'Pick a story branch after previewing its outcome.',
+              calls: [
+                ['GET', '…/decision'],
+                ['POST', '…/decision'],
+              ],
+            },
+            {
+              shot: 14,
+              name: 'Recap',
+              path: `${EP}/recap`,
+              does: 'Mastery, skills, takeaways; continue to the next episode.',
+              calls: [
+                ['GET', '…/recap'],
+                ['POST', '…/steps/recap/complete'],
+              ],
+            },
+          ],
+          pm: [
+            'The stepper lets learners jump between Watch, Practice, Choose and Recap; finished steps are ticked.',
+            '"Skip to practice" exists for learners who already watched.',
+            'Playback resumes where it stopped; position saves on pause and when leaving.',
+          ],
+          be: [
+            'Script: cues with tokens (termId links a word to a term), terms, savedTermIds, resumeAtSeconds, videoUrl (nullable until video exists).',
+            'Answers: JSON {text} or multipart audio (60 s timeout) → {verdict: great|almost|retry, …}.',
+            'POST decision marks the episode complete and must update catalog progress, /me/progress and the recap.',
+            'Steps: watch, practice, decide, recap; completedSteps is returned on the episode detail.',
+          ],
+        },
+        {
+          id: 'F5',
+          title: 'Review vocabulary (spaced repetition)',
+          group: 'Learning',
+          goal: 'Bring saved and encountered words back just before they are forgotten.',
+          metric: ['Daily reviews done', 'Retention (good + easy share)'],
+          steps: [
+            {
+              shot: 10,
+              name: 'Save a word',
+              path: `${EP}/watch`,
+              does: 'Word card → "Save to vocabulary" or "See more examples".',
+              calls: [
+                ['POST', '/me/vocabulary'],
+                ['DELETE', '/me/vocabulary/{termId}'],
+              ],
+            },
+            {
+              shot: 15,
+              name: 'Review today',
+              path: '/vocabulary',
+              does: 'Recall → "Show answer" → Again / Hard / Good / Easy.',
+              calls: [
+                ['GET', '/me/vocabulary'],
+                ['POST', '/me/vocabulary/{wordId}/reviews'],
+              ],
+            },
+            {
+              shot: 15,
+              name: 'Browse collections',
+              path: '/vocabulary?list=all|saved|show:{id}&term=',
+              does: 'All words, per series, saved; open any word.',
+              calls: [['GET', '/me/vocabulary']],
+            },
+          ],
+          pm: [
+            '"Again" sends the word to the back of today\'s queue.',
+            'Each rating shows when the word will come back ("in 3 days").',
+            'Empty queue → "All caught up" with the next review date.',
+          ],
+          be: [
+            'GET returns {reviewedToday, queue: [ids in order], words: [{…, dueInDays, intervals:{again,hard,good,easy}, saved, source}]}.',
+            'POST reviews {rating} returns the whole vocabulary payload (client replaces its cache).',
+            'The scheduling algorithm is owned by the backend.',
+          ],
+        },
+        {
+          id: 'F6',
+          title: 'Check progress and continue',
+          group: 'Learning',
+          goal: 'Show momentum (streak, skills, achievements) and one clear next step.',
+          metric: ['Return visits', 'Next-goal click-through'],
+          steps: [
+            {
+              shot: 16,
+              name: 'Progress',
+              path: '/progress',
+              does: 'Overall %, totals, streak, series list, skills, achievements.',
+              calls: [['GET', '/me/progress']],
+            },
+            {
+              shot: 9,
+              name: 'Next goal',
+              path: `${EP}/briefing`,
+              does: '"Continue" opens the next episode\'s briefing; Explore when the series is done.',
+              calls: [],
+            },
+          ],
+          pm: ['Achievements show earned vs locked; streak motivates daily return.'],
+          be: [
+            'Response: overall, totals{episodes,words,grammar}{done,total}, streakDays, skills{4 × 0–100}, achievements[], series, nextGoal (nullable).',
+            'Invalidated after a decision or a vocabulary review.',
+          ],
+        },
+        {
+          id: 'F7',
+          title: 'Personalise profile & settings',
+          group: 'Account',
+          goal: 'Let learners tune how they learn without leaving the flow.',
+          metric: ['Settings changes', 'Reminder opt-in'],
+          steps: [
+            {
+              shot: 17,
+              name: 'Profile',
+              path: '/profile',
+              does: 'Goal and daily plan (reopen onboarding steps), reminder time, level.',
+              calls: [
+                ['GET', '/me/settings'],
+                ['GET', '/me/learning-profile'],
+              ],
+            },
+            {
+              shot: 17,
+              name: 'Preferences',
+              path: '/profile',
+              does: 'Interface language, subtitles, speed, speaking, offline — saved on change.',
+              calls: [['PATCH', '/me/settings']],
+            },
+            {
+              shot: 2,
+              name: 'Sign out',
+              path: '→ /signin',
+              does: 'From Profile or the account menu.',
+              calls: [['POST', '/auth/sign-out']],
+            },
+          ],
+          pm: [
+            'Changes apply instantly and revert with a message if saving fails.',
+            'Interface language is stored on the device.',
+          ],
+          be: [
+            'PATCH /me/settings takes a partial {preferences?, reminder?} and returns the full settings.',
+            '422 with FastAPI field errors for invalid values (e.g. time not HH:MM).',
+          ],
+        },
+        {
+          id: 'F8',
+          title: 'Upgrade or manage a subscription',
+          group: 'Account',
+          goal: 'Make paying simple and safe: Stripe-hosted pages, no card data in our app.',
+          metric: ['Free → Premium conversion', 'Cancellations'],
+          steps: [
+            {
+              shot: 18,
+              name: 'Subscription',
+              path: '/plan',
+              does: 'Current plan, usage, plans, manage billing.',
+              calls: [
+                ['GET', '/billing/subscription'],
+                ['GET', '/billing/plans'],
+              ],
+            },
+            {
+              shot: null,
+              name: 'Stripe Checkout',
+              path: 'checkout.stripe.com',
+              does: 'Pay, or enter a promotion code.',
+              calls: [['POST', '/billing/checkout-session']],
+            },
+            {
+              shot: null,
+              name: 'Customer Portal',
+              path: 'billing.stripe.com',
+              does: 'Payment method, cancel (also "Switch to Free"), invoices.',
+              calls: [['POST', '/billing/portal-session']],
+            },
+            {
+              shot: 18,
+              name: 'Back in the app',
+              path: '/plan?checkout=success|cancelled · ?portal=returned',
+              does: 'Banner confirms; plan refreshes.',
+              calls: [['GET', '/billing/subscription']],
+            },
+          ],
+          pm: [
+            "Promotion codes are entered on Stripe's checkout page.",
+            'After paying, the plan may take a moment to update (webhook).',
+          ],
+          be: [
+            'Session endpoints return {url}. Client only follows https://checkout.stripe.com, https://billing.stripe.com or a same-origin path.',
+            'portal-session {flow: payment_method_update | subscription_cancel | manage}.',
+            'Entitlements change only from Stripe webhooks, never from the return URL.',
+            'Prices in minor units {amount, currency}; renewsOn is an ISO date.',
+          ],
+        },
+        {
+          id: 'F9',
+          title: 'Notifications & activity',
+          group: 'Account',
+          goal: 'Nudge learners back with timely, relevant updates and a view of their week.',
+          metric: ['Notification open rate', 'Weekly active minutes'],
+          steps: [
+            {
+              shot: 5,
+              name: 'Bell badge',
+              path: 'App header',
+              does: 'Unread dot, refreshed every minute.',
+              calls: [['GET', '/notifications/summary']],
+            },
+            {
+              shot: 19,
+              name: 'Activity',
+              path: '/activity',
+              does: 'Notifications, recent activity, 7-day overview.',
+              calls: [
+                ['GET', '/notifications'],
+                ['GET', '/me/activity'],
+                ['POST', '/notifications/read-all'],
+              ],
+            },
+            {
+              shot: 9,
+              name: 'Open a notification',
+              path: 'link → in-app path',
+              does: 'Marks it read and deep-links (episode, progress, vocabulary).',
+              calls: [['POST', '/notifications/{id}/read']],
+            },
+          ],
+          pm: ['"Mark all as read" clears the bell immediately.'],
+          be: [
+            'Notification link must be a same-origin path; anything else is rendered without a link.',
+            'Recent activity is structured data ({kind: episode|speaking|vocabulary|streak, …}); the client words it per locale.',
+            'week.days: 7 × {date (ISO), minutes}, oldest first.',
+          ],
+        },
+      ];
+
+      const API = [
+        {
+          domain: 'Auth & public',
+          items: [
+            ['GET', '/public/landing', 'Welcome', 'Landing copy and optional demo video URL.'],
+            ['GET', '/auth/session', 'All guards', '200 session user · 401 for guests.'],
+            [
+              'POST',
+              '/auth/sign-in',
+              'Sign in',
+              '{email, password}. Sets session + csrf cookies. 401, 429.',
+            ],
+            ['POST', '/auth/sign-up', 'Sign up', '{name, email, password}. 409 email_taken.'],
+            ['POST', '/auth/password-reset', 'Sign in', '{email}. Always 202.'],
+            [
+              'POST',
+              '/auth/oauth/{provider}/start',
+              'Sign in',
+              '{next} → {authorizationUrl}. google | apple.',
+            ],
+            ['POST', '/auth/sign-out', 'Profile, menu', 'Clears session.'],
+          ],
+        },
+        {
+          domain: 'Onboarding',
+          items: [
+            ['GET', '/onboarding/options', 'Profile step', 'Languages, interests, backdrop.'],
+            [
+              'GET',
+              '/me/learning-profile',
+              'Onboarding, Profile',
+              'Language, level, goal, interests, dailyMinutes.',
+            ],
+            ['PATCH', '/me/learning-profile', 'Onboarding', 'Partial update.'],
+            ['GET', '/onboarding/voice-assessment', 'Voice step', 'Speaker and prompts.'],
+            [
+              'POST',
+              '/onboarding/voice-assessment/answers',
+              'Voice step',
+              'JSON {text} or multipart audio.',
+            ],
+            ['POST', '/onboarding/voice-assessment/complete', 'Voice step', '→ measured level.'],
+            [
+              'POST',
+              '/me/onboarding/complete',
+              'Preferences step',
+              '→ session user (onboardingCompleted).',
+            ],
+          ],
+        },
+        {
+          domain: 'Catalog',
+          items: [
+            ['GET', '/me/home', 'Home', 'Continue watching, featured, recommended.'],
+            ['GET', '/shows', 'Explore', 'Query: q, category, level.'],
+            [
+              'GET',
+              '/shows/{showId}',
+              'Show details',
+              'Seasons, episodes with progress, inMyLearning.',
+            ],
+            ['PUT', '/me/learning-list/{showId}', 'Show details', 'Add to My Learning.'],
+            ['DELETE', '/me/learning-list/{showId}', 'Show details', 'Remove.'],
+          ],
+        },
+        {
+          domain: 'Episode',
+          items: [
+            ['GET', '/shows/{showId}/characters', 'Character', 'Cast and current choice.'],
+            ['PUT', '/shows/{showId}/character', 'Character', '{characterId}.'],
+            [
+              'GET',
+              '/shows/{s}/episodes/{e}',
+              'All steps',
+              'Detail, objectives, vocabulary, completedSteps, nextEpisode.',
+            ],
+            [
+              'GET',
+              '/shows/{s}/episodes/{e}/script',
+              'Watch',
+              'Cues, terms, savedTermIds, resumeAtSeconds, videoUrl.',
+            ],
+            [
+              'PUT',
+              '/shows/{s}/episodes/{e}/position',
+              'Watch',
+              '{positionSeconds}; drives progress.',
+            ],
+            [
+              'POST',
+              '/shows/{s}/episodes/{e}/steps/{step}/complete',
+              'Stepper',
+              'watch | practice | decide | recap.',
+            ],
+            [
+              'GET',
+              '/shows/{s}/episodes/{e}/practice',
+              'Practice',
+              'Turns with support (hint, explain, practice).',
+            ],
+            [
+              'POST',
+              '/shows/{s}/episodes/{e}/practice/{turnId}/answers',
+              'Practice',
+              'Text or audio → verdict + feedback.',
+            ],
+            ['GET', '/shows/{s}/episodes/{e}/decision', 'Decide', 'Prompt and options.'],
+            [
+              'POST',
+              '/shows/{s}/episodes/{e}/decision',
+              'Decide',
+              '{optionId}; completes the episode.',
+            ],
+            ['GET', '/shows/{s}/episodes/{e}/recap', 'Recap', 'Mastery, performance, takeaways.'],
+          ],
+        },
+        {
+          domain: 'Learning',
+          items: [
+            ['GET', '/me/vocabulary', 'Vocabulary', 'Queue, words, schedule.'],
+            ['POST', '/me/vocabulary', 'Player, Vocabulary', '{termId} — save.'],
+            ['DELETE', '/me/vocabulary/{termId}', 'Player, Vocabulary', 'Unsave.'],
+            [
+              'POST',
+              '/me/vocabulary/{wordId}/reviews',
+              'Vocabulary',
+              '{rating} → full vocabulary.',
+            ],
+            ['GET', '/me/progress', 'Progress', 'Totals, streak, skills, achievements, next goal.'],
+          ],
+        },
+        {
+          domain: 'Account & billing',
+          items: [
+            ['GET', '/me/settings', 'Profile', 'Email, preferences, reminder.'],
+            ['PATCH', '/me/settings', 'Profile', 'Partial; returns full settings.'],
+            ['GET', '/billing/plans', 'Subscription', 'Plans, prices (minor units), features.'],
+            [
+              'GET',
+              '/billing/subscription',
+              'Subscription',
+              'Plan, status, renewsOn, usage, promo.',
+            ],
+            [
+              'POST',
+              '/billing/checkout-session',
+              'Subscription',
+              '{planId} → {url} (Stripe Checkout).',
+            ],
+            [
+              'POST',
+              '/billing/portal-session',
+              'Subscription',
+              '{flow} → {url} (Customer Portal).',
+            ],
+          ],
+        },
+        {
+          domain: 'Activity',
+          items: [
+            ['GET', '/notifications/summary', 'Header bell', '{unreadCount}; polled every 60 s.'],
+            ['GET', '/notifications', 'Activity', '{unreadCount, items}.'],
+            ['POST', '/notifications/read-all', 'Activity', '204.'],
+            ['POST', '/notifications/{id}/read', 'Activity', '204.'],
+            ['GET', '/me/activity', 'Activity', 'Recent items and the last 7 days.'],
+          ],
+        },
+      ];
+
+      const CONVENTIONS = [
+        [
+          'Sessions & CSRF',
+          [
+            'Same-origin FastAPI; HttpOnly session cookie.',
+            'Mutations send X-CSRF-Token = csrf_token cookie (double submit).',
+            'The backend authorises every request; route guards are UX only.',
+          ],
+        ],
+        [
+          'Errors',
+          [
+            '{detail: string} or {detail: {code, message}}.',
+            "422 uses FastAPI's list of {loc, msg, type}.",
+            '401 → sign-in; 404 → not-found page; 5xx retried twice.',
+          ],
+        ],
+        [
+          'Shapes',
+          [
+            'camelCase JSON; ISO dates; money in minor units.',
+            'Asset URLs: same-origin path or https only.',
+            'Every response is validated with zod; drift fails loudly.',
+          ],
+        ],
+        [
+          'Localisation',
+          [
+            'UI copy lives in the app (en, ru).',
+            'Content (titles, meanings) localised by Accept-Language.',
+            'Learning content keeps its own contentLanguage (es-ES).',
+          ],
+        ],
+        [
+          'Redirects',
+          [
+            '?next and notification links: same-origin paths only.',
+            'OAuth: Google and Apple origins.',
+            'Billing: checkout.stripe.com, billing.stripe.com.',
+          ],
+        ],
+        [
+          'Mock backend',
+          [
+            'MSW serves every endpoint above in dev and tests (src/mocks).',
+            "Contract tests check each response against the app's schemas.",
+            'Swap: VITE_API_MOCKING=off proxies to FastAPI on :8000.',
+          ],
+        ],
+      ];
+
+      const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      const shot = (n, cls = '') =>
+        n
+          ? `<span class="shot ${cls}"><img src="${IMG(SHOTS[n])}" alt="" loading="lazy" /><span class="num">${String(n).padStart(2, '0')}</span></span>`
+          : `<span class="shot none ${cls}">No mockup</span>`;
+      const call = ([m, p]) => `<li><span class="m ${m}">${m}</span>${esc(p)}</li>`;
+
+      document.getElementById('stats').innerHTML = [
+        [19, 'Screens'],
+        [FLOWS.length, 'User flows'],
+        [API.reduce((n, d) => n + d.items.length, 0), 'API endpoints'],
+        [2, 'UI languages (en, ru)'],
+      ]
+        .map(([n, l]) => `<div class="card stat"><strong>${n}</strong><span>${l}</span></div>`)
+        .join('');
+
+      document.getElementById('app-map').innerHTML = MAP.map(
+        (lane) => `
+  <div class="card lane ${lane.cls}">
+    <h3><span class="dot"></span>${lane.title}</h3>
+    <p class="rule">${esc(lane.rule)}</p>
+    ${lane.routes.map(([p, n]) => `<div class="route"><span>${n}</span><code class="tech">${esc(p)}</code></div>`).join('')}
+  </div>`,
+      ).join('');
+
+      let group = '';
+      const toc = document.getElementById('toc');
+      document.getElementById('flow-list').innerHTML = FLOWS.map((f) => {
+        if (f.group !== group) {
+          group = f.group;
+          toc.insertAdjacentHTML('beforeend', `<li class="group">${group}</li>`);
+        }
+        toc.insertAdjacentHTML(
+          'beforeend',
+          `<li><a href="#${f.id}">${f.id} · ${esc(f.title)}</a></li>`,
+        );
+        return `
+  <article class="card flow" id="${f.id}" aria-labelledby="${f.id}-t">
+    <div class="flow-head">
+      <div>
+        <h3 id="${f.id}-t"><span class="flow-id">${f.id}</span>${esc(f.title)}</h3>
+        <p class="goal">${esc(f.goal)}</p>
+      </div>
+      <div class="metric"><b>${esc(f.metric[0])}</b>${esc(f.metric[1])}</div>
+    </div>
+    <ol class="steps">
+      ${f.steps
+        .map(
+          (s, i) => `
+        <li class="step">
+          ${shot(s.shot)}
+          <h4>${i + 1}. ${esc(s.name)}</h4>
+          <div class="path tech">${esc(s.path.replace(EP, '…'))}</div>
+          <p>${esc(s.does)}</p>
+          ${s.calls.length ? `<ul class="calls tech">${s.calls.map(call).join('')}</ul>` : ''}
+        </li>`,
+        )
+        .join('')}
+    </ol>
+    <div class="notes">
+      <div class="note"><h5>Product notes</h5><ul>${f.pm.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="note be tech"><h5>Backend contract</h5><ul>${f.be.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    </div>
+  </article>`;
+      }).join('');
+
+      toc.insertAdjacentHTML(
+        'beforeend',
+        `<li class="group">Reference</li>
+  <li class="tech"><a href="#api">API contract</a></li>
+  <li class="tech"><a href="#conventions">Backend conventions</a></li>
+  <li><a href="#screens">Screen index</a></li>`,
+      );
+
+      document.getElementById('api-list').innerHTML = API.map(
+        (d, i) => `
+  <details class="card domain" ${i === 0 ? 'open' : ''}>
+    <summary>${d.domain}<span>${d.items.length} endpoints</span></summary>
+    <table>
+      <thead><tr><th scope="col">Endpoint</th><th scope="col">Screen</th><th scope="col">Contract</th></tr></thead>
+      <tbody>${d.items
+        .map(
+          ([m, p, used, note]) => `
+        <tr><td class="ep"><span class="m ${m}">${m}</span> <code>${esc(p)}</code></td><td class="used">${esc(used)}</td><td>${esc(note)}</td></tr>`,
+        )
+        .join('')}
+      </tbody>
+    </table>
+  </details>`,
+      ).join('');
+
+      document.getElementById('conv').innerHTML = CONVENTIONS.map(
+        ([t, items]) => `
+  <div class="card"><h3>${t}</h3><ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`,
+      ).join('');
+
+      document.getElementById('screen-list').innerHTML = SCREENS.map(
+        ([n, name, path, feat]) => `
+  <figure class="card screen" style="margin:0">
+    ${shot(n)}
+    <h4>${esc(name)}</h4>
+    <div class="path tech">${esc(path)}</div>
+    <div class="feat tech">features/${feat}</div>
+  </figure>`,
+      ).join('');
+
+      const tech = document.getElementById('tech');
+      tech.addEventListener('change', () => document.body.classList.toggle('pm', !tech.checked));
+    </script>
+  </body>
+</html>
