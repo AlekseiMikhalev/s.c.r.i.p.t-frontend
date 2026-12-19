@@ -1,0 +1,256 @@
+.page {
+  display: grid;
+  width: 100%;
+  max-width: var(--page-max);
+  gap: 28px;
+  margin: 0 auto;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  background: var(--color-success);
+  color: var(--color-on-accent);
+  font-weight: 500;
+}
+
+.bannerError {
+  background: var(--color-notification);
+}
+
+.grid {
+  display: grid;
+  align-items: stretch;
+  gap: 24px;
+  grid-template-areas:
+    'current promo usage'
+    'plans plans manage';
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+}
+
+.current {
+  grid-area: current;
+}
+
+.planHead {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.crown {
+  display: grid;
+  width: 64px;
+  height: 64px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-highlight);
+  color: var(--color-on-accent);
+}
+
+.crown svg {
+  width: 34px;
+  height: 34px;
+}
+
+.planText p {
+  margin: 0;
+}
+
+.planName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.status {
+  padding: 2px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-success);
+  color: var(--color-on-accent);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.status[data-status='past_due'],
+.status[data-status='canceled'] {
+  background: var(--color-notification);
+}
+
+.renews {
+  color: var(--color-text-soft);
+  font-size: 1.1rem;
+}
+
+.features {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 1.1rem;
+}
+
+.features svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin-top: 2px;
+}
+
+.promo {
+  position: relative;
+  display: grid;
+  min-height: 300px;
+  overflow: hidden;
+  align-content: start;
+  border-radius: var(--radius-lg);
+  grid-area: promo;
+}
+
+.promoImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 30%;
+}
+
+.promo::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--color-scrim-strong) 0%, transparent 65%);
+  content: '';
+}
+
+.promoText {
+  position: relative;
+  z-index: 1;
+  max-width: 300px;
+  padding: 32px;
+}
+
+.promoTitle {
+  margin: 0 0 12px;
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.promoText p {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.usage {
+  grid-area: usage;
+}
+
+.usageList {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.usageItem {
+  display: grid;
+  align-items: center;
+  column-gap: 18px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  row-gap: 8px;
+}
+
+.usageIcon {
+  grid-row: span 2;
+}
+
+.usageIcon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.usageLabel {
+  font-size: 1.1rem;
+}
+
+.usageValue {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.bar {
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-hover);
+  grid-column: 2 / -1;
+}
+
+.fill {
+  display: block;
+  width: var(--value);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+}
+
+.unlimited,
+.hint {
+  margin: 0;
+  color: var(--color-text-soft);
+}
+
+.plans {
+  grid-area: plans;
+}
+
+.planGrid {
+  display: grid;
+  gap: 18px;
+  padding-top: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.manage {
+  grid-area: manage;
+}
+
+@media (width <= 1180px) {
+  .grid {
+    grid-template-areas:
+      'current usage'
+      'promo promo'
+      'plans plans'
+      'manage manage';
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (width <= 760px) {
+  .grid {
+    grid-template-areas:
+      'current'
+      'usage'
+      'plans'
+      'manage'
+      'promo';
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "extraWords": {
+    "showId": "la-nueva-vida",
+    "episodeId": "s1e1",
+    "words": [
+      {
+        "id": "empezar",
+        "term": "empezar",
+        "partOfSpeech": {
+          "en": "verb",
+          "ru": "глагол"
+        },
+        "meaning": {
+          "en": "to start, to begin",
+          "ru": "начинать"
+        },
+        "example": {
+          "text": "Hoy empiezo una nueva vida.",
+          "translation": {
+            "en": "Today I start a new life.",
+            "ru": "Сегодня я начинаю новую жизнь."
+          }
+        }
+      },
+      {
+        "id": "piso",
+        "term": "el piso",
+        "partOfSpeech": {
+          "en": "noun",
+          "ru": "сущ."
+        },
+        "meaning": {
+          "en": "flat, apartment",
+          "ru": "квартира"
+        },
+        "example": {
+          "text": "Mi piso tiene un balcón pequeño.",
+          "translation": {
+            "en": "My flat has a small balcony.",
+            "ru": "В моей квартире маленький балкон."
+          }
+        }
+      },
+      {
+        "id": "vecino",
+        "term": "el vecino",
+        "partOfSpeech": {
+          "en": "noun",
+          "ru": "сущ."
+        },
+        "meaning": {
+          "en": "neighbour",
+          "ru": "сосед"
+        },
+        "example": {
+          "text": "Mi vecino es muy simpático.",
+          "translation": {
+            "en": "My neighbour is very friendly.",
+            "ru": "Мой сосед очень милый."
+          }
+        }
+      },
+      {
+        "id": "calle",
+        "term": "la calle",
+        "partOfSpeech": {
+          "en": "noun",
+          "ru": "сущ."
+        },
+        "meaning": {
+          "en": "street",
+          "ru": "улица"
+        },
+        "example": {
+          "text": "La calle está llena de gente.",
+          "translation": {
+            "en": "The street is full of people.",
+            "ru": "Улица полна людей."
+          }
+        }
+      }
+    ]
+  },
+  "images": {
+    "viaje": "/images/content/la-nueva-vida-s1e2-trip.webp",
+    "montana": "/images/content/la-nueva-vida-s1e2-trip.webp",
+    "sierra": "/images/content/la-nueva-vida-s1e2-trip.webp",
+    "plaza": "/images/content/la-nueva-vida-s1e2-scene.webp",
+    "barrio": "/images/content/la-nueva-vida-s1e1.webp",
+    "piso": "/images/content/la-nueva-vida-s1e1.webp"
+  },
+  "reviewedToday": 2,
+  "schedule": {
+    "viaje": {
+      "intervalDays": 1,
+      "dueInDays": 0
+    },
+    "sierra": {
+      "intervalDays": 1,
+      "dueInDays": 0
+    },
+    "montana": {
+      "intervalDays": 1,
+      "dueInDays": 0
+    },
+    "invitar": {
+      "intervalDays": 2,
+      "dueInDays": 0
+    },
+    "plan": {
+      "intervalDays": 3,
+      "dueInDays": 0
+    },
+    "genial": {
+      "intervalDays": 1,
+      "dueInDays": 0
+    },
+    "alegrar": {
+      "intervalDays": 1,
+      "dueInDays": 1
+    },
+    "conocer": {
+      "intervalDays": 1,
+      "dueInDays": 1
+    },
+    "tiempo-libre": {
+      "intervalDays": 2,
+      "dueInDays": 1
+    },
+    "plaza": {
+      "intervalDays": 3,
+      "dueInDays": 3
+    },
+    "barrio": {
+      "intervalDays": 3,
+      "dueInDays": 3
+    },
+    "amigo": {
+      "intervalDays": 7,
+      "dueInDays": 7
+    },
+    "empezar": {
+      "intervalDays": 7,
+      "dueInDays": 7
+    },
+    "piso": {
+      "intervalDays": 7,
+      "dueInDays": 7
+    },
+    "vecino": {
+      "intervalDays": 3,
+      "dueInDays": 3
+    },
+    "calle": {
+      "intervalDays": 14,
+      "dueInDays": 12
+    }
+  },
+  "progress": {
+    "streakDays": 6,
+    "grammar": {
+      "done": 4,
+      "total": 8
+    },
+    "skills": {
+      "comprehension": 85,
+      "speaking": 78,
+      "grammar": 76
+    },
+    "conversations": 12,
+    "achievements": [
+      {
+        "id": "first-episode",
+        "kind": "episodes",
+        "target": 1
+      },
+      {
+        "id": "conversations-10",
+        "kind": "conversations",
+        "target": 10
+      },
+      {
+        "id": "words-50",
+        "kind": "words",
+        "target": 50
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+.stepper {
+  padding: 6px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+}
+
+.list {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 22px 8px 8px;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-soft);
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+a.step:hover {
+  background: var(--glass-bg-hover);
+  color: var(--color-text);
+}
+
+.step[aria-current='step'] {
+  background: var(--glass-bg-hover);
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.marker {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  font-size: 1rem;
+}
+
+.step[aria-current='step'] .marker {
+  border-color: transparent;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Small screens: numbers only; the current step keeps its name. */
+@media (width <= 900px) {
+  .step:not([aria-current='step']) .label {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .step:not([aria-current='step']) {
+    padding-right: 8px;
+  }
+}

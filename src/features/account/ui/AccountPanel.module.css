@@ -1,0 +1,7 @@
+.panel {
+  grid-area: access;
+}
+
+.rows {
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}

@@ -1,0 +1,83 @@
+{
+  "home": {
+    "title": "Continue your story",
+    "subtitle": "Pick up where you left off and keep building your {{language}} in a real story.",
+    "titleNew": "Start your story",
+    "subtitleNew": "Step into a drama series and learn {{language}} by living it.",
+    "learning": "Learning {{language}} · {{level}}",
+    "continue": "Continue Episode {{number}}",
+    "startFirst": "Start watching",
+    "continueCard": "Continue {{show}}, {{episode}}",
+    "highlights": "What you get",
+    "highlight": {
+      "stories": {
+        "title": "Immersive stories",
+        "body": "Learn through real life"
+      },
+      "speak": {
+        "title": "Speak naturally",
+        "body": "Build confidence"
+      },
+      "context": {
+        "title": "Learn in context",
+        "body": "Vocabulary, grammar, culture"
+      },
+      "progress": {
+        "title": "See your progress",
+        "body": "Track real improvement"
+      }
+    },
+    "recommended": "Recommended for you",
+    "seeAll": "See all",
+    "emptyRecommended": "New stories are on their way."
+  },
+  "explore": {
+    "title": "Explore Stories",
+    "subtitle": "Immersive series to learn real {{language}} in everyday situations.",
+    "search": "Search shows, topics or situations",
+    "searchLabel": "Search stories",
+    "categories": "Category",
+    "all": "All",
+    "level": "Level",
+    "allLevels": "All levels",
+    "levelOption": "Level: {{level}}",
+    "results_one": "{{count}} story",
+    "results_other": "{{count}} stories",
+    "startSeason": "Start Season {{number}}",
+    "empty": "No stories match these filters.",
+    "clearFilters": "Clear filters"
+  },
+  "categories": {
+    "everyday-life": "Everyday life",
+    "travel": "Travel",
+    "relationships": "Relationships",
+    "work-study": "Work & study"
+  },
+  "show": {
+    "back": "Back to Explore",
+    "meta": "Season {{season}} · {{episodes}}",
+    "level": "Level",
+    "category": "Topics",
+    "perEpisode": "≈ {{minutes}} min",
+    "perEpisodeLabel": "per episode",
+    "start": "Start Episode {{number}}",
+    "continue": "Continue Episode {{number}}",
+    "rewatch": "Watch again",
+    "addToLearning": "Add to My Learning",
+    "inLearning": "In My Learning",
+    "sections": "Series sections",
+    "tabs": {
+      "episodes": "Episodes",
+      "about": "About the series",
+      "focus": "Learning focus"
+    },
+    "season": "Season",
+    "episodeLink": "Episode {{number}}: {{title}}",
+    "watched": "Watched",
+    "inProgress": "In progress",
+    "focusIntro": "In this series you will practise:"
+  },
+  "card": {
+    "play": "Open {{title}}"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "options": {
+    "backdropUrl": "/images/content/la-nueva-vida-hero.webp",
+    "languages": [{ "tag": "es-ES" }],
+    "interests": [
+      { "id": "romance", "label": { "en": "Romance", "ru": "Романтика" } },
+      { "id": "comedy", "label": { "en": "Comedy", "ru": "Комедия" } },
+      { "id": "mystery", "label": { "en": "Mystery", "ru": "Детектив" } },
+      { "id": "travel", "label": { "en": "Travel", "ru": "Путешествия" } },
+      { "id": "work", "label": { "en": "Work life", "ru": "Работа" } },
+      { "id": "food", "label": { "en": "Food & culture", "ru": "Еда и культура" } },
+      { "id": "friendship", "label": { "en": "Friendship", "ru": "Дружба" } },
+      { "id": "family", "label": { "en": "Family", "ru": "Семья" } }
+    ]
+  },
+  "voiceAssessment": {
+    "speaker": { "name": "Alba", "portraitUrl": "/images/content/alba-portrait.webp" },
+    "lang": "es-ES",
+    "prompts": [
+      {
+        "id": "greeting",
+        "text": "¡Hola! Soy Alba. ¿Te apetece charlar un poco conmigo en español?",
+        "audioUrl": null
+      },
+      { "id": "about-you", "text": "¿Cómo te llamas y de dónde eres?", "audioUrl": null },
+      { "id": "free-time", "text": "¿Qué te gusta hacer en tu tiempo libre?", "audioUrl": null },
+      { "id": "daily-life", "text": "Cuéntame cómo es un día normal para ti.", "audioUrl": null }
+    ]
+  },
+  "profile": {
+    "targetLanguage": "es-ES",
+    "level": "A2",
+    "levelSource": "assessment",
+    "goal": "speak",
+    "interests": ["romance", "travel"],
+    "dailyMinutes": 15
+  },
+  "newProfile": {
+    "targetLanguage": "es-ES",
+    "level": null,
+    "levelSource": null,
+    "goal": null,
+    "interests": [],
+    "dailyMinutes": null
+  }
+}

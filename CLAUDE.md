@@ -2,7 +2,7 @@
 
 Learner-facing web app for S.C.R.I.P.T., an interactive cinematic language-learning product: learners step into a drama series, talk with characters by voice and make story decisions in Spanish.
 
-**Current phase:** the 19 approved screen designs are served as pixel-faithful WebP mockups by `src/features/mockup-viewer`. The foundations are in place (HTTP client, MSW mock backend, TanStack Query, i18n, session guard). The work ahead is rebuilding each screen as production React UI (use the `implement-screen` skill) against the mock backend, until the FastAPI backend replaces it.
+**Current phase:** all 19 approved screens are built as production React UI against the MSW mock backend (HTTP client, TanStack Query, i18n, session guards). The mockups stay available at `/mockups/*` in dev and mock builds (`src/features/mockup-viewer`) as the visual reference. The work ahead is replacing the mock backend with the FastAPI backend; the contracts are the zod schemas in each feature's `api/schemas.ts`.
 
 ## Commands
 

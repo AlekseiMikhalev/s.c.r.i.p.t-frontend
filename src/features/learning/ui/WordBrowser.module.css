@@ -1,0 +1,60 @@
+.browser {
+  display: grid;
+  gap: 24px;
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  list-style: none;
+}
+
+.word {
+  display: grid;
+  min-height: 44px;
+  gap: 2px;
+  padding: 12px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.word:hover {
+  background: var(--glass-bg-hover);
+}
+
+.word[aria-current='true'] {
+  border-color: var(--color-accent);
+}
+
+.term {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.meaning {
+  color: var(--color-text-soft);
+}
+
+.due {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.empty {
+  max-width: 420px;
+  margin: 0;
+  padding: 32px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  color: var(--color-text-soft);
+  justify-self: center;
+  text-align: center;
+}

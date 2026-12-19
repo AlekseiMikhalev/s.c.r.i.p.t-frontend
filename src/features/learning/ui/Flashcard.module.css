@@ -1,0 +1,104 @@
+.card {
+  position: relative;
+  display: grid;
+  width: min(100%, 510px);
+  gap: 12px;
+  padding: 20px;
+  border-radius: 36px;
+  background: var(--color-accent);
+  box-shadow: var(--glass-shadow);
+  color: var(--color-on-accent);
+  justify-self: center;
+}
+
+.media {
+  position: relative;
+  min-height: 72px;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 24px;
+  object-fit: cover;
+}
+
+.listen {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 52px;
+  height: 52px;
+  border-color: transparent;
+  background: var(--color-scrim);
+  color: var(--color-text);
+}
+
+.term {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-weight: 600;
+  text-align: center;
+}
+
+.answer {
+  display: grid;
+  gap: 16px;
+  outline: none;
+}
+
+.answer:focus-visible {
+  border-radius: var(--radius-md);
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 4px;
+}
+
+.meaning {
+  margin: -6px 0 0;
+  font-size: 1.3rem;
+  font-style: italic;
+  text-align: center;
+}
+
+.example {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: var(--radius-md);
+  background: var(--color-on-accent-subtle);
+}
+
+.listenExample {
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+
+.quote {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.quote p {
+  margin: 0;
+}
+
+.quote p:first-child {
+  font-style: italic;
+  font-weight: 600;
+}
+
+.translation {
+  margin-top: 6px;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}

@@ -1,0 +1,52 @@
+{
+  "eyebrow": "Мой аккаунт",
+  "title": "Уведомления и активность",
+  "notifications": {
+    "title": "Уведомления",
+    "unread_one": "{{count}} непрочитанное",
+    "unread_few": "{{count}} непрочитанных",
+    "unread_many": "{{count}} непрочитанных",
+    "unread_other": "{{count}} непрочитанных",
+    "markAll": "Прочитать все",
+    "new": "Новое",
+    "empty": "Новых уведомлений нет."
+  },
+  "recent": {
+    "title": "Последние занятия",
+    "empty": "Здесь появятся ваши занятия.",
+    "episode": "Пройден <strong>эпизод {{number}}: {{title}}</strong>.",
+    "speaking_one": "Разговорная практика ({{count}} мин)",
+    "speaking_few": "Разговорная практика ({{count}} мин)",
+    "speaking_many": "Разговорная практика ({{count}} мин)",
+    "speaking_other": "Разговорная практика ({{count}} мин)",
+    "vocabulary_one": "Повторено <strong>{{count}} слово</strong>.",
+    "vocabulary_few": "Повторено <strong>{{count}} слова</strong>.",
+    "vocabulary_many": "Повторено <strong>{{count}} слов</strong>.",
+    "vocabulary_other": "Повторено <strong>{{count}} слова</strong>.",
+    "streak_one": "Серия занятий: <strong>{{count}} день</strong>!",
+    "streak_few": "Серия занятий: <strong>{{count}} дня</strong>!",
+    "streak_many": "Серия занятий: <strong>{{count}} дней</strong>!",
+    "streak_other": "Серия занятий: <strong>{{count}} дня</strong>!"
+  },
+  "week": {
+    "title": "Обзор активности",
+    "range": "(последние 7 дней)",
+    "episodes_one": "Эпизод",
+    "episodes_few": "Эпизода",
+    "episodes_many": "Эпизодов",
+    "episodes_other": "Эпизода",
+    "minutes_one": "{{count}} мин",
+    "minutes_few": "{{count}} мин",
+    "minutes_many": "{{count}} мин",
+    "minutes_other": "{{count}} мин",
+    "speaking": "Говорение",
+    "words_one": "Слово выучено",
+    "words_few": "Слова выучено",
+    "words_many": "Слов выучено",
+    "words_other": "Слова выучено",
+    "progress": "Общий прогресс",
+    "chart": "Минут занятий по дням",
+    "day": "День",
+    "minutesLearned": "Минут занятий"
+  }
+}

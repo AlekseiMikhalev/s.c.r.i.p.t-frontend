@@ -1,0 +1,65 @@
+.panel {
+  grid-area: preferences;
+}
+
+.rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  min-height: 66px;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 0;
+}
+
+.row + .row {
+  border-top: 1px solid var(--glass-border);
+}
+
+.icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+
+.label {
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.description {
+  color: var(--color-text-soft);
+  font-size: 0.95rem;
+}
+
+.select {
+  min-width: 180px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-hover);
+  color: var(--color-text);
+  color-scheme: dark;
+  font: inherit;
+}
+
+@media (width <= 560px) {
+  .row {
+    flex-wrap: wrap;
+  }
+
+  .select {
+    width: 100%;
+  }
+}

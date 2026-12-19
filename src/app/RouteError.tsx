@@ -1,13 +1,16 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { isRouteErrorResponse, Link, useRouteError } from 'react-router';
+import { ApiError } from '@/shared/api/errors';
 import styles from './RouteError.module.css';
 
 /** Error boundary for the route tree: a calm, localised page instead of a blank screen. */
 export function RouteError() {
   const error = useRouteError();
   const { t } = useTranslation();
-  const notFound = isRouteErrorResponse(error) && error.status === 404;
+  const notFound =
+    (isRouteErrorResponse(error) && error.status === 404) ||
+    (error instanceof ApiError && error.status === 404);
 
   useEffect(() => {
     // Until error reporting exists (it must scrub personal data), surface it in the console.

@@ -1,0 +1,123 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  float: left; /* a floated legend lays out like any flex item instead of on the border */
+  padding: 0;
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.9rem);
+  font-weight: 500;
+}
+
+.hint {
+  flex-basis: 100%;
+  margin: -8px 0 0;
+  color: var(--color-text-soft);
+}
+
+.choices {
+  display: grid;
+  flex-basis: 100%;
+  gap: 16px;
+}
+
+.compact {
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+}
+
+.large {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.choice {
+  position: relative;
+  display: grid;
+  align-content: center;
+  padding: 14px 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  cursor: pointer;
+  transition:
+    background var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
+}
+
+.compact .choice {
+  min-height: 84px;
+  justify-items: center;
+  text-align: center;
+}
+
+.large .choice {
+  min-height: 136px;
+  align-content: start;
+  gap: 10px;
+  padding: 20px 24px;
+}
+
+.choice:hover {
+  background: var(--glass-bg-hover);
+}
+
+.choice:has(.input:checked) {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.choice:has(.input:focus-visible) {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+/* Visually hidden but still focusable and announced. */
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.icon svg {
+  width: 36px;
+  height: 36px;
+  stroke-width: 1.5;
+}
+
+.label {
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.compact .label {
+  font-size: 1.5rem;
+}
+
+.detail {
+  color: inherit;
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+.check {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  opacity: 0;
+}
+
+.choice:has(.input:checked) .check {
+  opacity: 1;
+}

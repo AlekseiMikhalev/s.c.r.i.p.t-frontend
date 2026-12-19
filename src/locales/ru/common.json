@@ -16,5 +16,56 @@
   },
   "locale": {
     "label": "Язык интерфейса"
+  },
+  "brand": {
+    "name": "S.C.R.I.P.T.",
+    "product": "Learner Studio",
+    "home": "S.C.R.I.P.T. Learner Studio, главная"
+  },
+  "shell": {
+    "primaryNav": "Основная навигация",
+    "skipToContent": "Перейти к содержимому",
+    "home": "Главная",
+    "explore": "Каталог",
+    "myLearning": "Моё обучение",
+    "progress": "Прогресс",
+    "notifications": "Уведомления",
+    "notificationsUnread_one": "Уведомления, {{count}} непрочитанное",
+    "notificationsUnread_few": "Уведомления, {{count}} непрочитанных",
+    "notificationsUnread_many": "Уведомления, {{count}} непрочитанных",
+    "notificationsUnread_other": "Уведомления, {{count}} непрочитанного",
+    "accountMenu": "Меню аккаунта {{name}}",
+    "profile": "Профиль и настройки",
+    "subscription": "Подписка",
+    "signOut": "Выйти",
+    "accountNav": "Аккаунт",
+    "navProfile": "Профиль",
+    "navSubscription": "Подписка",
+    "navActivity": "Активность"
+  },
+  "units": {
+    "episodes_one": "{{count}} эпизод",
+    "episodes_few": "{{count}} эпизода",
+    "episodes_many": "{{count}} эпизодов",
+    "episodes_other": "{{count}} эпизода",
+    "minutes_one": "{{count}} мин",
+    "minutes_few": "{{count}} мин",
+    "minutes_many": "{{count}} мин",
+    "minutes_other": "{{count}} мин",
+    "minutesLeft_one": "Осталась {{count}} мин",
+    "minutesLeft_few": "Осталось {{count}} мин",
+    "minutesLeft_many": "Осталось {{count}} мин",
+    "minutesLeft_other": "Осталось {{count}} мин",
+    "season": "Сезон {{number}}",
+    "episode": "Эпизод {{number}}",
+    "seasonEpisode": "Сезон {{season}} · Эпизод {{episode}}"
+  },
+  "levels": {
+    "A1": "Начальный",
+    "A2": "Элементарный",
+    "B1": "Средний",
+    "B2": "Выше среднего",
+    "C1": "Продвинутый",
+    "C2": "Свободный"
   }
 }

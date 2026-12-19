@@ -1,0 +1,151 @@
+.session {
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+}
+
+.deck {
+  position: relative;
+  display: grid;
+  width: 100%;
+  justify-items: center;
+}
+
+/* Two cards peeking out behind the current one: the rest of today's stack. */
+.deck::before,
+.deck::after {
+  position: absolute;
+  z-index: -1;
+  top: 6%;
+  width: min(100%, 510px);
+  height: 82%;
+  border: 1px solid var(--glass-border);
+  border-radius: 36px;
+  background: var(--glass-bg-strong);
+  content: '';
+}
+
+.deck::before {
+  transform: translateX(-12%) rotate(-4deg);
+}
+
+.deck::after {
+  transform: translateX(12%) rotate(4deg);
+}
+
+.reveal {
+  min-width: 240px;
+}
+
+.ratings {
+  display: grid;
+  width: min(100%, 760px);
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.rating {
+  display: grid;
+  min-height: 120px;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  padding: 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.rating:hover:not(:disabled) {
+  background: var(--glass-bg-hover);
+}
+
+.rating[data-rating='good'] {
+  border-color: transparent;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.rating[data-rating='good']:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+}
+
+.rating:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.ratingIcon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.ratingLabel {
+  font-weight: 500;
+}
+
+.interval {
+  opacity: 0.8;
+}
+
+.error {
+  margin: 0;
+  color: var(--color-notification);
+}
+
+.done {
+  display: grid;
+  max-width: 460px;
+  justify-items: center;
+  gap: 12px;
+  padding: 40px 32px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  justify-self: center;
+  text-align: center;
+}
+
+.done p {
+  margin: 0 0 8px;
+  color: var(--color-text-soft);
+}
+
+.doneIcon {
+  width: 48px;
+  height: 48px;
+  color: var(--color-highlight);
+}
+
+.doneTitle {
+  margin: 0;
+  font-size: var(--font-size-section);
+}
+
+@media (width <= 560px) {
+  .ratings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rating {
+    min-height: 88px;
+  }
+
+  .deck::before,
+  .deck::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rating {
+    transition: none;
+  }
+}

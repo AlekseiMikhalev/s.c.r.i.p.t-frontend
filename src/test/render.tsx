@@ -1,7 +1,7 @@
-import { QueryClientProvider } from '@tanstack/react-query';
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
+import { AppProviders } from '@/app/AppProviders';
 import { createQueryClient } from '@/app/queryClient';
 import { createRoutes } from '@/app/router';
 
@@ -22,9 +22,9 @@ export function renderApp(initialPath = '/') {
     router,
     queryClient,
     ...render(
-      <QueryClientProvider client={queryClient}>
+      <AppProviders client={queryClient}>
         <RouterProvider router={router} />
-      </QueryClientProvider>,
+      </AppProviders>,
     ),
   };
 }

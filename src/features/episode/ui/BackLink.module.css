@@ -1,0 +1,47 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-text);
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.icon {
+  display: inline-grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+}
+
+.icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.round {
+  display: inline-flex;
+  color: var(--color-text);
+}
+
+.round .icon {
+  width: 56px;
+  height: 56px;
+}
+
+.round .icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.round:hover .icon {
+  background: var(--glass-bg-hover);
+}

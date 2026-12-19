@@ -1,0 +1,38 @@
+{
+  "eyebrow": "My account",
+  "title": "Notifications & activity",
+  "notifications": {
+    "title": "Notifications",
+    "unread_one": "{{count}} unread",
+    "unread_other": "{{count}} unread",
+    "markAll": "Mark all as read",
+    "new": "New",
+    "empty": "You’re all caught up."
+  },
+  "recent": {
+    "title": "Recent activity",
+    "empty": "Your learning activity will appear here.",
+    "episode": "Completed <strong>Episode {{number}}: {{title}}</strong>.",
+    "speaking_one": "Speaking practice ({{count}} min)",
+    "speaking_other": "Speaking practice ({{count}} min)",
+    "vocabulary_one": "Reviewed <strong>{{count}} vocabulary word</strong>.",
+    "vocabulary_other": "Reviewed <strong>{{count}} vocabulary words</strong>.",
+    "streak_one": "Reached a <strong>{{count}}-day learning streak</strong>!",
+    "streak_other": "Reached a <strong>{{count}}-day learning streak</strong>!"
+  },
+  "week": {
+    "title": "Activity overview",
+    "range": "(last 7 days)",
+    "episodes_one": "Episode",
+    "episodes_other": "Episodes",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "speaking": "Speaking",
+    "words_one": "Word learned",
+    "words_other": "Words learned",
+    "progress": "Overall progress",
+    "chart": "Minutes learned per day",
+    "day": "Day",
+    "minutesLearned": "Minutes learned"
+  }
+}

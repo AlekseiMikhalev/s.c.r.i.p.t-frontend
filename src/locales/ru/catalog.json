@@ -1,0 +1,85 @@
+{
+  "home": {
+    "title": "Продолжите историю",
+    "subtitle": "Вернитесь туда, где остановились, и развивайте свой {{language}} в настоящей истории.",
+    "titleNew": "Начните свою историю",
+    "subtitleNew": "Станьте героем сериала и учите {{language}}, проживая его.",
+    "learning": "Изучаю: {{language}} · {{level}}",
+    "continue": "Продолжить эпизод {{number}}",
+    "startFirst": "Начать просмотр",
+    "continueCard": "Продолжить {{show}}, {{episode}}",
+    "highlights": "Что вас ждёт",
+    "highlight": {
+      "stories": {
+        "title": "Погружение в истории",
+        "body": "Учитесь через настоящую жизнь"
+      },
+      "speak": {
+        "title": "Говорите свободно",
+        "body": "Обретайте уверенность"
+      },
+      "context": {
+        "title": "Учитесь в контексте",
+        "body": "Лексика, грамматика, культура"
+      },
+      "progress": {
+        "title": "Следите за прогрессом",
+        "body": "Видите реальные успехи"
+      }
+    },
+    "recommended": "Рекомендуем вам",
+    "seeAll": "Все истории",
+    "emptyRecommended": "Новые истории скоро появятся."
+  },
+  "explore": {
+    "title": "Каталог историй",
+    "subtitle": "Сериалы с погружением, чтобы учить живой {{language}} в повседневных ситуациях.",
+    "search": "Поиск по сериалам, темам и ситуациям",
+    "searchLabel": "Поиск историй",
+    "categories": "Категория",
+    "all": "Все",
+    "level": "Уровень",
+    "allLevels": "Все уровни",
+    "levelOption": "Уровень: {{level}}",
+    "results_one": "{{count}} история",
+    "results_few": "{{count}} истории",
+    "results_many": "{{count}} историй",
+    "results_other": "{{count}} истории",
+    "startSeason": "Начать сезон {{number}}",
+    "empty": "По этим фильтрам ничего не найдено.",
+    "clearFilters": "Сбросить фильтры"
+  },
+  "categories": {
+    "everyday-life": "Повседневная жизнь",
+    "travel": "Путешествия",
+    "relationships": "Отношения",
+    "work-study": "Работа и учёба"
+  },
+  "show": {
+    "back": "Назад в каталог",
+    "meta": "Сезон {{season}} · {{episodes}}",
+    "level": "Уровень",
+    "category": "Темы",
+    "perEpisode": "≈ {{minutes}} мин",
+    "perEpisodeLabel": "на эпизод",
+    "start": "Начать эпизод {{number}}",
+    "continue": "Продолжить эпизод {{number}}",
+    "rewatch": "Посмотреть снова",
+    "addToLearning": "Добавить в «Моё обучение»",
+    "inLearning": "В «Моём обучении»",
+    "sections": "Разделы сериала",
+    "tabs": {
+      "episodes": "Эпизоды",
+      "about": "О сериале",
+      "focus": "Чему вы научитесь"
+    },
+    "season": "Сезон",
+    "episodeLink": "Эпизод {{number}}: {{title}}",
+    "watched": "Просмотрено",
+    "inProgress": "Смотрю",
+    "focusIntro": "В этом сериале вы потренируете:"
+  },
+  "card": {
+    "play": "Открыть {{title}}"
+  }
+}

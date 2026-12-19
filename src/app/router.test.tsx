@@ -9,7 +9,9 @@ describe('app routes', () => {
   it('lets a signed-in learner open protected screens', async () => {
     const { router } = renderApp('/progress');
 
-    expect(await screen.findByRole('main', { name: /^Learning progress/ })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /Learning progress$/ }),
+    ).toBeInTheDocument();
     expect(router.state.location.pathname).toBe('/progress');
   });
 
@@ -29,7 +31,9 @@ describe('app routes', () => {
     db.session.user = null;
     renderApp('/');
 
-    expect(await screen.findByRole('main', { name: /^Welcome/ })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: /through immersive stories/ }),
+    ).toBeInTheDocument();
   });
 
   it('shows the error page when the session cannot be loaded', async () => {

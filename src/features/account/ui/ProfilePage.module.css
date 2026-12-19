@@ -1,0 +1,38 @@
+.page {
+  display: grid;
+  width: 100%;
+  max-width: var(--page-max);
+  gap: 28px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  align-items: start;
+  gap: 24px;
+  grid-template-areas:
+    'profile preferences level'
+    'access access access';
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+}
+
+@media (width <= 1180px) {
+  .grid {
+    grid-template-areas:
+      'profile level'
+      'preferences preferences'
+      'access access';
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (width <= 760px) {
+  .grid {
+    grid-template-areas:
+      'profile'
+      'preferences'
+      'level'
+      'access';
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

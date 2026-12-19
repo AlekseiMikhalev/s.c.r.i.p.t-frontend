@@ -1,0 +1,195 @@
+{
+  "settings": {
+    "preferences": {
+      "subtitles": "both",
+      "playbackRate": 1,
+      "speakingPractice": true,
+      "offlineMode": false
+    },
+    "reminder": {
+      "enabled": true,
+      "time": "18:00"
+    }
+  },
+  "plans": [
+    {
+      "id": "free",
+      "name": {
+        "en": "Free",
+        "ru": "Бесплатный"
+      },
+      "tagline": {
+        "en": "Try the essentials",
+        "ru": "Самое необходимое"
+      },
+      "features": [
+        {
+          "en": "First episode",
+          "ru": "Первый эпизод"
+        },
+        {
+          "en": "Limited practice",
+          "ru": "Ограниченная практика"
+        },
+        {
+          "en": "Basic progress",
+          "ru": "Базовый прогресс"
+        }
+      ],
+      "price": {
+        "amount": 0,
+        "currency": "USD"
+      },
+      "interval": null,
+      "compareAt": null,
+      "highlighted": false
+    },
+    {
+      "id": "premium",
+      "name": {
+        "en": "Premium",
+        "ru": "Премиум"
+      },
+      "tagline": {
+        "en": "Full learning experience",
+        "ru": "Полный доступ к обучению"
+      },
+      "features": [
+        {
+          "en": "All episodes and series",
+          "ru": "Все эпизоды и сериалы"
+        },
+        {
+          "en": "Interactive conversations",
+          "ru": "Интерактивные диалоги"
+        },
+        {
+          "en": "Personalised support",
+          "ru": "Персональная поддержка"
+        },
+        {
+          "en": "Offline access",
+          "ru": "Офлайн-доступ"
+        }
+      ],
+      "price": {
+        "amount": 999,
+        "currency": "USD"
+      },
+      "interval": "month",
+      "compareAt": null,
+      "highlighted": true
+    },
+    {
+      "id": "premium-annual",
+      "name": {
+        "en": "Premium Annual",
+        "ru": "Премиум на год"
+      },
+      "tagline": {
+        "en": "Best value",
+        "ru": "Самый выгодный"
+      },
+      "features": [
+        {
+          "en": "All Premium features",
+          "ru": "Все возможности Премиума"
+        },
+        {
+          "en": "Save 40%",
+          "ru": "Экономия 40%"
+        }
+      ],
+      "price": {
+        "amount": 5999,
+        "currency": "USD"
+      },
+      "interval": "year",
+      "compareAt": {
+        "amount": 11988,
+        "currency": "USD"
+      },
+      "highlighted": false
+    }
+  ],
+  "subscription": {
+    "planId": "premium",
+    "status": "active",
+    "renewsOn": "2027-01-28",
+    "cancelAtPeriodEnd": false,
+    "hasBillingAccount": true,
+    "features": {
+      "premium": [
+        {
+          "en": "Full access to all series",
+          "ru": "Полный доступ ко всем сериалам"
+        },
+        {
+          "en": "Interactive conversations with voice practice",
+          "ru": "Интерактивные диалоги с голосовой практикой"
+        },
+        {
+          "en": "Personalised learning support",
+          "ru": "Персональная поддержка в обучении"
+        },
+        {
+          "en": "Offline downloads",
+          "ru": "Загрузки для офлайн-просмотра"
+        },
+        {
+          "en": "Spaced repetition & progress insights",
+          "ru": "Интервальное повторение и аналитика прогресса"
+        }
+      ],
+      "free": [
+        {
+          "en": "The first episode of every series",
+          "ru": "Первый эпизод каждого сериала"
+        },
+        {
+          "en": "5 practice conversations a month",
+          "ru": "5 диалогов в месяц"
+        },
+        {
+          "en": "Basic progress",
+          "ru": "Базовый прогресс"
+        }
+      ]
+    },
+    "usage": [
+      {
+        "id": "episodes",
+        "used": 6
+      },
+      {
+        "id": "speaking",
+        "used": 34
+      },
+      {
+        "id": "words",
+        "used": 118
+      },
+      {
+        "id": "practice",
+        "used": 24
+      }
+    ],
+    "freeLimits": {
+      "episodes": 1,
+      "speaking": 15,
+      "words": 50,
+      "practice": 5
+    },
+    "promo": {
+      "title": {
+        "en": "Get even more with Premium",
+        "ru": "Получите больше с Премиумом"
+      },
+      "body": {
+        "en": "Go deeper, learn faster, and stay motivated.",
+        "ru": "Погружайтесь глубже, учитесь быстрее и не теряйте мотивацию."
+      },
+      "imageUrl": "/images/content/la-nueva-vida-hero.webp"
+    }
+  }
+}

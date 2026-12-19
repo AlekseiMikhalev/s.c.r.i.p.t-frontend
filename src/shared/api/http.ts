@@ -1,3 +1,4 @@
+import i18next from 'i18next';
 import { z } from 'zod';
 import { env } from '@/shared/config/env';
 import { ApiContractError, ApiError, codeFromStatus } from './errors';
@@ -13,7 +14,7 @@ type QueryValue = string | number | boolean | undefined;
 
 export interface ApiRequestOptions {
   method?: HttpMethod;
-  /** Serialised as JSON. */
+  /** Serialised as JSON, except `FormData` (file uploads), which is sent as multipart. */
   body?: unknown;
   query?: Readonly<Record<string, QueryValue>>;
   /** Cancellation from the caller (TanStack Query passes one to every query function). */
@@ -51,6 +52,11 @@ function parseJson(text: string): unknown {
   return text === '' ? undefined : (JSON.parse(text) as unknown);
 }
 
+function serialiseBody(body: unknown): BodyInit | undefined {
+  if (body === undefined) return undefined;
+  return body instanceof FormData ? body : JSON.stringify(body);
+}
+
 function toApiError(status: number, body: unknown): ApiError {
   const parsed = fastApiErrorSchema.safeParse(body);
   const code = codeFromStatus(status);
@@ -76,7 +82,11 @@ export async function apiRequest<T>(
 ): Promise<T> {
   const method = options.method ?? 'GET';
   const headers = new Headers({ Accept: 'application/json' });
-  if (options.body !== undefined) headers.set('Content-Type', 'application/json');
+  // Learning content is localised by the backend (summaries, descriptions in the UI language).
+  if (i18next.resolvedLanguage) headers.set('Accept-Language', i18next.resolvedLanguage);
+  const multipart = options.body instanceof FormData;
+  // For multipart the browser sets Content-Type itself, including the boundary.
+  if (options.body !== undefined && !multipart) headers.set('Content-Type', 'application/json');
   if (method !== 'GET') {
     // Double-submit CSRF token; the session cookie itself is HttpOnly and never readable here.
     const csrfToken = readCookie(CSRF_COOKIE);
@@ -91,7 +101,7 @@ export async function apiRequest<T>(
     response = await fetch(apiUrl(path, options.query), {
       method,
       headers,
-      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      body: serialiseBody(options.body),
       credentials: 'same-origin',
       signal,
     });

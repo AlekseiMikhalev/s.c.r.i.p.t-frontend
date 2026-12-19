@@ -1,0 +1,17 @@
+.title {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  font-weight: 400;
+}
+
+.eyebrow {
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  color: var(--color-text-soft);
+  font-size: 1.15rem;
+}

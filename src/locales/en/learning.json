@@ -1,0 +1,110 @@
+{
+  "eyebrow": "My {{language}}",
+  "vocabulary": {
+    "title": "Vocabulary & Practice",
+    "collections": "Word collections",
+    "lists": {
+      "review": "Review today",
+      "all": "All vocabulary",
+      "show": "From the series",
+      "saved": "Saved words"
+    },
+    "count_one": "{{count}} word",
+    "count_other": "{{count}} words"
+  },
+  "card": {
+    "listen": "Listen to “{{term}}”",
+    "listenExample": "Listen to the example",
+    "save": "Save word",
+    "saved": "Saved"
+  },
+  "review": {
+    "region": "Flashcard review",
+    "showAnswer": "Show answer",
+    "rate": "How well did you remember it?",
+    "ratings": {
+      "again": "Again",
+      "hard": "Hard",
+      "good": "Good",
+      "easy": "Easy"
+    },
+    "soon": "soon",
+    "failed": "Your answer wasn’t saved. Try again.",
+    "remaining_one": "{{count}} word left to review",
+    "remaining_other": "{{count}} words left to review",
+    "doneTitle": "All caught up!",
+    "doneBody": "You’ve reviewed every word due today.",
+    "nextReview": "Next review {{when}}.",
+    "browse": "Browse all vocabulary"
+  },
+  "browse": {
+    "region": "Words",
+    "empty": "No words here yet.",
+    "emptySaved": "Save words from the subtitles while you watch, and they’ll appear here.",
+    "dueToday": "Review today",
+    "due": "Review {{when}}"
+  },
+  "today": {
+    "title": "Today’s review",
+    "ring": "{{done}} / {{total}}",
+    "ringUnit": "words",
+    "summary": "{{done}} of {{total}} words reviewed",
+    "keepGoing": "Keep going!",
+    "remaining_one": "{{count}} more word to strengthen your memory.",
+    "remaining_other": "{{count}} more words to strengthen your memory.",
+    "doneTitle": "Great work!",
+    "doneBody": "Come back tomorrow for your next review."
+  },
+  "schedule": {
+    "title": "Spaced repetition",
+    "next": "Next reviews",
+    "upcoming_one": "{{count}} word {{when}}",
+    "upcoming_other": "{{count}} words {{when}}",
+    "none": "Nothing scheduled yet.",
+    "howItWorks": "How it works",
+    "explanation": "Each word comes back just before you’re likely to forget it. Answer honestly: “Again” shows it later today, and the easier a word feels, the longer the gap before you see it next."
+  },
+  "progress": {
+    "title": "Learning progress",
+    "season": "Season {{number}}",
+    "continueSeries": "Continue {{show}}",
+    "glance": "Your learning at a glance",
+    "overall": "Overall progress",
+    "episodes": "{{done}} / {{total}} episodes",
+    "words": "{{done}} / {{total}} vocabulary words",
+    "grammar": "{{done}} / {{total}} grammar topics",
+    "streak": "Your streak",
+    "streakDays_one": "{{count}} day",
+    "streakDays_other": "{{count}} days",
+    "streakNote": "Keep it up!",
+    "streakStart": "Watch an episode today to start a streak.",
+    "series": "Series progress",
+    "episode": "E{{number}}",
+    "status": {
+      "completed": "Completed",
+      "current": "In progress",
+      "upcoming": "Not started"
+    },
+    "skills": "Skill progress",
+    "skill": {
+      "comprehension": "Comprehension",
+      "speaking": "Speaking",
+      "vocabulary": "Vocabulary",
+      "grammar": "Grammar"
+    },
+    "achievements": "Achievements",
+    "achievement": {
+      "firstEpisode": "First episode",
+      "episodes": "{{count}} episodes",
+      "conversations": "{{count}} conversations",
+      "words": "{{count}} words"
+    },
+    "earned": "earned",
+    "locked": "locked",
+    "nextGoal": "Next goal",
+    "goal": "Complete Episode {{number}}: <title>{{title}}</title>.",
+    "continue": "Continue",
+    "allDone": "You’ve finished every episode in this series. Explore something new!",
+    "explore": "Explore series"
+  }
+}

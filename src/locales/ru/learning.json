@@ -1,0 +1,120 @@
+{
+  "eyebrow": "Мой {{language}}",
+  "vocabulary": {
+    "title": "Словарь и практика",
+    "collections": "Наборы слов",
+    "lists": {
+      "review": "Повторить сегодня",
+      "all": "Весь словарь",
+      "show": "Из сериала",
+      "saved": "Сохранённые слова"
+    },
+    "count_one": "{{count}} слово",
+    "count_few": "{{count}} слова",
+    "count_many": "{{count}} слов",
+    "count_other": "{{count}} слова"
+  },
+  "card": {
+    "listen": "Послушать «{{term}}»",
+    "listenExample": "Послушать пример",
+    "save": "Сохранить слово",
+    "saved": "Сохранено"
+  },
+  "review": {
+    "region": "Повторение карточек",
+    "showAnswer": "Показать ответ",
+    "rate": "Насколько хорошо вы помните?",
+    "ratings": {
+      "again": "Снова",
+      "hard": "Трудно",
+      "good": "Хорошо",
+      "easy": "Легко"
+    },
+    "soon": "скоро",
+    "failed": "Ответ не сохранился. Попробуйте ещё раз.",
+    "remaining_one": "Осталось повторить {{count}} слово",
+    "remaining_few": "Осталось повторить {{count}} слова",
+    "remaining_many": "Осталось повторить {{count}} слов",
+    "remaining_other": "Осталось повторить {{count}} слова",
+    "doneTitle": "Всё повторено!",
+    "doneBody": "Вы повторили все слова на сегодня.",
+    "nextReview": "Следующее повторение {{when}}.",
+    "browse": "Открыть весь словарь"
+  },
+  "browse": {
+    "region": "Слова",
+    "empty": "Здесь пока нет слов.",
+    "emptySaved": "Сохраняйте слова из субтитров во время просмотра — они появятся здесь.",
+    "dueToday": "Повторить сегодня",
+    "due": "Повторить {{when}}"
+  },
+  "today": {
+    "title": "Повторение на сегодня",
+    "ring": "{{done}} / {{total}}",
+    "ringUnit": "слов",
+    "summary": "Повторено {{done}} из {{total}} слов",
+    "keepGoing": "Так держать!",
+    "remaining_one": "Ещё {{count}} слово, чтобы закрепить память.",
+    "remaining_few": "Ещё {{count}} слова, чтобы закрепить память.",
+    "remaining_many": "Ещё {{count}} слов, чтобы закрепить память.",
+    "remaining_other": "Ещё {{count}} слова, чтобы закрепить память.",
+    "doneTitle": "Отличная работа!",
+    "doneBody": "Возвращайтесь завтра к следующему повторению."
+  },
+  "schedule": {
+    "title": "Интервальное повторение",
+    "next": "Следующие повторения",
+    "upcoming_one": "{{count}} слово {{when}}",
+    "upcoming_few": "{{count}} слова {{when}}",
+    "upcoming_many": "{{count}} слов {{when}}",
+    "upcoming_other": "{{count}} слова {{when}}",
+    "none": "Пока ничего не запланировано.",
+    "howItWorks": "Как это работает",
+    "explanation": "Каждое слово возвращается незадолго до того, как вы его забудете. Отвечайте честно: «Снова» покажет слово ещё раз сегодня, а чем легче слово, тем дольше перерыв до следующего повторения."
+  },
+  "progress": {
+    "title": "Прогресс обучения",
+    "season": "Сезон {{number}}",
+    "continueSeries": "Продолжить «{{show}}»",
+    "glance": "Ваше обучение в цифрах",
+    "overall": "Общий прогресс",
+    "episodes": "{{done}} / {{total}} эпизодов",
+    "words": "{{done}} / {{total}} слов",
+    "grammar": "{{done}} / {{total}} грамматических тем",
+    "streak": "Ваша серия",
+    "streakDays_one": "{{count}} день",
+    "streakDays_few": "{{count}} дня",
+    "streakDays_many": "{{count}} дней",
+    "streakDays_other": "{{count}} дня",
+    "streakNote": "Так держать!",
+    "streakStart": "Посмотрите эпизод сегодня, чтобы начать серию.",
+    "series": "Прогресс по сериалу",
+    "episode": "Э{{number}}",
+    "status": {
+      "completed": "Пройден",
+      "current": "В процессе",
+      "upcoming": "Не начат"
+    },
+    "skills": "Навыки",
+    "skill": {
+      "comprehension": "Понимание",
+      "speaking": "Говорение",
+      "vocabulary": "Словарь",
+      "grammar": "Грамматика"
+    },
+    "achievements": "Достижения",
+    "achievement": {
+      "firstEpisode": "Первый эпизод",
+      "episodes": "Эпизодов: {{count}}",
+      "conversations": "Диалогов: {{count}}",
+      "words": "Слов: {{count}}"
+    },
+    "earned": "получено",
+    "locked": "не получено",
+    "nextGoal": "Следующая цель",
+    "goal": "Пройдите эпизод {{number}}: <title>{{title}}</title>.",
+    "continue": "Продолжить",
+    "allDone": "Вы прошли все эпизоды этого сериала. Откройте что-то новое!",
+    "explore": "Каталог сериалов"
+  }
+}

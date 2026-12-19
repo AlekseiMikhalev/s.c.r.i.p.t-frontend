@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SCREEN_PATH, formatScreenNumber, screenManifest } from './screenManifest';
+import { formatScreenNumber, mockupUrl, screenManifest } from './screenManifest';
 
 const publicDir = join(process.cwd(), 'public');
 
@@ -23,8 +23,9 @@ describe('screenManifest', () => {
     expect(existsSync(join(publicDir, image))).toBe(true);
   });
 
-  it('falls back to a screen that exists', () => {
-    expect(screenManifest.some((screen) => screen.path === DEFAULT_SCREEN_PATH)).toBe(true);
+  it('maps screens to viewer URLs under /mockups', () => {
+    expect(mockupUrl('/')).toBe('/mockups');
+    expect(mockupUrl('/home')).toBe('/mockups/home');
   });
 
   it('formats screen numbers with two digits', () => {

@@ -1,0 +1,566 @@
+{
+  "shows": [
+    {
+      "id": "la-nueva-vida",
+      "title": "La Nueva Vida",
+      "contentLanguage": "es-ES",
+      "tagline": {
+        "en": "A fresh start in Granada. New friends, new challenges and lots of Spanish.",
+        "ru": "Новая жизнь в Гранаде. Новые друзья, новые испытания и много испанского."
+      },
+      "description": {
+        "en": "Follow Alba as she starts a new life in Granada. Make choices, solve real-life situations and learn everyday Spanish along the way.",
+        "ru": "Следите за Альбой, которая начинает новую жизнь в Гранаде. Принимайте решения, справляйтесь с жизненными ситуациями и учите повседневный испанский по ходу истории."
+      },
+      "about": {
+        "en": "Alba has just moved from Madrid to Granada for a job in a small hotel. Over six episodes she finds her feet, makes friends with Hugo and his group, and decides what kind of life she wants. Characters speak at a natural pace, with subtitles you control.",
+        "ru": "Альба только что переехала из Мадрида в Гранаду, чтобы работать в небольшом отеле. За шесть эпизодов она осваивается, знакомится с Уго и его друзьями и решает, какой жизни хочет. Персонажи говорят в естественном темпе, а субтитрами управляете вы."
+      },
+      "learningFocus": [
+        {
+          "en": "Introducing yourself and others",
+          "ru": "Как представиться и познакомить других"
+        },
+        {
+          "en": "Talking about what you like with gustar",
+          "ru": "Как говорить о том, что нравится, с gustar"
+        },
+        {
+          "en": "Making, accepting and declining plans",
+          "ru": "Как предлагать планы, соглашаться и отказываться"
+        },
+        {
+          "en": "Everyday vocabulary: café, work, the city",
+          "ru": "Повседневная лексика: кафе, работа, город"
+        }
+      ],
+      "topics": {
+        "en": "Friends, work, culture",
+        "ru": "Друзья, работа, культура"
+      },
+      "imageUrl": "/images/content/la-nueva-vida.webp",
+      "heroImageUrl": "/images/content/la-nueva-vida-hero.webp",
+      "level": {
+        "min": "A1",
+        "max": "A2"
+      },
+      "categories": ["everyday-life"],
+      "featured": true,
+      "minutesPerEpisode": 45,
+      "seasons": [
+        {
+          "number": 1,
+          "episodes": [
+            {
+              "id": "s1e1",
+              "number": 1,
+              "title": "Un nuevo comienzo",
+              "summary": {
+                "en": "A fresh start in Granada.",
+                "ru": "Новое начало в Гранаде."
+              },
+              "durationMinutes": 45,
+              "thumbnailUrl": "/images/content/la-nueva-vida-s1e1.webp"
+            },
+            {
+              "id": "s1e2",
+              "number": 2,
+              "title": "Nuevos amigos",
+              "summary": {
+                "en": "Alba meets new people.",
+                "ru": "Альба знакомится с новыми людьми."
+              },
+              "durationMinutes": 44,
+              "thumbnailUrl": "/images/content/la-nueva-vida-s1e2.webp"
+            },
+            {
+              "id": "s1e3",
+              "number": 3,
+              "title": "En el trabajo",
+              "summary": {
+                "en": "A new opportunity.",
+                "ru": "Новая возможность."
+              },
+              "durationMinutes": 44,
+              "thumbnailUrl": "/images/content/la-nueva-vida-s1e3.webp"
+            },
+            {
+              "id": "s1e4",
+              "number": 4,
+              "title": "Un plan inesperado",
+              "summary": {
+                "en": "A surprise invitation.",
+                "ru": "Неожиданное приглашение."
+              },
+              "durationMinutes": 45,
+              "thumbnailUrl": "/images/content/la-nueva-vida-s1e4.webp"
+            },
+            {
+              "id": "s1e5",
+              "number": 5,
+              "title": "Pequeños retos",
+              "summary": {
+                "en": "Everyday challenges.",
+                "ru": "Повседневные трудности."
+              },
+              "durationMinutes": 44,
+              "thumbnailUrl": "/images/content/la-nueva-vida-s1e5.webp"
+            },
+            {
+              "id": "s1e6",
+              "number": 6,
+              "title": "Una gran decisión",
+              "summary": {
+                "en": "It’s time to choose.",
+                "ru": "Время сделать выбор."
+              },
+              "durationMinutes": 47,
+              "thumbnailUrl": "/images/content/la-nueva-vida-s1e6.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "un-verano-en-valencia",
+      "title": "Un Verano en Valencia",
+      "contentLanguage": "es-ES",
+      "tagline": {
+        "en": "Sun, sea and Spanish. A summer full of real conversations.",
+        "ru": "Солнце, море и испанский. Лето, полное настоящих разговоров."
+      },
+      "description": {
+        "en": "Sun, sea and Spanish. A summer full of real conversations.",
+        "ru": "Солнце, море и испанский. Лето, полное настоящих разговоров."
+      },
+      "about": {
+        "en": "Lucas spends a summer with his Spanish host family in Valencia. Beaches, markets and festivals give him plenty of reasons to talk.",
+        "ru": "Лукас проводит лето в испанской семье в Валенсии. Пляжи, рынки и праздники дают ему много поводов для разговоров."
+      },
+      "learningFocus": [
+        {
+          "en": "Ordering food and drinks",
+          "ru": "Как заказать еду и напитки"
+        },
+        {
+          "en": "Talking about the weather and plans",
+          "ru": "Как говорить о погоде и планах"
+        },
+        {
+          "en": "Family vocabulary",
+          "ru": "Лексика о семье"
+        }
+      ],
+      "topics": {
+        "en": "Travel, family, food",
+        "ru": "Путешествия, семья, еда"
+      },
+      "imageUrl": "/images/content/un-verano-en-valencia.webp",
+      "heroImageUrl": "/images/content/un-verano-en-valencia.webp",
+      "level": {
+        "min": "A1",
+        "max": "A2"
+      },
+      "categories": ["travel", "everyday-life"],
+      "featured": false,
+      "minutesPerEpisode": 40,
+      "seasons": [
+        {
+          "number": 1,
+          "episodes": [
+            {
+              "id": "s1e1",
+              "number": 1,
+              "title": "Llegada a la playa",
+              "summary": {
+                "en": "Arriving at the coast.",
+                "ru": "Приезд на побережье."
+              },
+              "durationMinutes": 38,
+              "thumbnailUrl": "/images/content/un-verano-en-valencia.webp"
+            },
+            {
+              "id": "s1e2",
+              "number": 2,
+              "title": "La paella del domingo",
+              "summary": {
+                "en": "A family Sunday lunch.",
+                "ru": "Семейный воскресный обед."
+              },
+              "durationMinutes": 40,
+              "thumbnailUrl": "/images/content/un-verano-en-valencia.webp"
+            },
+            {
+              "id": "s1e3",
+              "number": 3,
+              "title": "Fallas y fuegos",
+              "summary": {
+                "en": "The city celebrates.",
+                "ru": "Город празднует."
+              },
+              "durationMinutes": 41,
+              "thumbnailUrl": "/images/content/un-verano-en-valencia.webp"
+            },
+            {
+              "id": "s1e4",
+              "number": 4,
+              "title": "Un día en barco",
+              "summary": {
+                "en": "Out on the water.",
+                "ru": "Прогулка на лодке."
+              },
+              "durationMinutes": 39,
+              "thumbnailUrl": "/images/content/un-verano-en-valencia.webp"
+            },
+            {
+              "id": "s1e5",
+              "number": 5,
+              "title": "Hasta pronto",
+              "summary": {
+                "en": "Saying goodbye.",
+                "ru": "Прощание."
+              },
+              "durationMinutes": 42,
+              "thumbnailUrl": "/images/content/un-verano-en-valencia.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amigos-de-siempre",
+      "title": "Amigos de Siempre",
+      "contentLanguage": "es-ES",
+      "tagline": {
+        "en": "Friendship, plans and everyday life in a Spanish town.",
+        "ru": "Дружба, планы и повседневная жизнь в испанском городке."
+      },
+      "description": {
+        "en": "Friendship, plans and everyday life in a Spanish town.",
+        "ru": "Дружба, планы и повседневная жизнь в испанском городке."
+      },
+      "about": {
+        "en": "Four friends who grew up together reunite in their home town for a summer. Old jokes, new plans and a few disagreements.",
+        "ru": "Четверо друзей детства снова встречаются летом в родном городке. Старые шутки, новые планы и пара разногласий."
+      },
+      "learningFocus": [
+        {
+          "en": "Describing people and feelings",
+          "ru": "Как описывать людей и чувства"
+        },
+        {
+          "en": "Agreeing and disagreeing politely",
+          "ru": "Как вежливо соглашаться и спорить"
+        },
+        {
+          "en": "Past experiences with the preterite",
+          "ru": "Прошлый опыт: pretérito indefinido"
+        }
+      ],
+      "topics": {
+        "en": "Friendship, family, feelings",
+        "ru": "Дружба, семья, чувства"
+      },
+      "imageUrl": "/images/content/amigos-de-siempre.webp",
+      "heroImageUrl": "/images/content/amigos-de-siempre.webp",
+      "level": {
+        "min": "A1",
+        "max": "A2"
+      },
+      "categories": ["relationships", "everyday-life"],
+      "featured": false,
+      "minutesPerEpisode": 42,
+      "seasons": [
+        {
+          "number": 1,
+          "episodes": [
+            {
+              "id": "s1e1",
+              "number": 1,
+              "title": "El reencuentro",
+              "summary": {
+                "en": "Old friends meet again.",
+                "ru": "Встреча старых друзей."
+              },
+              "durationMinutes": 42,
+              "thumbnailUrl": "/images/content/amigos-de-siempre.webp"
+            },
+            {
+              "id": "s1e2",
+              "number": 2,
+              "title": "La cena",
+              "summary": {
+                "en": "Dinner and stories.",
+                "ru": "Ужин и истории."
+              },
+              "durationMinutes": 40,
+              "thumbnailUrl": "/images/content/amigos-de-siempre.webp"
+            },
+            {
+              "id": "s1e3",
+              "number": 3,
+              "title": "Un favor",
+              "summary": {
+                "en": "Someone needs help.",
+                "ru": "Кому-то нужна помощь."
+              },
+              "durationMinutes": 41,
+              "thumbnailUrl": "/images/content/amigos-de-siempre.webp"
+            },
+            {
+              "id": "s1e4",
+              "number": 4,
+              "title": "La discusión",
+              "summary": {
+                "en": "A misunderstanding.",
+                "ru": "Недоразумение."
+              },
+              "durationMinutes": 43,
+              "thumbnailUrl": "/images/content/amigos-de-siempre.webp"
+            },
+            {
+              "id": "s1e5",
+              "number": 5,
+              "title": "Hacer las paces",
+              "summary": {
+                "en": "Making up.",
+                "ru": "Примирение."
+              },
+              "durationMinutes": 40,
+              "thumbnailUrl": "/images/content/amigos-de-siempre.webp"
+            },
+            {
+              "id": "s1e6",
+              "number": 6,
+              "title": "La fiesta del pueblo",
+              "summary": {
+                "en": "The town festival.",
+                "ru": "Городской праздник."
+              },
+              "durationMinutes": 44,
+              "thumbnailUrl": "/images/content/amigos-de-siempre.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-el-trabajo",
+      "title": "En el Trabajo",
+      "contentLanguage": "es-ES",
+      "tagline": {
+        "en": "Spanish at work. Meetings, teamwork and new opportunities.",
+        "ru": "Испанский на работе. Встречи, командная работа и новые возможности."
+      },
+      "description": {
+        "en": "Spanish at work. Meetings, teamwork and new opportunities.",
+        "ru": "Испанский на работе. Встречи, командная работа и новые возможности."
+      },
+      "about": {
+        "en": "Marco joins a busy café-bakery in Seville and learns the job, the team and the language of work.",
+        "ru": "Марко устраивается в оживлённую кафе-пекарню в Севилье и осваивает работу, команду и рабочий язык."
+      },
+      "learningFocus": [
+        {
+          "en": "Workplace vocabulary",
+          "ru": "Рабочая лексика"
+        },
+        {
+          "en": "Polite requests and offers",
+          "ru": "Вежливые просьбы и предложения"
+        },
+        {
+          "en": "Talking about routines",
+          "ru": "Как рассказывать о распорядке дня"
+        }
+      ],
+      "topics": {
+        "en": "Work, teamwork, customers",
+        "ru": "Работа, команда, клиенты"
+      },
+      "imageUrl": "/images/content/en-el-trabajo.webp",
+      "heroImageUrl": "/images/content/en-el-trabajo.webp",
+      "level": {
+        "min": "A2",
+        "max": "A2"
+      },
+      "categories": ["work-study"],
+      "featured": false,
+      "minutesPerEpisode": 41,
+      "seasons": [
+        {
+          "number": 1,
+          "episodes": [
+            {
+              "id": "s1e1",
+              "number": 1,
+              "title": "Primer día",
+              "summary": {
+                "en": "A new job begins.",
+                "ru": "Начало новой работы."
+              },
+              "durationMinutes": 40,
+              "thumbnailUrl": "/images/content/en-el-trabajo.webp"
+            },
+            {
+              "id": "s1e2",
+              "number": 2,
+              "title": "La reunión",
+              "summary": {
+                "en": "Your first team meeting.",
+                "ru": "Первая встреча с командой."
+              },
+              "durationMinutes": 42,
+              "thumbnailUrl": "/images/content/en-el-trabajo.webp"
+            },
+            {
+              "id": "s1e3",
+              "number": 3,
+              "title": "El cliente",
+              "summary": {
+                "en": "A difficult customer.",
+                "ru": "Сложный клиент."
+              },
+              "durationMinutes": 41,
+              "thumbnailUrl": "/images/content/en-el-trabajo.webp"
+            },
+            {
+              "id": "s1e4",
+              "number": 4,
+              "title": "Trabajo en equipo",
+              "summary": {
+                "en": "Working together.",
+                "ru": "Работаем вместе."
+              },
+              "durationMinutes": 40,
+              "thumbnailUrl": "/images/content/en-el-trabajo.webp"
+            },
+            {
+              "id": "s1e5",
+              "number": 5,
+              "title": "La propuesta",
+              "summary": {
+                "en": "Pitching an idea.",
+                "ru": "Представляем идею."
+              },
+              "durationMinutes": 43,
+              "thumbnailUrl": "/images/content/en-el-trabajo.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de-viaje",
+      "title": "De Viaje",
+      "contentLanguage": "es-ES",
+      "tagline": {
+        "en": "Useful Spanish for travelling, getting around and making plans.",
+        "ru": "Полезный испанский для поездок, передвижения по городу и планов."
+      },
+      "description": {
+        "en": "Useful Spanish for travelling, getting around and making plans.",
+        "ru": "Полезный испанский для поездок, передвижения по городу и планов."
+      },
+      "about": {
+        "en": "Sara travels across Spain by train. Every stop brings a new situation: tickets, hotels, directions and new people.",
+        "ru": "Сара путешествует по Испании на поезде. Каждая остановка — новая ситуация: билеты, отели, маршруты и новые люди."
+      },
+      "learningFocus": [
+        {
+          "en": "Buying tickets and booking rooms",
+          "ru": "Как купить билеты и забронировать номер"
+        },
+        {
+          "en": "Asking for and giving directions",
+          "ru": "Как спросить и объяснить дорогу"
+        },
+        {
+          "en": "Numbers, times and dates",
+          "ru": "Числа, время и даты"
+        }
+      ],
+      "topics": {
+        "en": "Travel, transport, hotels",
+        "ru": "Путешествия, транспорт, отели"
+      },
+      "imageUrl": "/images/content/de-viaje.webp",
+      "heroImageUrl": "/images/content/de-viaje.webp",
+      "level": {
+        "min": "A1",
+        "max": "A2"
+      },
+      "categories": ["travel"],
+      "featured": false,
+      "minutesPerEpisode": 37,
+      "seasons": [
+        {
+          "number": 1,
+          "episodes": [
+            {
+              "id": "s1e1",
+              "number": 1,
+              "title": "En la estación",
+              "summary": {
+                "en": "Catching the train.",
+                "ru": "Успеть на поезд."
+              },
+              "durationMinutes": 36,
+              "thumbnailUrl": "/images/content/de-viaje.webp"
+            },
+            {
+              "id": "s1e2",
+              "number": 2,
+              "title": "El hotel",
+              "summary": {
+                "en": "Checking in.",
+                "ru": "Заселение."
+              },
+              "durationMinutes": 37,
+              "thumbnailUrl": "/images/content/de-viaje.webp"
+            },
+            {
+              "id": "s1e3",
+              "number": 3,
+              "title": "Perdidos",
+              "summary": {
+                "en": "Asking for directions.",
+                "ru": "Как спросить дорогу."
+              },
+              "durationMinutes": 38,
+              "thumbnailUrl": "/images/content/de-viaje.webp"
+            },
+            {
+              "id": "s1e4",
+              "number": 4,
+              "title": "Vuelta a casa",
+              "summary": {
+                "en": "Heading home.",
+                "ru": "Дорога домой."
+              },
+              "durationMinutes": 36,
+              "thumbnailUrl": "/images/content/de-viaje.webp"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "learner": {
+    "language": "es-ES",
+    "level": {
+      "min": "A1",
+      "max": "A2"
+    }
+  },
+  "progress": {
+    "la-nueva-vida/s1e1": 1,
+    "la-nueva-vida/s1e2": 0.2
+  },
+  "continueWatching": {
+    "showId": "la-nueva-vida",
+    "episodeId": "s1e2"
+  },
+  "recommended": ["la-nueva-vida", "un-verano-en-valencia", "amigos-de-siempre"],
+  "learningList": ["la-nueva-vida"]
+}

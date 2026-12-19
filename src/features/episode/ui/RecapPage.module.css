@@ -1,0 +1,262 @@
+.page {
+  display: grid;
+  min-height: 100dvh;
+  grid-template-rows: auto 1fr;
+  isolation: isolate;
+}
+
+.main {
+  display: grid;
+  align-items: start;
+  gap: 28px;
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  padding: 8px clamp(16px, 2.4vw, 40px) 40px;
+}
+
+.content {
+  display: grid;
+  gap: 28px;
+}
+
+.hero {
+  display: grid;
+  align-items: start;
+  gap: 32px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.poster {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 8.5;
+  border-radius: var(--radius-lg);
+}
+
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border: 3px solid var(--color-text);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 22%);
+  transform: translate(-50%, -50%);
+}
+
+.play svg {
+  fill: currentcolor;
+}
+
+.heroText {
+  display: grid;
+  gap: 12px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  font-size: var(--font-size-title);
+  font-weight: 600;
+}
+
+.titleIcon {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.finished {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.story {
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: 1.2rem;
+}
+
+.sectionTitle {
+  margin: 0 0 14px;
+  font-size: var(--font-size-section);
+  font-weight: 500;
+}
+
+.cards {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  gap: 16px;
+  padding: 20px 22px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+}
+
+.cardIcon {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+
+.cardTitle {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.cardBody {
+  display: block;
+  margin: 0;
+  color: var(--color-text-soft);
+}
+
+.row {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.meters {
+  display: grid;
+  margin: 0;
+  padding: 6px 22px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  list-style: none;
+}
+
+.next {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.next:hover {
+  background: var(--glass-bg-hover);
+}
+
+.nextImage {
+  position: relative;
+  display: grid;
+  width: 200px;
+  flex: none;
+  place-items: center;
+}
+
+.nextImage img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.nextImage svg {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+}
+
+.nextTitle {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 1.2rem;
+}
+
+.nextTitle span {
+  display: block;
+}
+
+.side {
+  display: grid;
+  gap: 24px;
+}
+
+.panel {
+  display: grid;
+  gap: 18px;
+  padding: 24px 28px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: var(--font-size-section);
+  font-weight: 500;
+}
+
+.mastery {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.takeaways {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.takeaways li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 1.1rem;
+}
+
+.takeawayIcon {
+  display: inline-grid;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: var(--glass-bg);
+}
+
+.continue {
+  width: 100%;
+}
+
+@media (width <= 1100px) {
+  .main,
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

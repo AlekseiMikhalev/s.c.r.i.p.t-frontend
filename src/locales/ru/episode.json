@@ -1,0 +1,123 @@
+{
+  "back": "Назад: {{show}}",
+  "header": {
+    "subtitle": "S{{season}} · E{{episode}} {{title}}"
+  },
+  "journey": {
+    "label": "Этапы эпизода",
+    "watch": "Просмотр",
+    "practice": "Практика",
+    "decide": "Выбор",
+    "recap": "Итоги",
+    "done": "{{step}}, пройдено"
+  },
+  "error": "Не удалось сохранить. Проверьте соединение и попробуйте снова.",
+  "character": {
+    "title": "Выберите персонажа",
+    "lead": "Посмотрите на историю с другой стороны. У всех персонажей одни и те же эпизоды и учебные цели.",
+    "legend": "Персонажи",
+    "youWill": "Играя за персонажа {{name}}, вы…",
+    "continue": "Продолжить: {{name}}"
+  },
+  "briefing": {
+    "episode": "Эпизод {{number}}",
+    "play": "Смотреть эпизод {{number}}",
+    "duration": "≈ {{minutes}} мин",
+    "youWill": "В этом эпизоде вы…",
+    "start": "Начать эпизод {{number}}",
+    "resume": "Продолжить эпизод {{number}}",
+    "tabs": {
+      "label": "Об эпизоде",
+      "overview": "Обзор",
+      "moments": "Ключевые моменты",
+      "vocabulary": "Лексика ({{count}})",
+      "grammar": "Грамматика"
+    },
+    "summary": "Краткое содержание",
+    "watchFrom": "Смотреть с {{time}}: {{title}}"
+  },
+  "player": {
+    "label": "Видеоплеер",
+    "poster": "Кадр из эпизода",
+    "play": "Воспроизвести",
+    "pause": "Пауза",
+    "back10": "Назад на 10 секунд",
+    "seek": "Позиция воспроизведения",
+    "position": "{{current}} из {{total}}",
+    "mute": "Без звука",
+    "subtitles": "Субтитры",
+    "subtitleModes": {
+      "both": "ES + перевод",
+      "original": "ES",
+      "off": "Выкл."
+    },
+    "speed": "Скорость",
+    "fullscreen": "Во весь экран",
+    "transcript": "Текст эпизода",
+    "transcriptTitle": "Текст эпизода",
+    "wordHint": "Выделенные слова: выберите, чтобы увидеть значение.",
+    "finished": "Эпизод просмотрен",
+    "toPractice": "Перейти к практике",
+    "skipToPractice": "Сразу к практике"
+  },
+  "word": {
+    "close": "Закрыть",
+    "listen": "Прослушать «{{term}}»",
+    "save": "Сохранить в словарь",
+    "saved": "Сохранено в словаре",
+    "more": "Больше примеров"
+  },
+  "practice": {
+    "subtitle": "Интерактивная практика",
+    "turn": "Реплика {{current}} из {{total}}",
+    "you": "Вы",
+    "play": "Прослушать реплику: {{name}}",
+    "yourTurn": "Ваша очередь",
+    "tapToSpeak": "Нажмите на микрофон и ответьте ({{language}}).",
+    "record": "Записать ответ",
+    "stop": "Остановить и отправить",
+    "recording": "Идёт запись… говорите",
+    "checking": "Проверяем ответ…",
+    "typeInstead": "Ответить текстом",
+    "answerLabel": "Ваш ответ ({{language}})",
+    "send": "Отправить",
+    "suggestions": "Варианты ответа",
+    "skip": "Пропустить",
+    "micDenied": "Доступ к микрофону запрещён. Разрешите его в настройках сайта или выберите/напишите ответ.",
+    "micUnavailable": "Запись здесь недоступна. Напишите или выберите ответ.",
+    "tryAgain": "Ответить иначе",
+    "continue": "Продолжить",
+    "support": "Помощь в обучении",
+    "supportTabs": {
+      "hint": "Подсказка",
+      "explain": "Объяснение",
+      "practice": "Практика"
+    },
+    "examples": "Примеры:"
+  },
+  "decide": {
+    "subtitle": "Ваше решение",
+    "confirm": "Подтвердить выбор"
+  },
+  "recap": {
+    "subtitle": "Итоги эпизода",
+    "title": "Эпизод пройден!",
+    "finished": "Вы прошли эпизод {{number}}: <title>{{title}}</title>.",
+    "rewatch": "Пересмотреть эпизод {{number}}",
+    "learned": "Что вы изучили",
+    "vocabulary": "Лексика ({{count}})",
+    "grammar": "Грамматика",
+    "communication": "Общение",
+    "performance": "Ваши результаты",
+    "comprehension": "Понимание",
+    "speaking": "Говорение",
+    "vocabularyGrammar": "Лексика и грамматика",
+    "progress": "Ваш прогресс",
+    "mastery": "Освоение эпизода",
+    "takeaways": "Главное",
+    "nextUp": "Далее",
+    "nextEpisode": "Эпизод {{number}}",
+    "continueNext": "К эпизоду {{number}}",
+    "backToShow": "Назад: {{show}}"
+  }
+}

@@ -1,0 +1,36 @@
+.meter {
+  display: grid;
+  align-items: center;
+  gap: 14px;
+  grid-template-columns: auto minmax(0, 1.2fr) minmax(60px, 1fr) auto;
+  padding: 14px 0;
+}
+
+.meter + .meter {
+  border-top: 1px solid var(--glass-border);
+}
+
+.icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.bar {
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-hover);
+}
+
+.fill {
+  display: block;
+  width: var(--value);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+}
+
+.percent {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}

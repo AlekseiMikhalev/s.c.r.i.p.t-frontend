@@ -1,0 +1,115 @@
+{
+  "notifications": [
+    {
+      "id": "n-streak",
+      "kind": "streak",
+      "title": {
+        "en": "Keep your streak!",
+        "ru": "Не прерывайте серию!"
+      },
+      "body": {
+        "en": "Complete an episode today to keep your 6-day streak.",
+        "ru": "Пройдите эпизод сегодня, чтобы сохранить серию из 6 дней."
+      },
+      "minutesAgo": 120,
+      "read": false,
+      "link": "/shows/la-nueva-vida/episodes/s1e2/briefing"
+    },
+    {
+      "id": "n-achievement",
+      "kind": "achievement",
+      "title": {
+        "en": "Achievement unlocked!",
+        "ru": "Новое достижение!"
+      },
+      "body": {
+        "en": "You completed 10 conversations.",
+        "ru": "Вы провели 10 диалогов."
+      },
+      "minutesAgo": 1500,
+      "read": false,
+      "link": "/progress"
+    },
+    {
+      "id": "n-episode",
+      "kind": "episode",
+      "title": {
+        "en": "New episode available",
+        "ru": "Новый эпизод"
+      },
+      "body": {
+        "en": "Episode 3: En el trabajo is ready to watch.",
+        "ru": "Эпизод 3: En el trabajo уже доступен."
+      },
+      "minutesAgo": 1600,
+      "read": true,
+      "link": "/shows/la-nueva-vida/episodes/s1e3/briefing"
+    },
+    {
+      "id": "n-weekly",
+      "kind": "progress",
+      "title": {
+        "en": "Weekly progress",
+        "ru": "Итоги недели"
+      },
+      "body": {
+        "en": "You learned 18 new words and improved speaking by 5%.",
+        "ru": "Вы выучили 18 новых слов и улучшили говорение на 5%."
+      },
+      "minutesAgo": 2900,
+      "read": true,
+      "link": "/progress"
+    },
+    {
+      "id": "n-reminder",
+      "kind": "reminder",
+      "title": {
+        "en": "Practice reminder",
+        "ru": "Напоминание о практике"
+      },
+      "body": {
+        "en": "A quick 5-minute review will strengthen your memory.",
+        "ru": "Короткое 5-минутное повторение укрепит память."
+      },
+      "minutesAgo": 4400,
+      "read": true,
+      "link": "/vocabulary"
+    }
+  ],
+  "recent": [
+    {
+      "id": "a1",
+      "kind": "episode",
+      "minutesAgo": 40,
+      "episode": {
+        "number": 2,
+        "title": "Nuevos amigos"
+      }
+    },
+    {
+      "id": "a2",
+      "kind": "speaking",
+      "minutesAgo": 55,
+      "minutes": 8
+    },
+    {
+      "id": "a3",
+      "kind": "vocabulary",
+      "minutesAgo": 72,
+      "count": 12
+    },
+    {
+      "id": "a4",
+      "kind": "streak",
+      "minutesAgo": 74,
+      "days": 6
+    }
+  ],
+  "week": {
+    "episodes": 3,
+    "speakingMinutes": 42,
+    "wordsLearned": 36,
+    "progressDelta": 8,
+    "minutes": [6, 5, 14, 16, 28, 36, 26]
+  }
+}

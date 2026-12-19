@@ -7,20 +7,23 @@ test.describe('interface language', () => {
     const page = await context.newPage();
     await page.goto('/home');
 
-    await expect(page.getByRole('button', { name: 'Следующий экран' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Продолжите историю' })).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
     await context.close();
   });
 
-  test('switches to Russian and remembers the choice', async ({ page }) => {
+  test('switches to Russian from the account menu and remembers the choice', async ({ page }) => {
     await page.goto('/home');
+    await page.getByRole('button', { name: 'Account menu for Emma' }).click();
     await page.getByRole('combobox', { name: 'Interface language' }).selectOption('ru');
 
-    await expect(page.getByRole('button', { name: 'Следующий экран' })).toBeVisible();
+    // UI copy and backend content (episode summaries) both switch language.
+    await expect(page.getByRole('heading', { level: 1, name: 'Продолжите историю' })).toBeVisible();
+    await expect(page.getByText('Осталось 35 мин')).toBeVisible();
     await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
 
     await page.reload();
-    await expect(page.getByRole('combobox', { name: 'Язык интерфейса' })).toHaveValue('ru');
+    await expect(page.getByRole('navigation', { name: 'Основная навигация' })).toBeVisible();
 
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])

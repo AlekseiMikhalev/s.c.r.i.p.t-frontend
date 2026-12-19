@@ -1,0 +1,83 @@
+.list {
+  position: relative;
+  display: grid;
+  margin: 0;
+  padding: 0 0 0 28px;
+  list-style: none;
+}
+
+/* The timeline rail. */
+.list::before {
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 6px;
+  width: 2px;
+  background: var(--color-text-soft);
+  content: '';
+}
+
+.item {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.item + .item {
+  border-top: 1px solid var(--glass-border);
+}
+
+/* The rail's dot for this entry. */
+.item::before {
+  position: absolute;
+  top: 50%;
+  left: -27px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  content: '';
+  transform: translateY(-50%);
+}
+
+.icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--glass-bg-hover);
+}
+
+.icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.text {
+  font-size: 1.1rem;
+}
+
+.time {
+  color: var(--color-text-soft);
+  white-space: nowrap;
+}
+
+.empty {
+  margin: 0;
+  color: var(--color-text-soft);
+}
+
+@media (width <= 560px) {
+  .item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .time {
+    grid-column: 2;
+    font-size: 0.9rem;
+  }
+}

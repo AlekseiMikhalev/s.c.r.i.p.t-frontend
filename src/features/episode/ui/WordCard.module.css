@@ -1,0 +1,112 @@
+.card {
+  display: grid;
+  width: min(420px, calc(100vw - 32px));
+  gap: 14px;
+  padding: 22px 24px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg-strong);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  outline: none;
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.listen {
+  width: 44px;
+  height: 44px;
+}
+
+.term {
+  flex: 1;
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 600;
+}
+
+.close {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--glass-bg-hover);
+}
+
+.meaning {
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: 1.15rem;
+}
+
+.example {
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  font-size: 1.15rem;
+}
+
+.example p {
+  margin: 0;
+}
+
+.translation {
+  color: var(--color-text-soft);
+  font-style: italic;
+}
+
+.actions {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.actions li + li {
+  border-top: 1px solid var(--glass-border);
+}
+
+.action {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.05rem;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.action:hover span {
+  text-decoration: underline;
+}
+
+.action[aria-pressed='true'] {
+  color: var(--color-highlight);
+}
+
+.chevron {
+  margin-left: auto;
+}

@@ -4,18 +4,19 @@ The backend enforces authentication, authorisation, entitlements and rate limits
 
 ## Rules in code (enforced where possible)
 
-| Rule                                                                                                             | Enforcement                                                                    |
-| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Network access only through `apiRequest` (CSRF header, timeout, typed errors, response validation)               | ESLint `no-restricted-globals: fetch`                                          |
-| No raw HTML (`dangerouslySetInnerHTML`); highlighted subtitles and rich text are rendered from structured tokens | ESLint `no-restricted-syntax`                                                  |
-| Every API response is validated with zod before use                                                              | `apiRequest` signature                                                         |
-| No tokens or secrets in the browser: sessions are `HttpOnly` cookies; `VITE_*` variables are public              | Review; env schema in `shared/config/env.ts`                                   |
-| Redirect targets from URLs (`?next=`) must be same-origin relative paths                                         | `safeRedirect` helper (with the Sign in screen) + tests                        |
-| Route params and search params are parsed with zod, not trusted                                                  | Review                                                                         |
-| The mock backend never ships in production                                                                       | `npm run check:no-mocks` in CI                                                 |
-| External redirects (billing) only to allow-listed origins                                                        | Helper + tests (with the Subscription screen)                                  |
-| Microphone access only after a user action; tracks stopped on unmount; recording is always visible               | `useMicrophone` tests (with the Conversation screen)                           |
-| No personal data in logs or error reports                                                                        | `ApiContractError` reports the shape mismatch only; error reporting must scrub |
+| Rule                                                                                                             | Enforcement                                                                      |
+| ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Network access only through `apiRequest` (CSRF header, timeout, typed errors, response validation)               | ESLint `no-restricted-globals: fetch`                                            |
+| No raw HTML (`dangerouslySetInnerHTML`); highlighted subtitles and rich text are rendered from structured tokens | ESLint `no-restricted-syntax`                                                    |
+| Every API response is validated with zod before use                                                              | `apiRequest` signature                                                           |
+| No tokens or secrets in the browser: sessions are `HttpOnly` cookies; `VITE_*` variables are public              | Review; env schema in `shared/config/env.ts`                                     |
+| Redirect targets from URLs (`?next=`) must be same-origin relative paths                                         | `shared/lib/safeRedirect.ts` + tests; sign-in and route guards use it            |
+| Route params and search params are parsed with zod, not trusted                                                  | Review                                                                           |
+| The mock backend never ships in production                                                                       | `npm run check:no-mocks` in CI                                                   |
+| External redirects (OAuth, billing) only to allow-listed origins                                                 | `isAllowedExternalUrl`; OAuth and billing sessions refuse other origins (tested) |
+| Microphone access only after a user action; tracks stopped on unmount; recording is always visible               | `shared/media/useMicrophone.ts` + tests                                          |
+| Sign-in errors never reveal whether an account exists; password reset always "succeeds"                          | `formErrorCode` + auth tests                                                     |
+| No personal data in logs or error reports                                                                        | `ApiContractError` reports the shape mismatch only; error reporting must scrub   |
 
 ## HTTP headers for the hosting layer
 
@@ -44,6 +45,8 @@ Cross-Origin-Opener-Policy: same-origin
 ```
 
 Notes:
+
+- Billing leaves the app by top-level navigation (`location.assign`) to Stripe Checkout or the Customer Portal, not by form submission, so `form-action 'self'` stays as is and no Stripe origin is needed in `script-src`, `frame-src` or `connect-src`. The billing return (`/plan?checkout=success`) only shows a banner and refetches; entitlements change from Stripe webhooks on the backend.
 
 - `style-src 'self'` works because styles are CSS Modules files. React applies the `style` prop (used only for dynamic custom properties) through the CSSOM, which `style-src` doesn't restrict; only `<style>` elements and `style` attributes in markup are blocked.
 - Media is served through short-lived signed URLs from the API; `<media-cdn>` is the only external origin.

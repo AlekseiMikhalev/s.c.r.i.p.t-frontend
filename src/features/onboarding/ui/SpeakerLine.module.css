@@ -1,0 +1,54 @@
+.line {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 28px);
+  margin: 0;
+}
+
+.portrait {
+  width: clamp(96px, 14vw, 220px);
+  height: clamp(96px, 14vw, 220px);
+  flex: none;
+  border: 3px solid var(--glass-border);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.bubble {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 24px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+}
+
+.wave {
+  width: 36px;
+  height: 36px;
+  flex: none;
+}
+
+.text {
+  flex: 1;
+  font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.55rem);
+  line-height: 1.35;
+  quotes: none;
+}
+
+.play {
+  flex: none;
+}
+
+@media (width <= 560px) {
+  .line {
+    flex-direction: column;
+  }
+
+  .wave {
+    display: none;
+  }
+}

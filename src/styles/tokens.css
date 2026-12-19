@@ -1,34 +1,68 @@
 /*
- * Design tokens extracted from the approved S.C.R.I.P.T. visual language.
+ * Design tokens extracted from the approved S.C.R.I.P.T. visual language: warm cinematic photography
+ * under frosted-glass panels, cream primary actions, and DM Sans throughout.
  * Components consume tokens through var(--…) and never hard-code brand colours.
- * Fonts are referenced but not yet self-hosted (see docs/architecture.md, "Open decisions").
  */
 :root {
   /* Surfaces */
-  --color-bg: #090b12;
+  --color-bg: #2a271d;
   --color-surface: #151925;
   --color-surface-2: #1b2030;
   --color-viewer-bg: #22251d;
   --color-line: rgb(255 255 255 / 9%);
+  --color-scrim: rgb(28 24 16 / 55%);
+  --color-scrim-strong: rgb(24 20 12 / 78%);
+
+  /* Glass panels */
+  --glass-bg: rgb(255 248 235 / 10%);
+  --glass-bg-hover: rgb(255 248 235 / 17%);
+  --glass-bg-strong: rgb(60 52 36 / 55%);
+  --glass-border: rgb(255 255 255 / 20%);
+  --glass-blur: blur(22px) saturate(140%);
+  --glass-shadow: 0 18px 50px rgb(0 0 0 / 22%);
 
   /* Text */
-  --color-text: #f2f1f7;
-  --color-text-muted: #9295a6;
+  --color-text: #fffaf2;
+  --color-text-soft: rgb(255 250 242 / 84%);
+  --color-text-muted: rgb(255 250 242 / 66%);
+  --color-on-accent: #2b2316;
+  /* Insets and hovers on accent (cream) surfaces */
+  --color-on-accent-subtle: rgb(43 35 22 / 7%);
 
   /* Brand accents */
+  --color-accent: #f8e7c9;
+  --color-accent-hover: #fff1d9;
+  --color-accent-soft: rgb(248 231 201 / 22%);
+  --color-highlight: #f3c98b;
+  --color-notification: #f6b25d;
+  --color-success: #c9dfb0;
   --color-violet: #7770e8;
   --color-violet-2: #a29cff;
   --color-gold: #d8b88c;
   --color-gold-soft: #f0dfc0;
   --color-green: #76c6a0;
-  --color-focus-ring: #e8d6b7;
+  --color-focus-ring: #ffe2ad;
 
-  /* Typography */
-  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Playfair Display', Georgia, serif;
+  /* Typography. DM Sans has no Cyrillic: Russian falls back to the system font. */
+  --font-sans: 'DM Sans Variable', 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-sans);
+  --font-size-hero: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
+  --font-size-title: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+  --font-size-section: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  --font-size-lead: clamp(1rem, 0.92rem + 0.45vw, 1.35rem);
 
   /* Shape */
   --radius-sm: 11px;
   --radius-md: 22px;
+  --radius-lg: 28px;
   --radius-pill: 999px;
+
+  /* Layout */
+  --page-gutter: clamp(16px, 4vw, 60px);
+  --page-max: 1560px;
+  --shell-header-height: 88px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 160ms;
 }

@@ -1,0 +1,1070 @@
+{
+  "characters": [
+    {
+      "id": "alba",
+      "name": "Alba",
+      "role": {
+        "en": "Main character",
+        "ru": "Главная героиня"
+      },
+      "level": {
+        "min": "A1",
+        "max": "A2"
+      },
+      "bio": {
+        "en": "A curious and positive young woman starting a new life in Granada.",
+        "ru": "Любопытная и жизнерадостная девушка, которая начинает новую жизнь в Гранаде."
+      },
+      "portraitUrl": "/images/content/alba-portrait.webp",
+      "promises": [
+        {
+          "en": "Start a new life in Granada",
+          "ru": "Начнёте новую жизнь в Гранаде"
+        },
+        {
+          "en": "Meet new people and build friendships",
+          "ru": "Познакомитесь с людьми и заведёте друзей"
+        },
+        {
+          "en": "Face everyday challenges and make choices",
+          "ru": "Справитесь с бытовыми задачами и будете принимать решения"
+        },
+        {
+          "en": "Improve your Spanish in real-life situations",
+          "ru": "Подтянете испанский в реальных ситуациях"
+        }
+      ]
+    },
+    {
+      "id": "hugo",
+      "name": "Hugo",
+      "role": {
+        "en": "Friend",
+        "ru": "Друг"
+      },
+      "level": {
+        "min": "A2",
+        "max": "A2"
+      },
+      "bio": {
+        "en": "Alba’s new friend, always supportive and full of ideas.",
+        "ru": "Новый друг Альбы, всегда поддержит и полон идей."
+      },
+      "portraitUrl": "/images/content/hugo-portrait.webp",
+      "promises": [
+        {
+          "en": "Run the café on the plaza",
+          "ru": "Будете работать в кафе на площади"
+        },
+        {
+          "en": "Show newcomers around the neighbourhood",
+          "ru": "Покажете новичкам район"
+        },
+        {
+          "en": "Plan trips with friends",
+          "ru": "Будете планировать поездки с друзьями"
+        },
+        {
+          "en": "Practise casual, friendly Spanish",
+          "ru": "Попрактикуете непринуждённый разговорный испанский"
+        }
+      ]
+    },
+    {
+      "id": "lucia",
+      "name": "Lucía",
+      "role": {
+        "en": "Neighbour",
+        "ru": "Соседка"
+      },
+      "level": {
+        "min": "A2",
+        "max": "A2"
+      },
+      "bio": {
+        "en": "A friendly and practical local who helps Alba discover Granada.",
+        "ru": "Дружелюбная и практичная местная жительница, помогает Альбе открыть Гранаду."
+      },
+      "portraitUrl": "/images/content/lucia-portrait.webp",
+      "promises": [
+        {
+          "en": "Help a newcomer settle in",
+          "ru": "Поможете новичку освоиться"
+        },
+        {
+          "en": "Share local tips and traditions",
+          "ru": "Поделитесь местными советами и традициями"
+        },
+        {
+          "en": "Handle everyday errands",
+          "ru": "Решите повседневные дела"
+        },
+        {
+          "en": "Practise practical, everyday Spanish",
+          "ru": "Попрактикуете бытовой испанский"
+        }
+      ]
+    }
+  ],
+  "episode": {
+    "synopsis": "Alba conoce a nuevas personas en Granada y empieza a construir sus primeras amistades.",
+    "summary": {
+      "en": "Alba explores Granada, meets new people and discovers opportunities to make friends. A warm and realistic look at starting a new life in a new city.",
+      "ru": "Альба исследует Гранаду, знакомится с людьми и находит новых друзей. Тёплая и реалистичная история о новой жизни в новом городе."
+    },
+    "topic": {
+      "en": "Everyday life",
+      "ru": "Повседневная жизнь"
+    },
+    "objectives": [
+      {
+        "en": "Learn useful vocabulary about friendship and social life",
+        "ru": "Выучить полезную лексику о дружбе и общении"
+      },
+      {
+        "en": "Practise real conversations in everyday situations",
+        "ru": "Попрактиковать живые диалоги в бытовых ситуациях"
+      },
+      {
+        "en": "Get more comfortable with natural, spoken Spanish",
+        "ru": "Привыкнуть к живому разговорному испанскому"
+      }
+    ],
+    "keyMoments": [
+      {
+        "atSeconds": 2,
+        "title": {
+          "en": "Meeting Hugo",
+          "ru": "Знакомство с Уго"
+        }
+      },
+      {
+        "atSeconds": 324,
+        "title": {
+          "en": "Coffee at the plaza",
+          "ru": "Кофе на площади"
+        }
+      },
+      {
+        "atSeconds": 900,
+        "title": {
+          "en": "Lucía’s questions",
+          "ru": "Вопросы Лусии"
+        }
+      },
+      {
+        "atSeconds": 1800,
+        "title": {
+          "en": "An invitation",
+          "ru": "Приглашение"
+        }
+      }
+    ],
+    "grammarFocus": {
+      "title": {
+        "en": "Me gusta + infinitive",
+        "ru": "Me gusta + инфинитив"
+      },
+      "explanation": {
+        "en": "Talk about what you like doing: “me gusta” followed by a verb in the infinitive.",
+        "ru": "Как говорить о том, что вам нравится делать: «me gusta» + глагол в инфинитиве."
+      },
+      "examples": [
+        {
+          "text": "Me gusta leer.",
+          "translation": {
+            "en": "I like reading.",
+            "ru": "Я люблю читать."
+          }
+        },
+        {
+          "text": "Me gusta viajar.",
+          "translation": {
+            "en": "I like travelling.",
+            "ru": "Я люблю путешествовать."
+          }
+        }
+      ]
+    },
+    "durationSeconds": 2640,
+    "videoUrl": null,
+    "posterUrl": "/images/content/la-nueva-vida-s1e2-scene.webp",
+    "sceneImageUrl": "/images/content/la-nueva-vida-s1e2-scene.webp",
+    "cues": [
+      {
+        "id": "c1",
+        "startSeconds": 2,
+        "endSeconds": 6,
+        "speaker": "Hugo",
+        "tokens": [
+          {
+            "text": "¡Hola! Tú eres nueva en el "
+          },
+          {
+            "text": "barrio",
+            "termId": "barrio"
+          },
+          {
+            "text": ", ¿verdad?"
+          }
+        ],
+        "translation": {
+          "en": "Hi! You’re new in the neighbourhood, right?",
+          "ru": "Привет! Ты новенькая в районе, да?"
+        }
+      },
+      {
+        "id": "c2",
+        "startSeconds": 6.5,
+        "endSeconds": 11,
+        "speaker": "Alba",
+        "tokens": [
+          {
+            "text": "Sí, me llamo Alba. Acabo de llegar a Granada."
+          }
+        ],
+        "translation": {
+          "en": "Yes, my name is Alba. I’ve just arrived in Granada.",
+          "ru": "Да, меня зовут Альба. Я только что приехала в Гранаду."
+        }
+      },
+      {
+        "id": "c3",
+        "startSeconds": 11.5,
+        "endSeconds": 16,
+        "speaker": "Hugo",
+        "tokens": [
+          {
+            "text": "Yo soy Hugo. Trabajo en el café de la "
+          },
+          {
+            "text": "plaza",
+            "termId": "plaza"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "translation": {
+          "en": "I’m Hugo. I work at the café on the square.",
+          "ru": "А я Уго. Работаю в кафе на площади."
+        }
+      },
+      {
+        "id": "c4",
+        "startSeconds": 16.5,
+        "endSeconds": 21,
+        "speaker": "Alba",
+        "tokens": [
+          {
+            "text": "¡Qué bien! Me "
+          },
+          {
+            "text": "alegra",
+            "termId": "alegrar"
+          },
+          {
+            "text": " mucho "
+          },
+          {
+            "text": "conocerte",
+            "termId": "conocer"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "translation": {
+          "en": "Great! I’m so happy to meet you.",
+          "ru": "Здорово! Очень рада с тобой познакомиться."
+        }
+      },
+      {
+        "id": "c5",
+        "startSeconds": 21.5,
+        "endSeconds": 26,
+        "speaker": "Hugo",
+        "tokens": [
+          {
+            "text": "¿Quieres un café? Hoy "
+          },
+          {
+            "text": "invita",
+            "termId": "invitar"
+          },
+          {
+            "text": " la casa."
+          }
+        ],
+        "translation": {
+          "en": "Would you like a coffee? It’s on the house today.",
+          "ru": "Хочешь кофе? Сегодня за счёт заведения."
+        }
+      },
+      {
+        "id": "c6",
+        "startSeconds": 324,
+        "endSeconds": 330,
+        "speaker": "Alba",
+        "tokens": [
+          {
+            "text": "¡Qué bien! Me "
+          },
+          {
+            "text": "alegra",
+            "termId": "alegrar"
+          },
+          {
+            "text": " mucho conocerte."
+          }
+        ],
+        "translation": {
+          "en": "Great! I’m so happy to meet you.",
+          "ru": "Здорово! Очень рада с тобой познакомиться."
+        }
+      },
+      {
+        "id": "c7",
+        "startSeconds": 900,
+        "endSeconds": 906,
+        "speaker": "Lucía",
+        "tokens": [
+          {
+            "text": "¿Qué haces en tu "
+          },
+          {
+            "text": "tiempo libre",
+            "termId": "tiempo-libre"
+          },
+          {
+            "text": "?"
+          }
+        ],
+        "translation": {
+          "en": "What do you do in your free time?",
+          "ru": "Чем ты занимаешься в свободное время?"
+        }
+      },
+      {
+        "id": "c8",
+        "startSeconds": 1800,
+        "endSeconds": 1806,
+        "speaker": "Hugo",
+        "tokens": [
+          {
+            "text": "Este sábado hacemos un "
+          },
+          {
+            "text": "viaje",
+            "termId": "viaje"
+          },
+          {
+            "text": " a la "
+          },
+          {
+            "text": "sierra",
+            "termId": "sierra"
+          },
+          {
+            "text": "."
+          }
+        ],
+        "translation": {
+          "en": "This Saturday we’re taking a trip to the mountains.",
+          "ru": "В эту субботу мы едем в горы."
+        }
+      },
+      {
+        "id": "c9",
+        "startSeconds": 2580,
+        "endSeconds": 2586,
+        "speaker": "Alba",
+        "tokens": [
+          {
+            "text": "¡Qué "
+          },
+          {
+            "text": "plan",
+            "termId": "plan"
+          },
+          {
+            "text": " tan "
+          },
+          {
+            "text": "genial",
+            "termId": "genial"
+          },
+          {
+            "text": "!"
+          }
+        ],
+        "translation": {
+          "en": "What a great plan!",
+          "ru": "Какой классный план!"
+        }
+      }
+    ],
+    "terms": [
+      {
+        "id": "alegrar",
+        "term": "alegra",
+        "partOfSpeech": {
+          "en": "verb",
+          "ru": "глагол"
+        },
+        "meaning": {
+          "en": "to make happy; to please",
+          "ru": "радовать"
+        },
+        "example": {
+          "text": "Me alegra conocerte.",
+          "translation": {
+            "en": "I’m happy to meet you.",
+            "ru": "Рад(а) познакомиться."
+          }
+        }
+      },
+      {
+        "id": "barrio",
+        "term": "barrio",
+        "partOfSpeech": {
+          "en": "noun",
+          "ru": "сущ."
+        },
+        "meaning": {
+          "en": "neighbourhood",
+          "ru": "район"
+        },
+        "example": {
+          "text": "Vivo en un barrio tranquilo.",
+          "translation": {
+            "en": "I live in a quiet neighbourhood.",
+            "ru": "Я живу в тихом районе."
+          }
+        }
+      },
+      {
+        "id": "amigo",
+        "term": "amigo",
+        "partOfSpeech": {
+          "en": "noun",
+          "ru": "сущ."
+        },
+        "meaning": {
+          "en": "friend",
+          "ru": "друг"
+        },
+        "example": {
+          "text": "Hugo es mi amigo.",
+          "translation": {
+            "en": "Hugo is my friend.",
+            "ru": "Уго — мой друг."
+          }
+        }
+      },
+      {
+        "id": "plaza",
+        "term": "plaza",
+        "partOfSpeech": {
+          "en": "noun",
+          "ru": "сущ."
+        },
+        "meaning": {
+          "en": "town square",
+          "ru": "площадь"
+        },
+        "example": {
+          "text": "Nos vemos en la plaza.",
+          "translation": {
+            "en": "See you in the square.",
+            "ru": "Увидимся на площади."
+          }
+        }
+      },
+      {
+        "id": "invitar",
+        "term": "invita",
+        "partOfSpeech": {
+          "en": "verb",
+          "ru": "глагол"
+        },
+        "meaning": {
+          "en": "to treat; to invite",
+          "ru": "угощать; приглашать"
+        },
+        "example": {
+          "text": "Hoy invito yo.",
+          "translation": {
+            "en": "It’s my treat today.",
+            "ru": "Сегодня я угощаю."
+          }
+        }
+      },
+      {
+        "id": "tiempo-libre",
+        "term": "tiempo libre",
+        "partOfSpeech": {
+          "en": "noun",
+          "ru": "сущ."
+        },
+        "meaning": {
+          "en": "free time",
+          "ru": "свободное время"
+        },
+        "example": {
+          "text": "En mi tiempo libre leo.",
+          "translation": {
+            "en": "In my free time I read.",
+            "ru": "В свободное время я читаю."
+          }
+        }
+      },
+      {
+        "id": "plan",
+        "term": "plan",
+        "partOfSpeech": {
+          "en": "noun",
+          "ru": "сущ."
+        },
+        "meaning": {
+          "en": "plan",
+          "ru": "план"
+        },
+        "example": {
+          "text": "¿Tienes planes para el sábado?",
+          "translation": {
+            "en": "Do you have plans for Saturday?",
+            "ru": "У тебя есть планы на субботу?"
+          }
+        }
+      },
+      {
+        "id": "viaje",
+        "term": "viaje",
+        "partOfSpeech": {
+          "en": "noun",
+          "ru": "сущ."
+        },
+        "meaning": {
+          "en": "trip",
+          "ru": "поездка"
+        },
+        "example": {
+          "text": "El viaje fue genial.",
+          "translation": {
+            "en": "The trip was great.",
+            "ru": "Поездка была отличной."
+          }
+        }
+      },
+      {
+        "id": "montana",
+        "term": "montaña",
+        "partOfSpeech": {
+          "en": "noun",
+          "ru": "сущ."
+        },
+        "meaning": {
+          "en": "mountain",
+          "ru": "гора"
+        },
+        "example": {
+          "text": "Me encanta la montaña.",
+          "translation": {
+            "en": "I love the mountains.",
+            "ru": "Обожаю горы."
+          }
+        }
+      },
+      {
+        "id": "genial",
+        "term": "genial",
+        "partOfSpeech": {
+          "en": "adjective",
+          "ru": "прил."
+        },
+        "meaning": {
+          "en": "great, brilliant",
+          "ru": "отличный, классный"
+        },
+        "example": {
+          "text": "¡Qué idea tan genial!",
+          "translation": {
+            "en": "What a great idea!",
+            "ru": "Какая классная идея!"
+          }
+        }
+      },
+      {
+        "id": "sierra",
+        "term": "sierra",
+        "partOfSpeech": {
+          "en": "noun",
+          "ru": "сущ."
+        },
+        "meaning": {
+          "en": "mountain range",
+          "ru": "горная гряда"
+        },
+        "example": {
+          "text": "Vamos a la sierra.",
+          "translation": {
+            "en": "We’re going to the mountains.",
+            "ru": "Мы едем в горы."
+          }
+        }
+      },
+      {
+        "id": "conocer",
+        "term": "conocer",
+        "partOfSpeech": {
+          "en": "verb",
+          "ru": "глагол"
+        },
+        "meaning": {
+          "en": "to meet; to get to know",
+          "ru": "знакомиться; знать"
+        },
+        "example": {
+          "text": "Quiero conocer Granada.",
+          "translation": {
+            "en": "I want to get to know Granada.",
+            "ru": "Хочу узнать Гранаду."
+          }
+        }
+      }
+    ],
+    "turns": [
+      {
+        "id": "free-time",
+        "speaker": "Alba",
+        "pattern": "\\bme gusta\\b",
+        "expected": {
+          "en": "“Me gusta + infinitive”",
+          "ru": "«Me gusta + инфинитив»"
+        },
+        "line": {
+          "text": "¿Y tú? ¿Qué te gusta hacer en tu tiempo libre?",
+          "translation": {
+            "en": "And you? What do you like to do in your free time?",
+            "ru": "А ты? Что ты любишь делать в свободное время?"
+          },
+          "audioUrl": null
+        },
+        "suggestions": [
+          {
+            "text": "Me gusta leer.",
+            "translation": {
+              "en": "I like reading.",
+              "ru": "Я люблю читать."
+            }
+          },
+          {
+            "text": "Me gusta viajar.",
+            "translation": {
+              "en": "I like travelling.",
+              "ru": "Я люблю путешествовать."
+            }
+          },
+          {
+            "text": "Me gusta el deporte.",
+            "translation": {
+              "en": "I like sports.",
+              "ru": "Я люблю спорт."
+            }
+          }
+        ],
+        "support": {
+          "hint": {
+            "title": {
+              "en": "Need a little help?",
+              "ru": "Нужна подсказка?"
+            },
+            "body": {
+              "en": "You can say what you like to do using: Me gusta + infinitive.",
+              "ru": "Скажите, что любите делать: Me gusta + инфинитив."
+            },
+            "examples": [
+              {
+                "text": "Me gusta leer.",
+                "translation": {
+                  "en": "I like reading.",
+                  "ru": "Я люблю читать."
+                }
+              },
+              {
+                "text": "Me gusta viajar.",
+                "translation": {
+                  "en": "I like travelling.",
+                  "ru": "Я люблю путешествовать."
+                }
+              }
+            ]
+          },
+          "explain": {
+            "title": {
+              "en": "How “gustar” works",
+              "ru": "Как работает «gustar»"
+            },
+            "body": {
+              "en": "“Gustar” means “to be pleasing”. Use “me gusta” with a verb in the infinitive or a singular noun, and “me gustan” with plural nouns.",
+              "ru": "«Gustar» значит «нравиться». С инфинитивом или существительным в единственном числе — «me gusta», с множественным — «me gustan»."
+            },
+            "examples": [
+              {
+                "text": "Me gusta el cine.",
+                "translation": {
+                  "en": "I like cinema.",
+                  "ru": "Мне нравится кино."
+                }
+              },
+              {
+                "text": "Me gustan los libros.",
+                "translation": {
+                  "en": "I like books.",
+                  "ru": "Мне нравятся книги."
+                }
+              }
+            ]
+          },
+          "practice": {
+            "title": {
+              "en": "Try it yourself",
+              "ru": "Попробуйте сами"
+            },
+            "body": {
+              "en": "Say two things you like doing at the weekend.",
+              "ru": "Назовите два занятия, которые вам нравятся по выходным."
+            },
+            "examples": [
+              {
+                "text": "Me gusta cocinar y me gusta pasear.",
+                "translation": {
+                  "en": "I like cooking and I like walking.",
+                  "ru": "Я люблю готовить и гулять."
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "origin",
+        "speaker": "Hugo",
+        "pattern": "\\bsoy de\\b",
+        "expected": {
+          "en": "“Soy de + place”",
+          "ru": "«Soy de + место»"
+        },
+        "line": {
+          "text": "¿Y de dónde eres?",
+          "translation": {
+            "en": "And where are you from?",
+            "ru": "А ты откуда?"
+          },
+          "audioUrl": null
+        },
+        "suggestions": [
+          {
+            "text": "Soy de Londres.",
+            "translation": {
+              "en": "I’m from London.",
+              "ru": "Я из Лондона."
+            }
+          },
+          {
+            "text": "Soy de Moscú.",
+            "translation": {
+              "en": "I’m from Moscow.",
+              "ru": "Я из Москвы."
+            }
+          },
+          {
+            "text": "Soy de Madrid.",
+            "translation": {
+              "en": "I’m from Madrid.",
+              "ru": "Я из Мадрида."
+            }
+          }
+        ],
+        "support": {
+          "hint": {
+            "title": {
+              "en": "Need a little help?",
+              "ru": "Нужна подсказка?"
+            },
+            "body": {
+              "en": "Say where you are from with: Soy de + city or country.",
+              "ru": "Скажите, откуда вы: Soy de + город или страна."
+            },
+            "examples": [
+              {
+                "text": "Soy de Londres.",
+                "translation": {
+                  "en": "I’m from London.",
+                  "ru": "Я из Лондона."
+                }
+              }
+            ]
+          },
+          "explain": {
+            "title": {
+              "en": "“Ser” for origin",
+              "ru": "«Ser» для происхождения"
+            },
+            "body": {
+              "en": "Use “ser” (not “estar”) for where someone comes from: soy, eres, es.",
+              "ru": "Для происхождения используйте «ser» (не «estar»): soy, eres, es."
+            },
+            "examples": [
+              {
+                "text": "Hugo es de Granada.",
+                "translation": {
+                  "en": "Hugo is from Granada.",
+                  "ru": "Уго из Гранады."
+                }
+              }
+            ]
+          },
+          "practice": {
+            "title": {
+              "en": "Try it yourself",
+              "ru": "Попробуйте сами"
+            },
+            "body": {
+              "en": "Say where you and a friend are from.",
+              "ru": "Скажите, откуда вы и ваш друг."
+            },
+            "examples": [
+              {
+                "text": "Yo soy de Berlín y mi amiga es de Roma.",
+                "translation": {
+                  "en": "I’m from Berlin and my friend is from Rome.",
+                  "ru": "Я из Берлина, а моя подруга из Рима."
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "plans",
+        "speaker": "Lucía",
+        "pattern": "\\w+\\s+\\w+",
+        "expected": {
+          "en": "a full answer",
+          "ru": "полный ответ"
+        },
+        "line": {
+          "text": "¿Quieres venir a tomar algo esta tarde?",
+          "translation": {
+            "en": "Do you want to come for a drink this afternoon?",
+            "ru": "Хочешь сходить куда-нибудь выпить сегодня вечером?"
+          },
+          "audioUrl": null
+        },
+        "suggestions": [
+          {
+            "text": "¡Sí, claro! ¿A qué hora?",
+            "translation": {
+              "en": "Yes, of course! What time?",
+              "ru": "Да, конечно! Во сколько?"
+            }
+          },
+          {
+            "text": "Hoy no puedo, lo siento.",
+            "translation": {
+              "en": "I can’t today, sorry.",
+              "ru": "Сегодня не могу, извини."
+            }
+          },
+          {
+            "text": "¡Me encantaría!",
+            "translation": {
+              "en": "I’d love to!",
+              "ru": "С удовольствием!"
+            }
+          }
+        ],
+        "support": {
+          "hint": {
+            "title": {
+              "en": "Need a little help?",
+              "ru": "Нужна подсказка?"
+            },
+            "body": {
+              "en": "Accept with “¡Sí, claro!” or say no politely with “Hoy no puedo”.",
+              "ru": "Согласитесь: «¡Sí, claro!» или вежливо откажитесь: «Hoy no puedo»."
+            },
+            "examples": [
+              {
+                "text": "¡Sí, claro!",
+                "translation": {
+                  "en": "Yes, of course!",
+                  "ru": "Да, конечно!"
+                }
+              }
+            ]
+          },
+          "explain": {
+            "title": {
+              "en": "Polite answers",
+              "ru": "Вежливые ответы"
+            },
+            "body": {
+              "en": "Spanish speakers often soften a “no” with a reason or “lo siento”.",
+              "ru": "Отказ в испанском обычно смягчают причиной или «lo siento»."
+            },
+            "examples": [
+              {
+                "text": "Hoy no puedo, tengo que trabajar.",
+                "translation": {
+                  "en": "I can’t today, I have to work.",
+                  "ru": "Сегодня не могу, мне надо работать."
+                }
+              }
+            ]
+          },
+          "practice": {
+            "title": {
+              "en": "Try it yourself",
+              "ru": "Попробуйте сами"
+            },
+            "body": {
+              "en": "Suggest another time to meet.",
+              "ru": "Предложите другое время для встречи."
+            },
+            "examples": [
+              {
+                "text": "¿Y mañana por la tarde?",
+                "translation": {
+                  "en": "What about tomorrow afternoon?",
+                  "ru": "А завтра днём?"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "decision": {
+      "speaker": "Hugo",
+      "line": {
+        "text": "¿Te animas a venir con nosotros a la sierra este fin de semana?",
+        "translation": {
+          "en": "Do you want to come with us to the mountains this weekend?",
+          "ru": "Поедешь с нами в горы на эти выходные?"
+        },
+        "audioUrl": null
+      },
+      "title": {
+        "en": "A decision for {character}",
+        "ru": "Решение за персонажем: {character}"
+      },
+      "context": {
+        "en": "Hugo invites {character} to join a weekend trip to the nearby mountains with new friends.",
+        "ru": "Уго зовёт персонажа ({character}) с новыми друзьями в поездку в горы на выходные."
+      },
+      "question": {
+        "en": "What should {character} do?",
+        "ru": "Как поступить?"
+      },
+      "options": [
+        {
+          "id": "trip",
+          "title": {
+            "en": "Go on the trip",
+            "ru": "Поехать в поездку"
+          },
+          "description": {
+            "en": "A chance to bond and practise Spanish.",
+            "ru": "Шанс сблизиться и попрактиковать испанский."
+          },
+          "icon": "mountain",
+          "outcomeTitle": {
+            "en": "If you go on the trip…",
+            "ru": "Если поехать…"
+          },
+          "outcomes": [
+            {
+              "en": "Get closer to Hugo and the group",
+              "ru": "Сблизиться с Уго и компанией"
+            },
+            {
+              "en": "Practise travel and nature vocabulary",
+              "ru": "Освоить лексику о поездках и природе"
+            },
+            {
+              "en": "Discover a stunning part of Granada",
+              "ru": "Увидеть красивые места Гранады"
+            }
+          ],
+          "imageUrl": "/images/content/la-nueva-vida-s1e2-trip.webp",
+          "story": {
+            "en": "{character} met new people, made a good impression, and decided to go on a weekend trip to the mountains with her new friends.",
+            "ru": "{character}: новые знакомства, хорошее впечатление и решение поехать с друзьями в горы на выходные."
+          }
+        },
+        {
+          "id": "stay",
+          "title": {
+            "en": "Stay in Granada",
+            "ru": "Остаться в Гранаде"
+          },
+          "description": {
+            "en": "Keep it relaxed and explore the city more.",
+            "ru": "Без спешки и с прогулками по городу."
+          },
+          "icon": "city",
+          "outcomeTitle": {
+            "en": "If you stay in Granada…",
+            "ru": "Если остаться в Гранаде…"
+          },
+          "outcomes": [
+            {
+              "en": "Explore the old town at your own pace",
+              "ru": "Исследовать старый город в своём темпе"
+            },
+            {
+              "en": "Practise directions and shopping",
+              "ru": "Потренировать дорогу и покупки"
+            },
+            {
+              "en": "Spend time with Lucía",
+              "ru": "Провести время с Лусией"
+            }
+          ],
+          "imageUrl": "/images/content/la-nueva-vida-hero.webp",
+          "story": {
+            "en": "{character} met new people, made a good impression, and chose to stay in Granada to explore the city.",
+            "ru": "{character}: новые знакомства, хорошее впечатление и решение остаться и исследовать Гранаду."
+          }
+        }
+      ]
+    },
+    "learned": {
+      "grammar": {
+        "en": "Me gusta + infinitive (“I like to…”)",
+        "ru": "Me gusta + инфинитив («мне нравится…»)"
+      },
+      "communication": {
+        "en": "Talking about free time and making plans",
+        "ru": "Разговор о свободном времени и планах"
+      }
+    },
+    "takeaways": [
+      {
+        "en": "You understood the main story and key details.",
+        "ru": "Вы поняли сюжет и ключевые детали."
+      },
+      {
+        "en": "You practised speaking in a real conversation.",
+        "ru": "Вы попрактиковались в живом разговоре."
+      },
+      {
+        "en": "You made a decision that moved the story forward.",
+        "ru": "Ваше решение продвинуло историю вперёд."
+      }
+    ]
+  }
+}

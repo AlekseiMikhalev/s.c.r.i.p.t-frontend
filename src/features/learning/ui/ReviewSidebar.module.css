@@ -1,0 +1,145 @@
+.side {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+}
+
+.panel {
+  display: grid;
+  gap: 16px;
+  padding: 24px 28px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-size: var(--font-size-section);
+  font-weight: 500;
+}
+
+.title svg {
+  width: 32px;
+  height: 32px;
+}
+
+.today {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.ring {
+  --ring-size: 150px;
+}
+
+.ringValue {
+  font-size: 1.7rem;
+}
+
+.ringUnit {
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.note {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: 1.1rem;
+}
+
+.note strong {
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+
+.upcoming {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.upcoming li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 20px;
+  font-size: 1.15rem;
+}
+
+.upcoming li + li {
+  border-top: 1px solid var(--glass-border);
+}
+
+.upcoming li::before {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+  content: '';
+}
+
+.upcoming li:first-child {
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-hover);
+}
+
+.upcoming li:first-child::before {
+  background: var(--color-accent);
+}
+
+.none {
+  margin: 0;
+  color: var(--color-text-soft);
+}
+
+.how {
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+}
+
+.summary {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 28px;
+  border-radius: inherit;
+  font-size: 1.15rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary svg {
+  width: 30px;
+  height: 30px;
+}
+
+.how p {
+  margin: 0;
+  padding: 0 28px 22px;
+  color: var(--color-text-soft);
+  line-height: 1.5;
+}

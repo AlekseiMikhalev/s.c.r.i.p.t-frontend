@@ -11,7 +11,7 @@ async function renderViewer(path: string) {
 
 describe('MockupViewer', () => {
   it('renders the mockup for the current route', async () => {
-    await renderViewer('/home');
+    await renderViewer('/mockups/home');
 
     expect(screen.getByRole('main', { name: 'Home, screen 5 of 19' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: /^Home —/ })).toHaveAttribute(
@@ -22,75 +22,75 @@ describe('MockupViewer', () => {
   });
 
   it('navigates with the previous and next buttons', async () => {
-    const { user, router } = await renderViewer('/home');
+    const { user, router } = await renderViewer('/mockups/home');
 
     await user.click(screen.getByRole('button', { name: 'Next screen' }));
     await waitFor(() => {
-      expect(router.state.location.pathname).toBe('/explore');
+      expect(router.state.location.pathname).toBe('/mockups/explore');
     });
 
     await user.click(screen.getByRole('button', { name: 'Previous screen' }));
     await waitFor(() => {
-      expect(router.state.location.pathname).toBe('/home');
+      expect(router.state.location.pathname).toBe('/mockups/home');
     });
   });
 
   it('disables previous on the first screen', async () => {
-    await renderViewer('/');
+    await renderViewer('/mockups');
     expect(screen.getByRole('button', { name: 'Previous screen' })).toBeDisabled();
   });
 
   it('disables next on the last screen', async () => {
-    await renderViewer('/activity');
+    await renderViewer('/mockups/activity');
     expect(screen.getByRole('button', { name: 'Next screen' })).toBeDisabled();
   });
 
   it('navigates with the arrow keys', async () => {
-    const { user, router } = await renderViewer('/home');
+    const { user, router } = await renderViewer('/mockups/home');
 
     await user.keyboard('{ArrowRight}');
     await waitFor(() => {
-      expect(router.state.location.pathname).toBe('/explore');
+      expect(router.state.location.pathname).toBe('/mockups/explore');
     });
 
     await user.keyboard('{ArrowLeft}{ArrowLeft}');
     await waitFor(() => {
-      expect(router.state.location.pathname).toBe('/voice');
+      expect(router.state.location.pathname).toBe('/mockups/voice');
     });
   });
 
   it('moves exactly one screen per key press, even when pressed rapidly', async () => {
-    const { user, router } = await renderViewer('/home');
+    const { user, router } = await renderViewer('/mockups/home');
 
     await user.keyboard('{ArrowRight}{ArrowRight}{ArrowRight}{ArrowLeft}');
     await waitFor(() => {
-      expect(router.state.location.pathname).toBe('/show'); // 05 → 08 → 07
+      expect(router.state.location.pathname).toBe('/mockups/show'); // 05 → 08 → 07
     });
   });
 
   it('ignores arrow keys with modifiers held', async () => {
-    const { user, router } = await renderViewer('/home');
+    const { user, router } = await renderViewer('/mockups/home');
 
     await user.keyboard('{Alt>}{ArrowRight}{/Alt}');
-    expect(router.state.location.pathname).toBe('/home');
+    expect(router.state.location.pathname).toBe('/mockups/home');
   });
 
   it('jumps to a screen chosen in the picker', async () => {
-    const { user, router } = await renderViewer('/home');
+    const { user, router } = await renderViewer('/mockups/home');
 
     await user.selectOptions(screen.getByRole('combobox', { name: 'Choose screen' }), '/recap');
     await waitFor(() => {
-      expect(router.state.location.pathname).toBe('/recap');
+      expect(router.state.location.pathname).toBe('/mockups/recap');
     });
   });
 
-  it('redirects unknown routes to Home', async () => {
-    const { router } = await renderViewer('/does-not-exist');
-    expect(router.state.location.pathname).toBe('/home');
+  it('falls back to the first screen for an unknown mockup', async () => {
+    await renderViewer('/mockups/does-not-exist');
+    expect(screen.getByRole('main', { name: /^Welcome, screen 1/ })).toBeInTheDocument();
   });
 
   it('switches the interface language', async () => {
-    const { user } = await renderViewer('/home');
+    const { user } = await renderViewer('/mockups/home');
 
     await user.selectOptions(screen.getByRole('combobox', { name: 'Interface language' }), 'ru');
 

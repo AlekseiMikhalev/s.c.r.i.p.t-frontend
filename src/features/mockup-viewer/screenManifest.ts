@@ -150,7 +150,12 @@ export const screenManifest = [
   },
 ] as const satisfies readonly ScreenDefinition[];
 
-export const DEFAULT_SCREEN_PATH = '/home' satisfies ScreenDefinition['path'];
+/** The viewer lives here, so every design stays available next to the real screens. */
+export const MOCKUPS_BASE = '/mockups';
+
+export function mockupUrl(screenPath: string): string {
+  return screenPath === '/' ? MOCKUPS_BASE : `${MOCKUPS_BASE}${screenPath}`;
+}
 
 export function formatScreenNumber(id: number): string {
   return String(id).padStart(2, '0');

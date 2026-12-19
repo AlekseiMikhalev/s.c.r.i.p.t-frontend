@@ -10,7 +10,7 @@ The Subscription & usage screen needs plan changes, payment-method updates, canc
 ## Decision
 
 - **No card data in our app and no Stripe.js.** Use Stripe Checkout for purchases and plan changes, and the Stripe Customer Portal for payment methods, cancellation and invoices.
-- Flow: the frontend calls FastAPI (`POST /billing/checkout-session` with a plan id, or `POST /billing/portal-session`), receives `{ url }`, checks that the URL is on an allowed Stripe origin (`https://checkout.stripe.com`, `https://billing.stripe.com`), and navigates there. Stripe redirects back to `/account/subscription?checkout=success|cancelled`.
+- Flow: the frontend calls FastAPI (`POST /billing/checkout-session` with a plan id, or `POST /billing/portal-session`), receives `{ url }`, checks that the URL is on an allowed Stripe origin (`https://checkout.stripe.com`, `https://billing.stripe.com`), and navigates there. Stripe redirects back to `/plan?checkout=success|cancelled` (Checkout) or `/plan?portal=returned` (Portal).
 - **The backend is the source of truth:** prices and plans come from `GET /billing/plans`, and entitlements change only from Stripe webhooks handled by FastAPI, never from the return URL.
 - Mocks: the handlers return a local URL that simulates the hosted page, so the full flow works offline.
 - "Redeem a code" uses Checkout's promotion-code field.
@@ -24,4 +24,4 @@ The Subscription & usage screen needs plan changes, payment-method updates, canc
 
 - The billing UI is small: buttons that create a session and redirect.
 - A change of provider touches only the backend and the allowed-origin list.
-- Follow-up when the screen is built: the URL allow-list helper, the return-state banner, and CSP `form-action`/`navigate-to` notes in `docs/security.md`.
+- Built with the Subscription screen: the origin allow-list (`features/account/api/queries.ts`), the return-state banner, and the CSP note in `docs/security.md`.

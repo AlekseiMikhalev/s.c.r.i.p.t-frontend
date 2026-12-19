@@ -12,3 +12,4 @@ Short documents explaining _why_ the codebase is the way it is. Write one with t
 | [0006](0006-localise-the-ui-with-i18next.md)                 | Localise the UI with i18next                                     | Accepted |
 | [0007](0007-stripe-hosted-billing.md)                        | Bill through Stripe-hosted pages                                 | Proposed |
 | [0008](0008-routing-layouts-and-guards.md)                   | Route tree: layout routes, lazy feature routes and loader guards | Accepted |
+| [0009](0009-self-hosted-dm-sans.md)                          | Self-host DM Sans                                                | Accepted |

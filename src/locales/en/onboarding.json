@@ -1,0 +1,78 @@
+{
+  "steps": {
+    "label": "Setup steps",
+    "profile": "Language",
+    "voice": "Voice assessment",
+    "preferences": "Preferences",
+    "done": "{{step}}, done"
+  },
+  "skipSetup": "Skip setup",
+  "skipForNow": "Skip for now",
+  "continue": "Continue",
+  "saving": "Saving…",
+  "error": "We couldn’t save that. Check your connection and try again.",
+  "profile": {
+    "title": "Let’s set up your learning",
+    "lead": "A few quick questions to personalise your {{language}} learning experience.",
+    "promises": "What setup gives you",
+    "promise": {
+      "level": "Content at your level",
+      "interests": "Stories that interest you",
+      "adaptive": "A learning experience that adapts to you"
+    },
+    "languageQuestion": "What language do you want to learn?",
+    "levelQuestion": "What’s your current level in {{language}}?",
+    "levelHelp": "About levels",
+    "levelHint": "Not sure? Pick your best guess. The voice assessment in the next step fine-tunes it.",
+    "goalQuestion": "What’s your main goal?",
+    "goal": {
+      "speak": "Speak with confidence",
+      "understand": "Understand everyday {{language}}",
+      "travel": "Use {{language}} for travel"
+    }
+  },
+  "voice": {
+    "title": "Quick voice assessment",
+    "lead": "A short, friendly conversation to understand your current speaking level and tailor your experience.",
+    "promises": "About the assessment",
+    "promise": {
+      "time": "Takes about 2–3 minutes",
+      "adaptive": "Adjusts the difficulty to you",
+      "privacy": "Your voice is private and used only for learning"
+    },
+    "heading": "Let’s check your {{language}} speaking level",
+    "intro": "You’ll speak with an AI character in a short, relaxed conversation about everyday topics, like yourself, your interests and daily life.",
+    "play": "Play {{name}}’s line",
+    "start": "Start voice assessment",
+    "skipNote": "You can skip this step and set your level later in <settings>Settings</settings>.",
+    "progress": "Question {{current}} of {{total}}",
+    "record": "Record answer",
+    "stop": "Stop and send",
+    "recording": "Recording… speak now",
+    "sending": "Sending your answer…",
+    "typeInstead": "Type instead",
+    "speakInstead": "Answer by voice",
+    "answerLabel": "Your answer in {{language}}",
+    "send": "Send answer",
+    "answerRequired": "Write a short answer first.",
+    "micDenied": "Microphone access is blocked. Allow it in your browser’s site settings, or type your answers.",
+    "micUnsupported": "This browser can’t record audio here. Type your answers instead.",
+    "micError": "We couldn’t start the microphone. Type your answers instead.",
+    "scoring": "Working out your level…",
+    "resultTitle": "Your speaking level: {{level}}",
+    "resultBody": "We’ll start you with {{level}} ({{name}}) stories. You can change this any time in Settings."
+  },
+  "preferences": {
+    "title": "Make it yours",
+    "lead": "Tell us what you enjoy and how much time you have. We’ll pick stories to match.",
+    "promises": "Why we ask",
+    "promise": {
+      "stories": "Recommendations that fit your interests",
+      "habit": "A daily goal you can actually keep"
+    },
+    "interestsQuestion": "What are you into?",
+    "interestsHint": "Pick as many as you like.",
+    "minutesQuestion": "How much time per day?",
+    "finish": "Finish setup"
+  }
+}

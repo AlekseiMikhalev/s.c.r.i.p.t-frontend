@@ -5,6 +5,7 @@ import { queryClient } from '@/app/queryClientInstance';
 import { createAppRouter } from '@/app/router';
 import { initI18n } from '@/shared/i18n/i18n';
 import { detectLocale } from '@/shared/i18n/locales';
+import '@fontsource-variable/dm-sans';
 import '@/styles/global.css';
 
 const container = document.getElementById('root');

@@ -1,0 +1,195 @@
+.page {
+  display: grid;
+  max-width: var(--page-max);
+  justify-items: start;
+  gap: 24px;
+  margin: 0 auto;
+  padding-top: 8px;
+}
+
+.layout {
+  display: grid;
+  width: 100%;
+  align-items: start;
+  gap: clamp(24px, 4vw, 60px);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+
+.media {
+  display: grid;
+  gap: 24px;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.poster {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 8.5;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+}
+
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms var(--ease-out);
+}
+
+.poster:hover img {
+  transform: scale(1.02);
+}
+
+.playIcon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 100px;
+  height: 100px;
+  place-items: center;
+  border: 3px solid var(--color-text);
+  border-radius: 50%;
+  background: rgb(0 0 0 / 22%);
+  transform: translate(-50%, -50%);
+}
+
+.playIcon svg {
+  width: 40px;
+  height: 40px;
+  fill: currentcolor;
+}
+
+.panelTitle {
+  margin: 0 0 8px;
+  font-size: var(--font-size-section);
+  font-weight: 600;
+}
+
+.prose {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: 1.15rem;
+}
+
+.moments,
+.examples {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.moment {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  color: var(--color-text);
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.moment:hover {
+  text-decoration: underline;
+}
+
+.time {
+  min-width: 4.5ch;
+  color: var(--color-highlight);
+  font-variant-numeric: tabular-nums;
+}
+
+.terms {
+  display: grid;
+  gap: 10px 32px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  margin: 0;
+}
+
+.term dt {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.term dd {
+  margin: 0;
+  color: var(--color-text-soft);
+}
+
+.pos {
+  font-style: italic;
+}
+
+.info {
+  display: grid;
+  gap: 16px;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.show {
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: 1.3rem;
+}
+
+.title {
+  display: grid;
+  margin: 0;
+  font-size: var(--font-size-hero);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.episodeTitle {
+  margin-top: 8px;
+  font-size: var(--font-size-title);
+  font-weight: 500;
+}
+
+.synopsis {
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: var(--font-size-lead);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+}
+
+.panel {
+  display: grid;
+  gap: 12px;
+  padding: 24px 28px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+}
+
+.start {
+  width: 100%;
+}
+
+@media (width <= 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .info,
+  .media {
+    grid-column: 1;
+  }
+
+  .media {
+    grid-row: 2;
+  }
+}

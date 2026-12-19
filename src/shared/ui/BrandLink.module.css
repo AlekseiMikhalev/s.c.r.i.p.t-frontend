@@ -1,0 +1,29 @@
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+
+.text {
+  display: grid;
+  line-height: 1.15;
+}
+
+.text strong {
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+}
+
+@media (width <= 1180px) {
+  .compact .text {
+    display: none;
+  }
+}

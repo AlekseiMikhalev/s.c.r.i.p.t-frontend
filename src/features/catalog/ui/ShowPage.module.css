@@ -1,0 +1,122 @@
+.page {
+  display: grid;
+  gap: 24px;
+  max-width: var(--page-max);
+  margin: 0 auto;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  justify-self: start;
+  color: var(--color-text);
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.back svg {
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.intro {
+  display: grid;
+  max-width: 700px;
+  gap: 14px;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-hero);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.meta {
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: 1.4rem;
+}
+
+.description {
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: var(--font-size-lead);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 8px 0;
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.factIcon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: var(--glass-bg);
+}
+
+.fact dd {
+  display: grid;
+  margin: 0;
+}
+
+.fact dd strong {
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.fact dd span {
+  color: var(--color-text-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.tabs {
+  min-width: 0;
+}
+
+.prose {
+  max-width: 70ch;
+  margin: 0;
+  padding: 24px 28px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg-strong);
+  color: var(--color-text-soft);
+  font-size: 1.1rem;
+  backdrop-filter: var(--glass-blur);
+}
+
+.prose p {
+  margin-top: 0;
+}
+
+.prose ul {
+  margin-bottom: 0;
+  padding-left: 1.2em;
+}

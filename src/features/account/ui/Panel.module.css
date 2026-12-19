@@ -1,0 +1,91 @@
+/* Glass panel shared by the account screens. */
+.panel {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 24px 28px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-section);
+  font-weight: 500;
+}
+
+.rows {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  width: 100%;
+  min-height: 64px;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 20px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.1rem;
+  text-align: start;
+  text-decoration: none;
+}
+
+a.row:hover,
+button.row:hover:not(:disabled) {
+  background: var(--glass-bg-hover);
+}
+
+button.row {
+  cursor: pointer;
+}
+
+button.row:disabled {
+  cursor: progress;
+}
+
+.rowIcon {
+  display: inline-grid;
+  flex: none;
+}
+
+.rowIcon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.rowText {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+
+.rowLabel {
+  font-weight: 500;
+}
+
+.rowDetail {
+  color: var(--color-text-soft);
+  font-size: 1rem;
+}
+
+.chevron {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+.error {
+  margin: 0;
+  color: var(--color-notification);
+}

@@ -1,0 +1,271 @@
+.page {
+  display: grid;
+  min-height: 100dvh;
+  grid-template-rows: auto 1fr;
+  isolation: isolate;
+}
+
+.main {
+  display: grid;
+  align-content: space-between;
+  gap: 24px;
+  grid-template-areas:
+    'dialogue side'
+    'bottom bottom'
+    'alert alert';
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+  padding: 0 clamp(16px, 2.4vw, 40px) 32px;
+}
+
+.dialogue {
+  display: grid;
+  max-width: 560px;
+  align-content: start;
+  justify-self: end;
+  gap: 24px;
+  grid-area: dialogue;
+  margin-top: clamp(24px, 10vh, 120px);
+}
+
+.side {
+  display: grid;
+  align-content: start;
+  justify-items: stretch;
+  gap: 16px;
+  grid-area: side;
+  margin-top: clamp(16px, 8vh, 100px);
+}
+
+.speak {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  padding: 28px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  text-align: center;
+}
+
+.speakTitle {
+  margin: 0;
+  font-size: var(--font-size-section);
+  font-weight: 600;
+}
+
+.micButton {
+  display: grid;
+  width: 116px;
+  height: 116px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow:
+    0 0 0 18px var(--glass-bg),
+    0 0 0 36px rgb(255 248 235 / 5%);
+  color: var(--color-on-accent);
+  cursor: pointer;
+}
+
+.micButton svg {
+  width: 44px;
+  height: 44px;
+}
+
+.micButton:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.recording {
+  animation: pulse 1.4s ease-in-out infinite;
+  background: var(--color-notification);
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow:
+      0 0 0 24px var(--glass-bg),
+      0 0 0 44px rgb(255 248 235 / 5%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recording {
+    animation: none;
+  }
+}
+
+.speakHint {
+  margin: 8px 0 0;
+  font-size: 1.1rem;
+}
+
+.notice,
+.alert {
+  margin: 0;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--color-scrim);
+  text-align: start;
+}
+
+.notice {
+  border-left: 3px solid var(--color-highlight);
+}
+
+.alert {
+  border-left: 3px solid var(--color-notification);
+  grid-area: alert;
+  justify-self: center;
+}
+
+.typed {
+  display: grid;
+  width: 100%;
+  gap: 10px;
+  text-align: start;
+}
+
+.label {
+  font-weight: 500;
+}
+
+.input {
+  min-height: 52px;
+  padding: 0 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.1rem;
+}
+
+.suggestionsRow,
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  grid-area: bottom;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suggestion {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 28px 16px 20px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg-strong);
+  color: var(--color-text);
+  font: inherit;
+  text-align: start;
+  backdrop-filter: var(--glass-blur);
+  cursor: pointer;
+}
+
+.suggestion:hover:not(:disabled) {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.suggestion strong {
+  display: block;
+  font-size: 1.4rem;
+}
+
+.suggestion em {
+  font-size: 1.1rem;
+  opacity: 0.85;
+}
+
+.suggestionIcon {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+}
+
+.result {
+  display: grid;
+  justify-items: center;
+}
+
+.feedback {
+  display: flex;
+  width: min(100%, 740px);
+  align-items: center;
+  gap: 20px;
+  padding: 20px 28px;
+  border-radius: var(--radius-lg);
+  color: var(--color-on-accent);
+}
+
+.great {
+  background: var(--color-success);
+}
+
+.almost,
+.retry {
+  background: var(--color-gold-soft);
+}
+
+.feedbackIcon {
+  display: inline-grid;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 45%);
+}
+
+.feedbackTitle {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.feedbackBody {
+  margin: 0;
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+.resultActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+@media (width <= 900px) {
+  .main {
+    grid-template-areas:
+      'dialogue'
+      'side'
+      'bottom'
+      'alert';
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dialogue {
+    justify-self: stretch;
+  }
+}

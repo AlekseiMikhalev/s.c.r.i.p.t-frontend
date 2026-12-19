@@ -1,0 +1,15 @@
+.ring {
+  display: grid;
+  width: var(--ring-size, 140px);
+  height: var(--ring-size, 140px);
+  flex: none;
+  place-content: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, var(--color-bg) 82%, transparent 83%),
+    conic-gradient(var(--color-accent) calc(var(--value) * 1%), var(--glass-bg-hover) 0);
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+}

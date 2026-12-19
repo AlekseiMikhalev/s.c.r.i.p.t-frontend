@@ -1,0 +1,139 @@
+.page {
+  display: grid;
+  min-height: 100dvh;
+  grid-template-rows: auto 1fr;
+  isolation: isolate;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px var(--page-gutter);
+}
+
+.locale {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text);
+}
+
+.locale svg {
+  position: absolute;
+  z-index: 1; /* above the select's glass background */
+  left: 18px;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+.localeSelect {
+  min-height: 52px;
+  padding: 0 22px 0 54px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.1rem;
+  backdrop-filter: var(--glass-blur);
+}
+
+.localeSelect option {
+  background: var(--color-surface);
+}
+
+.main {
+  display: grid;
+  max-width: var(--page-max);
+  align-items: center;
+  margin: 0 auto;
+  padding: 0 var(--page-gutter) 48px;
+  gap: clamp(32px, 6vw, 120px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 680px);
+}
+
+.aside {
+  display: grid;
+  gap: 16px;
+  padding-left: clamp(0px, 6vw, 140px);
+}
+
+.asideTitle {
+  margin: 0;
+  font-size: var(--font-size-hero);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.asideSubtitle {
+  max-width: 18ch;
+  margin: 0 0 32px;
+  color: var(--color-text-soft);
+  font-size: clamp(1.25rem, 1rem + 1vw, 2.1rem);
+  line-height: 1.2;
+}
+
+.card {
+  display: grid;
+  gap: 24px;
+  padding: clamp(24px, 4vw, 56px) clamp(20px, 4vw, 60px);
+  border: 1px solid var(--glass-border);
+  border-radius: clamp(28px, 3vw, 48px);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: var(--font-size-title);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.switch {
+  margin: 8px 0 0;
+  color: var(--color-text-soft);
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.switch a {
+  color: var(--color-highlight);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.switch a:hover {
+  text-decoration: underline;
+}
+
+@media (width <= 960px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .aside {
+    padding-left: 0;
+    text-align: center;
+  }
+
+  .asideSubtitle {
+    max-width: none;
+    margin-bottom: 0;
+  }
+
+  .features {
+    display: none;
+  }
+
+  .card {
+    width: min(100%, 620px);
+  }
+}

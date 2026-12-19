@@ -53,6 +53,25 @@ describe('apiRequest', () => {
     ]);
   });
 
+  it('sends FormData as multipart, letting the browser set the boundary', async () => {
+    let contentType: string | null = null;
+    let promptId: FormDataEntryValue | null = null;
+    server.use(
+      http.post('*/api/v1/uploads', async ({ request }) => {
+        contentType = request.headers.get('Content-Type');
+        promptId = (await request.formData()).get('promptId');
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+    const form = new FormData();
+    form.set('promptId', 'greeting');
+
+    await apiRequest('/uploads', z.undefined(), { method: 'POST', body: form });
+
+    expect(contentType).toMatch(/^multipart\/form-data; boundary=/);
+    expect(promptId).toBe('greeting');
+  });
+
   it('accepts empty 204 responses', async () => {
     server.use(http.delete('*/api/v1/items/1', () => new HttpResponse(null, { status: 204 })));
     await expect(

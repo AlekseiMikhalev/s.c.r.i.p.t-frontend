@@ -1,0 +1,128 @@
+{
+  "eyebrow": "My account",
+  "saveFailed": "Your change wasn’t saved. Try again.",
+  "profile": {
+    "eyebrow": "My Profile",
+    "title": "Account & settings",
+    "learner": "{{language}} learner",
+    "goals": "My goals",
+    "plan": "My plan",
+    "dailyMinutes_one": "{{count}} minute a day",
+    "dailyMinutes_other": "{{count}} minutes a day",
+    "notSet": "Not set yet",
+    "reminders": "Reminders",
+    "reminderOn": "On · {{time}}",
+    "reminderOff": "Off",
+    "reminderDaily": "Daily practice reminder",
+    "reminderTime": "Remind me at",
+    "goal": {
+      "speak": "Speak with confidence",
+      "understand": "Understand everyday {{language}}",
+      "travel": "Use {{language}} for travel"
+    }
+  },
+  "preferences": {
+    "title": "Preferences",
+    "interfaceLanguage": "Interface language",
+    "subtitles": "Subtitles",
+    "subtitleModes": {
+      "both": "Original + translation",
+      "original": "Original only",
+      "off": "Off"
+    },
+    "speed": "Playback speed",
+    "normalSpeed": "Normal",
+    "speaking": "Speaking practice",
+    "speakingHint": "Use voice input in interactive scenes",
+    "offline": "Offline mode",
+    "offlineHint": "Download episodes to learn without internet"
+  },
+  "level": {
+    "title": "Your level",
+    "name": "{{level}} ({{name}})",
+    "scale": "CEFR levels",
+    "unknown": "Take the voice assessment to find your level.",
+    "names": {
+      "A1": "Beginner",
+      "A2": "Elementary",
+      "B1": "Intermediate",
+      "B2": "Upper intermediate",
+      "C1": "Advanced",
+      "C2": "Proficient"
+    },
+    "descriptions": {
+      "A1": "You can understand and use familiar everyday expressions and very basic phrases.",
+      "A2": "You can understand and communicate in common, everyday situations, and you’re building confidence in more complex conversations.",
+      "B1": "You can deal with most situations while travelling and talk about experiences, plans and opinions.",
+      "B2": "You can follow complex discussions and talk fluently and spontaneously with native speakers.",
+      "C1": "You can express yourself fluently and precisely, even on demanding topics.",
+      "C2": "You can understand virtually everything you hear or read and express yourself with nuance."
+    }
+  },
+  "access": {
+    "title": "Account & access",
+    "account": "Account",
+    "subscription": "Subscription",
+    "subscriptionHint": "Plan, usage and billing",
+    "activity": "Notifications & activity",
+    "activityHint": "Updates and your recent learning",
+    "signOut": "Sign out"
+  },
+  "subscription": {
+    "title": "Subscription & usage",
+    "yourPlan": "Your plan",
+    "status": {
+      "active": "Active",
+      "trialing": "Trial",
+      "past_due": "Payment due",
+      "canceled": "Cancelled"
+    },
+    "renewsOn": "Renews on {{date}}",
+    "endsOn": "Ends on {{date}}",
+    "returned": {
+      "checkoutSuccess": "Thanks! Your plan is being updated; it can take a moment to appear.",
+      "checkoutCancelled": "Checkout was cancelled. Nothing was charged.",
+      "portal": "Your billing changes are saved."
+    },
+    "billingFailed": "We couldn’t open the billing page. Try again."
+  },
+  "usage": {
+    "title": "Your usage this month",
+    "episodes": "Episodes watched",
+    "speaking": "Speaking practice",
+    "words": "Words reviewed",
+    "practice": "Practice activities",
+    "value": {
+      "episodes": "{{count}}",
+      "speaking": "{{count}} min",
+      "words": "{{count}}",
+      "practice": "{{count}}"
+    },
+    "limited": {
+      "episodes": "{{count}} / {{limit}}",
+      "speaking": "{{count}} / {{limit}} min",
+      "words": "{{count}} / {{limit}}",
+      "practice": "{{count}} / {{limit}}"
+    },
+    "unlimited": "Your plan has no limits."
+  },
+  "plans": {
+    "title": "Choose your plan",
+    "popular": "Most popular",
+    "per": {
+      "month": "/ month",
+      "year": "/ year"
+    },
+    "insteadOf": "instead of",
+    "current": "Your current plan",
+    "choose": "Switch to {{plan}}",
+    "promoHint": "Have a promotion code? You can enter it at checkout."
+  },
+  "manage": {
+    "title": "Manage subscription",
+    "payment_method_update": "Update payment method",
+    "manage": "Manage, cancel or view invoices",
+    "subscription_cancel": "Cancel subscription",
+    "hint": "Payments and invoices are handled securely by Stripe."
+  }
+}

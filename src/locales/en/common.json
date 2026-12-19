@@ -16,5 +16,48 @@
   },
   "locale": {
     "label": "Interface language"
+  },
+  "brand": {
+    "name": "S.C.R.I.P.T.",
+    "product": "Learner Studio",
+    "home": "S.C.R.I.P.T. Learner Studio, home"
+  },
+  "shell": {
+    "primaryNav": "Main",
+    "skipToContent": "Skip to content",
+    "home": "Home",
+    "explore": "Explore",
+    "myLearning": "My Learning",
+    "progress": "Progress",
+    "notifications": "Notifications",
+    "notificationsUnread_one": "Notifications, {{count}} unread",
+    "notificationsUnread_other": "Notifications, {{count}} unread",
+    "accountMenu": "Account menu for {{name}}",
+    "profile": "Profile & settings",
+    "subscription": "Subscription",
+    "signOut": "Sign out",
+    "accountNav": "Account",
+    "navProfile": "Profile",
+    "navSubscription": "Subscription",
+    "navActivity": "Activity"
+  },
+  "units": {
+    "episodes_one": "{{count}} episode",
+    "episodes_other": "{{count}} episodes",
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "minutesLeft_one": "{{count}} min left",
+    "minutesLeft_other": "{{count}} min left",
+    "season": "Season {{number}}",
+    "episode": "Episode {{number}}",
+    "seasonEpisode": "Season {{season}} · Episode {{episode}}"
+  },
+  "levels": {
+    "A1": "Beginner",
+    "A2": "Elementary",
+    "B1": "Intermediate",
+    "B2": "Upper intermediate",
+    "C1": "Advanced",
+    "C2": "Proficient"
   }
 }

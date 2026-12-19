@@ -1,0 +1,123 @@
+{
+  "back": "Back to {{show}}",
+  "header": {
+    "subtitle": "S{{season}} · E{{episode}} {{title}}"
+  },
+  "journey": {
+    "label": "Episode steps",
+    "watch": "Watch",
+    "practice": "Practice",
+    "decide": "Choose",
+    "recap": "Recap",
+    "done": "{{step}}, done"
+  },
+  "error": "We couldn’t save that. Check your connection and try again.",
+  "character": {
+    "title": "Choose your character",
+    "lead": "Experience the story from a different perspective. All characters share the same episodes and learning goals.",
+    "legend": "Characters",
+    "youWill": "As {{name}}, you will…",
+    "continue": "Continue as {{name}}"
+  },
+  "briefing": {
+    "episode": "Episode {{number}}",
+    "play": "Watch Episode {{number}}",
+    "duration": "≈ {{minutes}} min",
+    "youWill": "In this episode, you will…",
+    "start": "Start Episode {{number}}",
+    "resume": "Continue Episode {{number}}",
+    "tabs": {
+      "label": "About this episode",
+      "overview": "Overview",
+      "moments": "Key moments",
+      "vocabulary": "Vocabulary ({{count}})",
+      "grammar": "Grammar focus"
+    },
+    "summary": "Episode summary",
+    "watchFrom": "Watch from {{time}}: {{title}}"
+  },
+  "player": {
+    "label": "Video player",
+    "poster": "Scene from the episode",
+    "play": "Play",
+    "pause": "Pause",
+    "back10": "Back 10 seconds",
+    "seek": "Playback position",
+    "position": "{{current}} of {{total}}",
+    "mute": "Mute",
+    "subtitles": "Subtitles",
+    "subtitleModes": {
+      "both": "ES + translation",
+      "original": "ES",
+      "off": "Off"
+    },
+    "speed": "Playback speed",
+    "fullscreen": "Full screen",
+    "transcript": "Transcript",
+    "transcriptTitle": "Transcript",
+    "wordHint": "Highlighted words: select to see the meaning.",
+    "finished": "Episode finished",
+    "toPractice": "Continue to practice",
+    "skipToPractice": "Skip to practice"
+  },
+  "word": {
+    "close": "Close",
+    "listen": "Listen to “{{term}}”",
+    "save": "Save to vocabulary",
+    "saved": "Saved to vocabulary",
+    "more": "See more examples"
+  },
+  "practice": {
+    "subtitle": "Interactive Practice",
+    "turn": "Turn {{current}} of {{total}}",
+    "you": "You",
+    "play": "Play {{name}}’s line",
+    "yourTurn": "Your turn to speak",
+    "tapToSpeak": "Tap the microphone and reply in {{language}}.",
+    "record": "Record your reply",
+    "stop": "Stop and send",
+    "recording": "Recording… speak now",
+    "checking": "Checking your answer…",
+    "typeInstead": "Type instead",
+    "answerLabel": "Your reply in {{language}}",
+    "send": "Send",
+    "suggestions": "Suggested replies",
+    "skip": "Skip speaking",
+    "micDenied": "Microphone access is blocked. Allow it in your browser’s site settings, or type or pick a reply.",
+    "micUnavailable": "Recording isn’t available here. Type or pick a reply instead.",
+    "tryAgain": "Try another response",
+    "continue": "Continue",
+    "support": "Learning support",
+    "supportTabs": {
+      "hint": "Hint",
+      "explain": "Explain",
+      "practice": "Practice"
+    },
+    "examples": "Examples:"
+  },
+  "decide": {
+    "subtitle": "Your Decision",
+    "confirm": "Confirm choice"
+  },
+  "recap": {
+    "subtitle": "Episode Recap",
+    "title": "Episode complete!",
+    "finished": "You finished Episode {{number}}: <title>{{title}}</title>.",
+    "rewatch": "Watch Episode {{number}} again",
+    "learned": "What you learned",
+    "vocabulary": "Vocabulary ({{count}})",
+    "grammar": "Grammar focus",
+    "communication": "Communication",
+    "performance": "Your performance",
+    "comprehension": "Comprehension",
+    "speaking": "Speaking",
+    "vocabularyGrammar": "Vocabulary & Grammar",
+    "progress": "Your progress",
+    "mastery": "Episode mastery",
+    "takeaways": "Key takeaways",
+    "nextUp": "Next up",
+    "nextEpisode": "Episode {{number}}",
+    "continueNext": "Continue to Episode {{number}}",
+    "backToShow": "Back to {{show}}"
+  }
+}
