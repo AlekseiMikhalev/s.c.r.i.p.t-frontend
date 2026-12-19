@@ -27,23 +27,49 @@ Dependencies only point right. Features don't import each other's internals, onl
 
 Planned features, created as screens are built: `onboarding`, `catalog` (home/explore/show), `episode` (briefing/player/conversation/assist/decision/recap), `vocabulary`, `progress`, `account` (profile/plan), `activity`, and the temporary `mockup-viewer`.
 
+## Feature module anatomy
+
+```
+features/<name>/
+  index.ts      public API: route objects and the few types others need
+  routes.tsx    lazy route objects with loaders
+  api/          schemas.ts (zod contract), queries.ts (queryOptions, mutations)
+  model/        pure domain logic and reducers, no React
+  ui/           components + co-located .module.css
+```
+
+The mock backend (`src/mocks/`) mirrors the future FastAPI service: JSON fixtures, an in-memory db and one handler module per backend domain. UI copy lives in `src/locales/<locale>/<namespace>.json`.
+
+## State
+
+| Kind                                      | Where                                                                      |
+| ----------------------------------------- | -------------------------------------------------------------------------- |
+| Server data                               | TanStack Query, primed by route loaders. Never copied into component state |
+| Shareable UI state (filters, tabs, steps) | URL                                                                        |
+| Local UI state                            | `useState` / `useReducer`                                                  |
+| Multi-step flows (episode)                | Feature reducer + server checkpoints                                       |
+
+No global client store.
+
 ## Cross-cutting concerns
 
-| Concern       | Today                                                                                  | Direction                                                                                       |
-| ------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Routing       | React Router 8 data router, routes from the manifest                                   | Layout routes per shell, lazy route modules                                                     |
-| Styling       | CSS Modules + tokens                                                                   | Grow tokens from the mockups; shared primitives in `shared/ui`                                  |
-| Data          | Static manifest                                                                        | Typed fixtures per feature → API client + server-state cache (ADR when the API contract exists) |
-| Testing       | Vitest/RTL units, Playwright e2e + axe on 2 viewports                                  | Visual regression against the mockups once screens are real                                     |
-| Quality gates | Prettier, type-aware ESLint, tsc, knip, coverage thresholds, CodeQL, dependency review | Bundle-size budget once real screens land                                                       |
+| Concern       | Decision                                                                                                                                                         |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Routing       | Data router built in `app/`, layout routes, lazy feature routes, loader guards ([0008](adr/0008-routing-layouts-and-guards.md))                                  |
+| Data          | `apiRequest` + zod contracts + TanStack Query; MSW mock backend until FastAPI exists ([0004](adr/0004-mock-the-backend-over-http.md))                            |
+| Auth          | Same-origin FastAPI, `HttpOnly` session cookie, double-submit CSRF ([0005](adr/0005-fastapi-backend-contract-and-cookie-sessions.md))                            |
+| i18n          | i18next, English + Russian, typed keys, lazy catalogs, content language kept separate ([0006](adr/0006-localise-the-ui-with-i18next.md))                         |
+| Billing       | Stripe Checkout and Customer Portal redirects, proposed ([0007](adr/0007-stripe-hosted-billing.md))                                                              |
+| Security      | [security.md](security.md)                                                                                                                                       |
+| Styling       | CSS Modules + tokens; shared primitives in `shared/ui` on second use                                                                                             |
+| Testing       | Vitest/RTL against the MSW mock backend, Playwright e2e + axe on 2 viewports against the mock build; visual regression against the mockups once screens are real |
+| Quality gates | Prettier, type-aware ESLint, tsc, knip, coverage thresholds, no-mocks-in-production check, CodeQL, dependency review; bundle budget once real screens land       |
 
 ## Open decisions
 
 These need an ADR before the work that depends on them:
 
 - **Fonts:** the design uses DM Sans and Playfair Display, which are not yet loaded. Self-host them (privacy, performance) or use a CDN.
-- **Server state / API client:** blocked on the backend contract.
-- **Auth:** provider and session model (needed before Sign in is real).
 - **Media:** video streaming format and player library for the cinematic player; audio capture and streaming for voice conversation.
-- **i18n:** the UI language vs. the target language being learned. Copy must be externalised before the content grows.
-- **Hosting & environments:** where previews and production deploy. CI already builds the `dist` artifact.
+- **Payment provider:** Stripe is the working assumption ([0007](adr/0007-stripe-hosted-billing.md)); a merchant of record is still an option.
+- **Hosting & environments:** where previews and production deploy, and who sets the headers in [security.md](security.md).

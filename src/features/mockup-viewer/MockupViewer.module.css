@@ -113,7 +113,26 @@
   color: #fff;
 }
 
+.locale {
+  height: 36px;
+  padding: 0 13px;
+  border: 1px solid rgb(255 255 255 / 15%);
+  border-radius: 999px;
+  appearance: none;
+  background: rgb(255 255 255 / 7.5%);
+  color: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  backdrop-filter: blur(20px) saturate(150%);
+}
+
+.locale option {
+  background: #292b24;
+  color: #fff;
+}
+
 .arrow:focus-visible,
+.locale:focus-visible,
 .picker:focus-within {
   outline: 2px solid var(--color-focus-ring);
   outline-offset: 3px;

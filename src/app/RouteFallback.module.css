@@ -1,0 +1,7 @@
+.fallback {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  background: var(--color-viewer-bg);
+  color: var(--color-text-muted);
+}

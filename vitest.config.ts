@@ -1,9 +1,8 @@
 import { defineConfig, mergeConfig } from 'vitest/config';
 import viteConfig from './vite.config.ts';
 
-export default mergeConfig(
-  viteConfig,
-  defineConfig({
+export default defineConfig((env) =>
+  mergeConfig(viteConfig(env), {
     test: {
       environment: 'jsdom',
       setupFiles: ['./src/test/setup.ts'],
@@ -13,7 +12,14 @@ export default mergeConfig(
       coverage: {
         provider: 'v8',
         include: ['src/**/*.{ts,tsx}'],
-        exclude: ['src/main.tsx', 'src/test/**', 'src/**/index.ts', 'src/**/*.test.{ts,tsx}'],
+        exclude: [
+          'src/main.tsx',
+          'src/test/**',
+          'src/mocks/browser.ts',
+          'src/**/index.ts',
+          'src/**/*.d.ts',
+          'src/**/*.test.{ts,tsx}',
+        ],
         reporter: ['text', 'html', 'lcov', 'json-summary'],
         thresholds: { lines: 80, functions: 80, branches: 75, statements: 80 },
       },

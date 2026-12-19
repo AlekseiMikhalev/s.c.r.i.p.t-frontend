@@ -2,25 +2,26 @@
 
 Learner-facing web app for S.C.R.I.P.T., an interactive cinematic language-learning product: learners step into a drama series, talk with characters by voice and make story decisions in Spanish.
 
-**Current phase:** the 19 approved screen designs are served as pixel-faithful WebP mockups by `src/features/mockup-viewer`. The work ahead is rebuilding each one as production React UI (use the `implement-screen` skill) and then wiring the real player, voice, learning, account and billing backends.
+**Current phase:** the 19 approved screen designs are served as pixel-faithful WebP mockups by `src/features/mockup-viewer`. The foundations are in place (HTTP client, MSW mock backend, TanStack Query, i18n, session guard). The work ahead is rebuilding each screen as production React UI (use the `implement-screen` skill) against the mock backend, until the FastAPI backend replaces it.
 
 ## Commands
 
-| Task                               | Command                             |
-| ---------------------------------- | ----------------------------------- |
-| Dev server (http://127.0.0.1:5173) | `npm run dev`                       |
-| Full quality gate (CI parity)      | `npm run verify`                    |
-| Unit tests / watch                 | `npm test` / `npm run test:watch`   |
-| E2E (Playwright + axe)             | `npm run test:e2e`                  |
-| Lint / fix                         | `npm run lint` / `npm run lint:fix` |
-| Types                              | `npm run typecheck`                 |
-| Unused files, exports, deps        | `npm run knip`                      |
+| Task                               | Command                                                                      |
+| ---------------------------------- | ---------------------------------------------------------------------------- |
+| Dev server (http://127.0.0.1:5173) | `npm run dev` (mock API; `VITE_API_MOCKING=off` proxies to FastAPI on :8000) |
+| Build with the mock API (for e2e)  | `npm run build:mock` / `npm run preview:mock`                                |
+| Full quality gate (CI parity)      | `npm run verify`                                                             |
+| Unit tests / watch                 | `npm test` / `npm run test:watch`                                            |
+| E2E (Playwright + axe)             | `npm run test:e2e`                                                           |
+| Lint / fix                         | `npm run lint` / `npm run lint:fix`                                          |
+| Types                              | `npm run typecheck`                                                          |
+| Unused files, exports, deps        | `npm run knip`                                                               |
 
 Requires **Node `^22.22.2` or `>=24.15`** (`.nvmrc` is 24). On older Node 22, Vitest workers crash inside undici (jsdom dependency) with `reading 'bind'`. Upgrade Node; don't change code.
 
 ## Stack
 
-React 19 · TypeScript 6 (strict, `noUncheckedIndexedAccess`) · Vite 8 · React Router 8 (data router, import from `react-router`) · CSS Modules + design tokens · lucide-react · Vitest 5 + Testing Library + jsdom · Playwright + axe-core · ESLint 9 (type-aware, jsx-a11y strict) · Prettier · knip · lefthook. Rationale lives in `docs/adr/`.
+React 19 · TypeScript 6 (strict, `noUncheckedIndexedAccess`) · Vite 8 · React Router 8 (data router, import from `react-router`) · TanStack Query 5 · zod 4 · i18next (en, ru) · MSW 3 (mock backend) · CSS Modules + design tokens · lucide-react · Vitest 5 + Testing Library + jsdom · Playwright + axe-core · ESLint 9 (type-aware, jsx-a11y strict) · Prettier · knip · lefthook. Rationale lives in `docs/adr/`.
 
 Version pins that look stale are deliberate: TypeScript is held at 6.0 (typescript-eslint supports `<6.1`), and ESLint at 9 (jsx-a11y has no v10 support yet). Dependabot ignores those majors.
 
@@ -29,13 +30,18 @@ Version pins that look stale are deliberate: TypeScript is held at 6.0 (typescri
 ```
 src/
   main.tsx              entry: mounts <App/>, imports global CSS
-  app/                  composition root: App, router, (later) providers
+  app/                  composition root: App, router, guards, query client, route error
   features/<name>/      one folder per product capability; public API = index.ts
+                        (api/ schemas+queries, model/ pure logic, ui/ components)
+  shared/api/           apiRequest: the only HTTP client (FastAPI conventions)
+  shared/i18n/          i18next setup, locale detection, LocaleSwitcher
   shared/ui|lib/        (create on first real reuse) cross-feature building blocks
+  locales/<lng>/        UI copy, one JSON namespace per feature (en is the source)
+  mocks/                MSW mock backend: data/*.json, db.ts, handlers/ (dev + tests only)
   styles/               tokens.css (design tokens) + global.css (reset, base)
   test/                 test setup and helpers (renderWithRouter)
 e2e/                    Playwright specs
-docs/                   architecture.md, adr/
+docs/                   architecture.md, security.md, adr/
 public/images/mockups/  the 19 approved designs (visual source of truth)
 ```
 

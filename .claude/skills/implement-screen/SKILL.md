@@ -20,7 +20,9 @@ Before writing code, write this plan in a short message: the component tree, the
 
 - Feature folder: `src/features/<feature>/` with an `index.ts` public API. Other code imports only `@/features/<feature>` (ESLint enforces this).
 - One component per file, PascalCase, with a co-located `*.module.css`. No inline styles except for truly dynamic values (e.g. progress width) passed as CSS custom properties.
-- Data: define TypeScript types for the domain shape and keep mock data in `<feature>/fixtures.ts` behind a function (`getHomeFeed()`), so it can be swapped for an API client later. Don't hard-code content in JSX.
+- Data (ADR 0004): define the response schema with zod in `<feature>/api/schemas.ts` (types are inferred from it), and `queryOptions` / mutations in `<feature>/api/queries.ts` calling `apiRequest`. Add the endpoint to the mock backend: a JSON fixture in `src/mocks/data/`, a handler in `src/mocks/handlers/<domain>.ts` following the FastAPI conventions in ADR 0005 (camelCase, `{detail}` errors), and a case in `src/mocks/contracts.test.ts`. The route loader primes the cache; components read it with `useQuery`/`useSuspenseQuery`. Don't hard-code content in JSX.
+- Copy (ADR 0006): every user-facing string goes in `src/locales/{en,ru}/<feature>.json` (register the namespace in `src/shared/i18n/i18n.ts`). Target-language content comes from data and is rendered with `lang="es"` (or the content's language). Format dates and numbers with `Intl` and the UI locale.
+- Security (docs/security.md): no `dangerouslySetInnerHTML`, parse route and search params with zod, and only follow same-origin relative redirects.
 - Semantic HTML first: landmarks, headings in order, `<button>` for actions, `<a>`/`<Link>` for navigation. Every image gets meaningful `alt` text, or `alt=""` when decorative.
 - Icons come from `lucide-react` with `aria-hidden`; icon-only buttons need `aria-label`.
 - Responsive: check 360, 768, 1280 and 1440 widths. Prefer grid/flex and `clamp()` over many breakpoints.
@@ -29,7 +31,7 @@ Before writing code, write this plan in a short message: the component tree, the
 
 ## 3. Test
 
-- Unit/component (Vitest + Testing Library, `src/test/render.tsx`): rendering of key content, every interaction, and empty/error states. Query by role and accessible name, never by class.
+- Unit/component (Vitest + Testing Library, `renderApp` in `src/test/render.tsx`, which renders the real route tree against the MSW mock backend): rendering of key content, every interaction, and loading/empty/error/401/402 states (produce them with `server.use(...)`, not module mocks). Query by role and accessible name, never by class. Check at least one test in Russian.
 - E2E (`e2e/<feature>.spec.ts`): the main user journey plus an axe scan of the page.
 - Visual check: run `npm run dev`, take Playwright screenshots at desktop and mobile widths, and compare them with the mockup side by side. Report remaining differences explicitly.
 

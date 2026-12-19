@@ -1,0 +1,7 @@
+{
+  "screenLabel": "{{title}}, screen {{number}} of {{total}}",
+  "navigation": "Screen navigation",
+  "previous": "Previous screen",
+  "next": "Next screen",
+  "choose": "Choose screen"
+}

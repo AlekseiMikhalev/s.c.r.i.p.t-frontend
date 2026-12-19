@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { LocaleSwitcher } from '@/shared/i18n/LocaleSwitcher';
 import { formatScreenNumber, screenManifest } from './screenManifest';
 import styles from './MockupViewer.module.css';
 
@@ -17,6 +19,7 @@ function isEditableTarget(target: EventTarget | null): boolean {
 export function MockupViewer() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const { t } = useTranslation('mockupViewer');
 
   const currentIndex = Math.max(
     0,
@@ -59,7 +62,7 @@ export function MockupViewer() {
   return (
     <main
       className={styles.viewer}
-      aria-label={`${current.title}, screen ${current.id} of ${total}`}
+      aria-label={t('screenLabel', { title: current.title, number: current.id, total })}
     >
       <div className={styles.canvas}>
         <img
@@ -69,7 +72,7 @@ export function MockupViewer() {
           draggable={false}
         />
       </div>
-      <nav className={styles.controls} aria-label="Screen navigation">
+      <nav className={styles.controls} aria-label={t('navigation')}>
         <button
           type="button"
           className={styles.arrow}
@@ -77,7 +80,7 @@ export function MockupViewer() {
             step(-1);
           }}
           disabled={!hasPrevious}
-          aria-label="Previous screen"
+          aria-label={t('previous')}
         >
           <ChevronLeft size={17} aria-hidden />
         </button>
@@ -86,7 +89,7 @@ export function MockupViewer() {
             {formatScreenNumber(current.id)} / {total}
           </span>
           <select
-            aria-label="Choose screen"
+            aria-label={t('choose')}
             value={current.path}
             onChange={(event) => void navigate(event.target.value)}
           >
@@ -104,10 +107,11 @@ export function MockupViewer() {
             step(1);
           }}
           disabled={!hasNext}
-          aria-label="Next screen"
+          aria-label={t('next')}
         >
           <ChevronRight size={17} aria-hidden />
         </button>
+        <LocaleSwitcher className={styles.locale} />
       </nav>
     </main>
   );

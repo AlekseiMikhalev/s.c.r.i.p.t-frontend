@@ -22,9 +22,10 @@ export default defineConfig({
     { name: 'mobile-chromium', use: { ...devices['Pixel 7'] } },
   ],
   webServer: {
-    // CI tests the production build (built in an earlier step); locally the dev server is enough.
+    // CI tests an optimised build that includes the mock API (`npm run build:mock`, an earlier
+    // step); locally the dev server, which also serves the mock API, is enough.
     command: isCI
-      ? `npm run preview -- --port ${port} --strictPort`
+      ? `npm run preview:mock -- --port ${port} --strictPort`
       : `npm run dev -- --port ${port} --strictPort`,
     url: `http://127.0.0.1:${port}`,
     reuseExistingServer: !isCI,

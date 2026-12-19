@@ -75,6 +75,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: npm run check:no-mocks
       - name: Bundle size summary
         run: |
           {
@@ -91,7 +92,6 @@ jobs:
 
   e2e:
     name: End-to-end (Playwright)
-    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -101,10 +101,9 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - uses: actions/download-artifact@v8
-        with:
-          name: dist
-          path: dist/
+      # The production build has no backend to talk to yet, so e2e runs against the same
+      # optimised build with the MSW mock API included (docs/adr/0004).
+      - run: npm run build:mock
       - name: Resolve Playwright version
         id: pw
         run: echo "version=$(node -p 'require("@playwright/test/package.json").version')" >> "$GITHUB_OUTPUT"

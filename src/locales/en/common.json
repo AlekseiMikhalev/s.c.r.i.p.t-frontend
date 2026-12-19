@@ -1,0 +1,20 @@
+{
+  "status": {
+    "loading": "Loading…"
+  },
+  "errors": {
+    "notFound": {
+      "title": "Page not found",
+      "body": "This page doesn’t exist or has moved."
+    },
+    "generic": {
+      "title": "Something went wrong",
+      "body": "Please try again. If it keeps happening, reload the page."
+    },
+    "reload": "Reload page",
+    "goHome": "Go to Home"
+  },
+  "locale": {
+    "label": "Interface language"
+  }
+}

@@ -1,5 +1,6 @@
 // @ts-check
 import js from '@eslint/js';
+import pluginQuery from '@tanstack/eslint-plugin-query';
 import prettier from 'eslint-config-prettier';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import reactHooks from 'eslint-plugin-react-hooks';
@@ -11,6 +12,7 @@ import tseslint from 'typescript-eslint';
 export default defineConfig([
   globalIgnores([
     'dist',
+    'dist-mock',
     'coverage',
     'playwright-report',
     'test-results',
@@ -43,6 +45,7 @@ export default defineConfig([
       reactHooks.configs.flat['recommended-latest'],
       reactRefresh.configs.vite,
       jsxA11y.flatConfigs.strict,
+      pluginQuery.configs['flat/recommended-strict'],
     ],
     rules: {
       'no-restricted-imports': [
@@ -65,7 +68,27 @@ export default defineConfig([
           ],
         },
       ],
+      'no-restricted-globals': [
+        'error',
+        {
+          name: 'fetch',
+          message:
+            'Call the API through `apiRequest` in `@/shared/api/http` (validation, CSRF, errors).',
+        },
+      ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
+          message:
+            'Raw HTML is an XSS risk. Render structured data (e.g. subtitle tokens) as elements.',
+        },
+      ],
     },
+  },
+  {
+    files: ['src/shared/api/http.ts'],
+    rules: { 'no-restricted-globals': 'off' },
   },
   {
     // Route modules legitimately export route objects alongside components.
