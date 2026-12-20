@@ -2,20 +2,20 @@
 
 Learner-facing web app for S.C.R.I.P.T., an interactive cinematic language-learning product: learners step into a drama series, talk with characters by voice and make story decisions in Spanish.
 
-**Current phase:** all 19 approved screens are built as production React UI against the MSW mock backend (HTTP client, TanStack Query, i18n, session guards). The mockups stay available at `/mockups/*` in dev and mock builds (`src/features/mockup-viewer`) as the visual reference. The work ahead is replacing the mock backend with the FastAPI backend; the contracts are the zod schemas in each feature's `api/schemas.ts`.
+**Current phase:** all 19 approved screens are built as production React UI, connected to the FastAPI backend, with an MSW mock for tests (HTTP client, TanStack Query, i18n, session guards). The mockups stay available at `/mockups/*` in dev and mock builds (`src/features/mockup-viewer`) as the visual reference. The backend lives in `../script-learner-studio-backend`; the contracts are the zod schemas in each feature's `api/schemas.ts`.
 
 ## Commands
 
-| Task                               | Command                                                                      |
-| ---------------------------------- | ---------------------------------------------------------------------------- |
-| Dev server (http://127.0.0.1:5173) | `npm run dev` (mock API; `VITE_API_MOCKING=off` proxies to FastAPI on :8000) |
-| Build with the mock API (for e2e)  | `npm run build:mock` / `npm run preview:mock`                                |
-| Full quality gate (CI parity)      | `npm run verify`                                                             |
-| Unit tests / watch                 | `npm test` / `npm run test:watch`                                            |
-| E2E (Playwright + axe)             | `npm run test:e2e`                                                           |
-| Lint / fix                         | `npm run lint` / `npm run lint:fix`                                          |
-| Types                              | `npm run typecheck`                                                          |
-| Unused files, exports, deps        | `npm run knip`                                                               |
+| Task                               | Command                                                                            |
+| ---------------------------------- | ---------------------------------------------------------------------------------- |
+| Dev server (http://127.0.0.1:5173) | `npm run dev` (proxies `/api` to FastAPI on :8000) · `npm run dev:mock` (mock API) |
+| Build with the mock API (for e2e)  | `npm run build:mock` / `npm run preview:mock`                                      |
+| Full quality gate (CI parity)      | `npm run verify`                                                                   |
+| Unit tests / watch                 | `npm test` / `npm run test:watch`                                                  |
+| E2E (Playwright + axe)             | `npm run test:e2e`                                                                 |
+| Lint / fix                         | `npm run lint` / `npm run lint:fix`                                                |
+| Types                              | `npm run typecheck`                                                                |
+| Unused files, exports, deps        | `npm run knip`                                                                     |
 
 Requires **Node `^22.22.2` or `>=24.15`** (`.nvmrc` is 24). On older Node 22, Vitest workers crash inside undici (jsdom dependency) with `reading 'bind'`. Upgrade Node; don't change code.
 
