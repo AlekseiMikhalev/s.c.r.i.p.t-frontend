@@ -36,6 +36,63 @@ select {
   font: inherit;
 }
 
+/* Themed dropdowns: opt into the customizable select (Chromium 135+); other
+   browsers keep the native control. Components only style the closed button. */
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+
+  select::picker-icon {
+    color: var(--color-text-soft);
+    transition: rotate 0.2s;
+  }
+
+  select:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  select > button {
+    display: none; /* the select renders its own button */
+  }
+
+  ::picker(select) {
+    box-sizing: border-box;
+    min-width: anchor-size(width);
+    margin-top: 6px;
+    padding: 6px;
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    box-shadow: 0 16px 40px rgb(0 0 0 / 45%);
+    color: var(--color-text);
+  }
+
+  select option {
+    padding: 10px 14px;
+    border-radius: calc(var(--radius-sm) - 4px);
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  select option:hover,
+  select option:focus-visible {
+    background: var(--glass-bg-hover);
+    outline: none;
+  }
+
+  select option:checked {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
+  select option::checkmark {
+    display: none;
+  }
+}
+
 img {
   display: block;
   max-width: 100%;
