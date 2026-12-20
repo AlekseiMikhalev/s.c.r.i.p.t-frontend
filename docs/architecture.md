@@ -72,7 +72,7 @@ No global client store.
 | Concern       | Decision                                                                                                                                                         |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Routing       | Data router built in `app/`, layout routes, lazy feature routes, loader guards ([0008](adr/0008-routing-layouts-and-guards.md))                                  |
-| Data          | `apiRequest` + zod contracts + TanStack Query; MSW mock backend until FastAPI exists ([0004](adr/0004-mock-the-backend-over-http.md))                            |
+| Data          | `apiRequest` + zod contracts + TanStack Query; FastAPI backend, MSW mock for tests ([0004](adr/0004-mock-the-backend-over-http.md))                              |
 | Auth          | Same-origin FastAPI, `HttpOnly` session cookie, double-submit CSRF ([0005](adr/0005-fastapi-backend-contract-and-cookie-sessions.md))                            |
 | i18n          | i18next, English + Russian, typed keys, lazy catalogs, content language kept separate ([0006](adr/0006-localise-the-ui-with-i18next.md))                         |
 | Billing       | Stripe Checkout and Customer Portal redirects, proposed ([0007](adr/0007-stripe-hosted-billing.md))                                                              |

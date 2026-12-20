@@ -4,17 +4,12 @@ import { msw } from 'msw/vite';
 import { defineConfig } from 'vite';
 
 /**
- * API mocking (docs/adr/0004): the dev server and `--mode mock` builds answer `/api` from the MSW
- * mock backend in `src/mocks`. Production builds never contain it (`scripts/check-no-mocks.js`).
- * Set `VITE_API_MOCKING=off` to run the dev server against a real FastAPI backend instead.
+ * API mocking (docs/adr/0004): by default the dev server proxies `/api` to the FastAPI backend.
+ * Only `--mode mock` (`npm run dev:mock`, mock builds) answers it from the MSW mock backend in
+ * `src/mocks`. Production builds never contain it (`scripts/check-no-mocks.js`).
  */
-function isApiMockingEnabled(mode: string): boolean {
-  if (process.env.VITE_API_MOCKING === 'off') return false;
-  return mode === 'development' || mode === 'mock';
-}
-
 export default defineConfig(({ mode }) => {
-  const apiMocking = isApiMockingEnabled(mode);
+  const apiMocking = mode === 'mock';
 
   return {
     // `worker-only` serves/emits mockServiceWorker.js; the app starts the worker itself.

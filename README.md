@@ -10,14 +10,14 @@ Requires Node `^22.22.2` or `>=24.15` (`nvm use` / `n auto` reads `.nvmrc`).
 
 ```bash
 npm install        # also installs git hooks (lefthook)
-npm run dev        # http://127.0.0.1:5173
+npm run dev        # http://127.0.0.1:5173, needs the backend on :8000 (dev:mock runs without it)
 ```
 
 ## Scripts
 
 | Script                              | What it does                                                                                |
 | ----------------------------------- | ------------------------------------------------------------------------------------------- |
-| `npm run dev`                       | Vite dev server                                                                             |
+| `npm run dev`                       | Vite dev server, proxying `/api` to the backend; `dev:mock` uses the mock API               |
 | `npm run build` / `npm run preview` | Type-check + production build / serve it                                                    |
 | `npm run verify`                    | Everything CI checks except e2e: format, lint, types, knip, unit tests with coverage, build |
 | `npm test` / `npm run test:watch`   | Vitest unit and component tests                                                             |

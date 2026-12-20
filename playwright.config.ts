@@ -23,10 +23,10 @@ export default defineConfig({
   ],
   webServer: {
     // CI tests an optimised build that includes the mock API (`npm run build:mock`, an earlier
-    // step); locally the dev server, which also serves the mock API, is enough.
+    // step); locally the mock dev server is enough.
     command: isCI
       ? `npm run preview:mock -- --port ${port} --strictPort`
-      : `npm run dev -- --port ${port} --strictPort`,
+      : `npm run dev:mock -- --port ${port} --strictPort`,
     url: `http://127.0.0.1:${port}`,
     reuseExistingServer: !isCI,
     timeout: 60_000,
