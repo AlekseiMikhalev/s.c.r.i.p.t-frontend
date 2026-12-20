@@ -5,6 +5,7 @@ import { apiRequest } from '@/shared/api/http';
 import { isAllowedExternalUrl } from '@/shared/lib/safeRedirect';
 import {
   landingSchema,
+  type NewPasswordForm,
   type OAuthProvider,
   oauthStartSchema,
   type ResetForm,
@@ -76,6 +77,25 @@ export function useRequestPasswordReset() {
   return useMutation({
     mutationFn: (form: ResetForm) =>
       apiRequest('/auth/password-reset', z.undefined(), { method: 'POST', body: form }),
+  });
+}
+
+/**
+ * Sets a new password from the emailed link. The backend ends every session of the account, so
+ * the learner is signed out here too and logs in again with the new password.
+ */
+export function useConfirmPasswordReset() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ token, password }: NewPasswordForm & { token: string }) =>
+      apiRequest('/auth/password-reset/confirm', z.undefined(), {
+        method: 'POST',
+        body: { token, password },
+      }),
+    onSuccess: () => {
+      queryClient.removeQueries({ predicate: (query) => isLearnerData(query.queryKey) });
+      queryClient.setQueryData(sessionKey, null);
+    },
   });
 }
 

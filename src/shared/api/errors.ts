@@ -16,6 +16,8 @@ export class ApiError extends Error {
   override readonly name = 'ApiError';
   readonly status: number;
   readonly code: ApiErrorCode;
+  /** The backend's machine-readable reason (`detail.code`, e.g. `premium_required`), if any. */
+  readonly reason: string | undefined;
   /** Field path (e.g. `email`, `profile.goal`) → message, from FastAPI 422 responses. */
   readonly fieldErrors: Readonly<Record<string, string>>;
 
@@ -23,13 +25,22 @@ export class ApiError extends Error {
     status: number,
     code: ApiErrorCode,
     message: string,
-    options: { fieldErrors?: Record<string, string>; cause?: unknown } = {},
+    options: { fieldErrors?: Record<string, string>; reason?: string; cause?: unknown } = {},
   ) {
     super(message, { cause: options.cause });
     this.status = status;
     this.code = code;
+    this.reason = options.reason;
     this.fieldErrors = options.fieldErrors ?? {};
   }
+}
+
+/** Why the plan blocks a request (402): a Premium-only episode or a used-up monthly allowance. */
+export type UpgradeReason = 'premium_required' | 'plan_limit_reached';
+
+export function upgradeReason(error: unknown): UpgradeReason | null {
+  if (!(error instanceof ApiError) || error.status !== 402) return null;
+  return error.reason === 'plan_limit_reached' ? 'plan_limit_reached' : 'premium_required';
 }
 
 /** The backend answered successfully but with a body that breaks the agreed contract. */

@@ -20,6 +20,8 @@ export interface ApiRequestOptions {
   /** Cancellation from the caller (TanStack Query passes one to every query function). */
   signal?: AbortSignal;
   timeoutMs?: number;
+  /** Lets the request outlive the page (e.g. saving state on `pagehide`); bodies up to 64 KB. */
+  keepalive?: boolean;
 }
 
 const DEFAULT_TIMEOUT_MS = 15_000;
@@ -64,7 +66,9 @@ function toApiError(status: number, body: unknown): ApiError {
 
   const { detail } = parsed.data;
   if (typeof detail === 'string') return new ApiError(status, code, detail);
-  if (!Array.isArray(detail)) return new ApiError(status, code, detail.message);
+  if (!Array.isArray(detail)) {
+    return new ApiError(status, code, detail.message, { reason: detail.code });
+  }
 
   // FastAPI request validation: loc is e.g. ["body", "profile", "goal"].
   const fieldErrors: Record<string, string> = {};
@@ -103,6 +107,7 @@ export async function apiRequest<T>(
       headers,
       body: serialiseBody(options.body),
       credentials: 'same-origin',
+      keepalive: options.keepalive,
       signal,
     });
   } catch (error) {

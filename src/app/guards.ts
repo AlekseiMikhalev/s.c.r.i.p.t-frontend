@@ -36,13 +36,17 @@ export function requireOnboarded(queryClient: QueryClient) {
   };
 }
 
-/** Welcome and sign-in: a signed-in learner goes where they were heading, or Home. */
+/**
+ * Welcome and sign-in: a signed-in learner goes where they were heading, or Home. The emailed
+ * password-reset link is the exception: it must open even in a browser that is still signed in.
+ */
 export function redirectIfSignedIn(queryClient: QueryClient) {
   return async ({ request }: LoaderFunctionArgs) => {
+    const params = new URL(request.url).searchParams;
+    if (params.get('mode') === 'reset' && params.has('token')) return null;
     const user = await currentUser(queryClient);
     if (!user) return null;
     if (!user.onboardingCompleted) return redirect(paths.onboarding('profile'));
-    const next = new URL(request.url).searchParams.get('next');
-    return redirect(safeRedirect(next, paths.home()));
+    return redirect(safeRedirect(params.get('next'), paths.home()));
   };
 }

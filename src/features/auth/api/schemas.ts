@@ -42,3 +42,9 @@ export type SignUpForm = z.infer<typeof signUpFormSchema>;
 
 export const resetFormSchema = z.object({ email });
 export type ResetForm = z.infer<typeof resetFormSchema>;
+
+/** The new password, chosen from the emailed reset link (`/signin?mode=reset&token=…`). */
+export const newPasswordFormSchema = z.object({
+  password: z.string().min(8, 'passwordTooShort').max(128, 'passwordTooLong'),
+});
+export type NewPasswordForm = z.infer<typeof newPasswordFormSchema>;

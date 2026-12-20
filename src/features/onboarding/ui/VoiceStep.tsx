@@ -173,7 +173,8 @@ export function VoiceStep() {
         {t('voice.progress', { current: index + 1, total: prompts.length })}
       </h2>
       <SpeakerLine
-        key={prompt.id}
+        // Keyed per question so its audio restarts; keys differ from the form's (same parent).
+        key={`line-${prompt.id}`}
         speaker={speaker}
         text={prompt.text}
         lang={assessment.lang}
@@ -183,7 +184,7 @@ export function VoiceStep() {
       {micMessage && <p className={styles.notice}>{micMessage}</p>}
 
       {typing ? (
-        <form key={prompt.id} className={styles.typed} noValidate onSubmit={sendTyped}>
+        <form key={`answer-${prompt.id}`} className={styles.typed} noValidate onSubmit={sendTyped}>
           <label className={styles.label} htmlFor={answerId}>
             {t('voice.answerLabel', { language })}
           </label>

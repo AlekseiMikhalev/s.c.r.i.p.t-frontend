@@ -17,6 +17,7 @@ import { paths } from '@/shared/lib/paths';
 import { useMicrophone } from '@/shared/media/useMicrophone';
 import { Backdrop } from '@/shared/ui/Backdrop';
 import { Button } from '@/shared/ui/Button';
+import { ErrorNotice } from '@/shared/ui/ErrorNotice';
 import {
   episodeQueryOptions,
   type PracticeAnswer,
@@ -282,9 +283,11 @@ export function PracticePage() {
           </div>
         )}
         {(answer.isError || completeStep.isError) && (
-          <p className={styles.alert} role="alert">
-            {t('error')}
-          </p>
+          <ErrorNotice
+            className={styles.alert}
+            error={answer.error ?? completeStep.error}
+            fallback={t('error')}
+          />
         )}
       </main>
     </div>

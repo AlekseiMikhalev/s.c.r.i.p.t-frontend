@@ -12,6 +12,7 @@ import { FeatureList } from '@/shared/ui/FeatureList';
 import { landingQueryOptions } from '../api/queries';
 import type { SessionUser } from '../api/schemas';
 import { authHref, parseAuthMode } from '../model/authMode';
+import { NewPasswordForm } from './NewPasswordForm';
 import { OAuthButtons } from './OAuthButtons';
 import { ResetForm } from './ResetForm';
 import { SignInForm } from './SignInForm';
@@ -27,6 +28,10 @@ export function SignInPage() {
 
   const mode = parseAuthMode(searchParams.get('mode'));
   const next = searchParams.get('next');
+  /** One-time token from the emailed reset link: the learner now chooses a new password. */
+  const resetToken = mode === 'reset' ? searchParams.get('token') : null;
+  /** The backend sends the browser here when Google or Apple sign-in fails or is cancelled. */
+  const oauthFailed = searchParams.get('error') === 'oauth';
   const locale = i18n.resolvedLanguage ?? 'en';
   const language = languageName(landing.targetLanguage, locale, { inSentence: true });
 
@@ -83,6 +88,11 @@ export function SignInPage() {
         </div>
 
         <section className={styles.card} aria-labelledby="auth-title">
+          {oauthFailed && (
+            <p className={styles.notice} role="alert">
+              {t('errors.oauthFailed')}
+            </p>
+          )}
           {mode === 'signin' && (
             <>
               <h1 id="auth-title" className={styles.title}>
@@ -112,9 +122,9 @@ export function SignInPage() {
           {mode === 'reset' && (
             <>
               <h1 id="auth-title" className={styles.title}>
-                {t('reset.title')}
+                {t(resetToken ? 'newPassword.title' : 'reset.title')}
               </h1>
-              <ResetForm />
+              {resetToken ? <NewPasswordForm token={resetToken} /> : <ResetForm />}
               <p className={styles.switch}>
                 <Link to={authHref('signin', next)}>{t('reset.back')}</Link>
               </p>

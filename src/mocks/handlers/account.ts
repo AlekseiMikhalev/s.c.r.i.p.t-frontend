@@ -26,12 +26,23 @@ function email() {
   return db.session.accounts.find((account) => account.user.id === userId)?.email ?? '';
 }
 
+function isTimeZone(name: string): boolean {
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: name });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 const settings = () => ({ email: email(), ...db.account.settings });
 
 /** Applies a partial update; returns an error message for the first invalid field. */
 function update(body: unknown): string | null {
   if (typeof body !== 'object' || body === null) return 'body';
-  const { preferences, reminder } = body as Partial<Record<keyof AccountSettings, unknown>>;
+  const { preferences, reminder, timeZone } = body as Partial<
+    Record<keyof AccountSettings, unknown>
+  >;
   const next = structuredClone(db.account.settings);
   if (preferences !== undefined) {
     const p = preferences as Partial<AccountSettings['preferences']>;
@@ -48,6 +59,10 @@ function update(body: unknown): string | null {
     if (r.enabled !== undefined && typeof r.enabled !== 'boolean') return 'enabled';
     if (r.time !== undefined && !TIME.test(r.time)) return 'time';
     next.reminder = { ...next.reminder, ...r };
+  }
+  if (timeZone !== undefined) {
+    if (typeof timeZone !== 'string' || !isTimeZone(timeZone)) return 'timeZone';
+    next.timeZone = timeZone;
   }
   db.account.settings = next;
   return null;

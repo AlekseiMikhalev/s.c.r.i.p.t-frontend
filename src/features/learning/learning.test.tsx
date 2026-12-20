@@ -101,6 +101,26 @@ describe('Vocabulary review', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Your answer wasn’t saved.');
     expect(card('viaje')).toBeVisible();
   });
+
+  it('offers the plans when the free allowance of reviews is used up', async () => {
+    server.use(
+      http.post('*/me/vocabulary/:wordId/reviews', () =>
+        HttpResponse.json(
+          { detail: { code: 'plan_limit_reached', message: 'Monthly limit reached' } },
+          { status: 402 },
+        ),
+      ),
+    );
+    const { user } = await renderVocabulary();
+
+    await user.click(screen.getByRole('button', { name: 'Show answer' }));
+    await user.click(screen.getByRole('button', { name: 'Good (in 3 days)' }));
+
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('Upgrade to Premium to keep learning now');
+    expect(within(alert).getByRole('link', { name: 'See plans' })).toHaveAttribute('href', '/plan');
+    expect(card('viaje')).toBeVisible();
+  });
 });
 
 describe('Vocabulary collections', () => {

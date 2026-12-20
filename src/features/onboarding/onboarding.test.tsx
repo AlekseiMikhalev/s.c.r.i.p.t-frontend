@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { db } from '@/mocks/db';
 import { server } from '@/mocks/node';
 import { renderApp } from '@/test/render';
@@ -111,6 +111,29 @@ describe('Language profile step', () => {
     expect(db.session.user?.onboardingCompleted).toBe(true);
     expect(db.onboarding.profile.level).toBe('A1');
   });
+
+  it('records the learner’s time zone, and still finishes if that fails', async () => {
+    const zone = vi
+      .spyOn(Intl.DateTimeFormat.prototype, 'resolvedOptions')
+      .mockReturnValue({ timeZone: 'Europe/Madrid' } as Intl.ResolvedDateTimeFormatOptions);
+    const first = await renderStep('/onboarding/profile');
+    await first.user.click(screen.getByRole('button', { name: 'Skip setup' }));
+    await waitFor(() => {
+      expect(first.router.state.location.pathname).toBe('/home');
+    });
+    zone.mockRestore();
+    expect(db.account.settings.timeZone).toBe('Europe/Madrid');
+    first.unmount();
+
+    server.use(
+      http.patch('*/me/settings', () => HttpResponse.json({ detail: 'Down' }, { status: 503 })),
+    );
+    const second = await renderStep('/onboarding/profile');
+    await second.user.click(screen.getByRole('button', { name: 'Skip setup' }));
+    await waitFor(() => {
+      expect(second.router.state.location.pathname).toBe('/home');
+    });
+  });
 });
 
 describe('Voice assessment step', () => {
@@ -134,6 +157,7 @@ describe('Voice assessment step', () => {
   });
 
   it('takes typed answers when the browser cannot record, then shows the level', async () => {
+    const consoleError = vi.spyOn(console, 'error');
     const { user } = await renderStep('/onboarding/voice');
 
     await user.click(screen.getByRole('button', { name: 'Start voice assessment' }));
@@ -164,6 +188,12 @@ describe('Voice assessment step', () => {
       'href',
       '/onboarding/preferences',
     );
+    // React reports sibling elements that share a key (each question re-keys its line and form).
+    expect(consoleError).not.toHaveBeenCalledWith(
+      expect.stringContaining('same key'),
+      ...([expect.anything()] as unknown[]),
+    );
+    consoleError.mockRestore();
   });
 
   it('can be skipped for now', async () => {

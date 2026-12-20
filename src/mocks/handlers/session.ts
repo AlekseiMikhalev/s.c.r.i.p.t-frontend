@@ -85,6 +85,29 @@ export const sessionHandlers = [
   }),
 
   /*
+   * The emailed link carries a one-time token. The mock accepts any token except `expired`
+   * (to show the 400), and, like the backend, ends the session.
+   */
+  http.post(api('/auth/password-reset/confirm'), async ({ request }) => {
+    await delay();
+    const { token, password } = (await request.json()) as { token?: unknown; password?: unknown };
+    if (typeof password !== 'string' || password.length < 8) {
+      return HttpResponse.json(
+        { detail: [{ loc: ['body', 'password'], msg: 'Too short', type: 'string_too_short' }] },
+        { status: 422 },
+      );
+    }
+    if (typeof token !== 'string' || token === 'expired') {
+      return HttpResponse.json(
+        { detail: { code: 'invalid_token', message: 'This link has expired' } },
+        { status: 400 },
+      );
+    }
+    db.session.user = null;
+    return new HttpResponse(null, { status: 204 });
+  }),
+
+  /*
    * The real backend answers with the provider's consent URL (accounts.google.com, …) and
    * finishes sign-in on its callback. The mock signs the demo learner in at once and sends the
    * browser straight to `next`.

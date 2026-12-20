@@ -45,6 +45,7 @@ const merge = (settings: Settings, update: SettingsUpdate): Settings => ({
   ...settings,
   preferences: { ...settings.preferences, ...update.preferences },
   reminder: { ...settings.reminder, ...update.reminder },
+  timeZone: update.timeZone ?? settings.timeZone,
 });
 
 /** Saves part of the settings, optimistically; reverts if the server refuses. */

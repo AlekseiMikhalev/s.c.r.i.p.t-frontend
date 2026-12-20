@@ -81,3 +81,9 @@
   background: var(--glass-border);
   content: '';
 }
+
+.alert a {
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 2px;
+}

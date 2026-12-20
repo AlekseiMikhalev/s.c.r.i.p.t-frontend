@@ -12,7 +12,18 @@
       "body": "Please try again. If it keeps happening, reload the page."
     },
     "reload": "Reload page",
-    "goHome": "Go to Home"
+    "goHome": "Go to Home",
+    "upgrade": {
+      "premium_required": {
+        "title": "This episode is part of Premium",
+        "body": "Your free plan includes the first episode of every series. Upgrade to keep watching."
+      },
+      "plan_limit_reached": {
+        "title": "You’ve used this month’s free allowance",
+        "body": "Upgrade to Premium to keep learning now, or continue when your allowance renews next month."
+      },
+      "seePlans": "See plans"
+    }
   },
   "locale": {
     "label": "Interface language"

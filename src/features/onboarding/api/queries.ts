@@ -83,11 +83,30 @@ export function useFinishVoiceAssessment() {
   });
 }
 
-/** Marks onboarding done (also used by "Skip setup"); the session then lets the learner in. */
+/**
+ * Tells the backend the learner's time zone, so streaks, "today" and reminders follow their day
+ * rather than UTC. Best effort: setup must not fail because of it.
+ */
+async function sendTimeZone(): Promise<void> {
+  const { timeZone } = Intl.DateTimeFormat().resolvedOptions();
+  try {
+    await apiRequest('/me/settings', z.unknown(), { method: 'PATCH', body: { timeZone } });
+  } catch {
+    // The default (UTC) stays; the learner can still use the app.
+  }
+}
+
+/**
+ * Marks onboarding done (also used by "Skip setup"); the session then lets the learner in.
+ * Every new account passes through here, so it is also where the time zone is recorded.
+ */
 export function useCompleteOnboarding() {
   const setSession = useSetSession();
   return useMutation({
-    mutationFn: () => apiRequest('/me/onboarding/complete', sessionUserSchema, { method: 'POST' }),
+    mutationFn: async () => {
+      await sendTimeZone();
+      return apiRequest('/me/onboarding/complete', sessionUserSchema, { method: 'POST' });
+    },
     onSuccess: setSession,
   });
 }

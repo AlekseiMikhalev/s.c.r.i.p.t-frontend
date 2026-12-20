@@ -11,12 +11,12 @@ import {
   Mic,
   RefreshCw,
 } from 'lucide-react';
-import type { CSSProperties, ReactNode } from 'react';
+import { type CSSProperties, type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 import { PageTitle } from '@/shared/ui/PageTitle';
 import { plansQueryOptions, subscriptionQueryOptions } from '../api/queries';
-import type { PortalFlow, Subscription } from '../api/schemas';
+import type { Plan, PortalFlow, Subscription } from '../api/schemas';
 import { billingReturn, formatDate } from '../model/billing';
 import panel from './Panel.module.css';
 import { PlanCard } from './PlanCard';
@@ -35,16 +35,33 @@ const PORTAL_ACTIONS: { flow: PortalFlow; icon: ReactNode }[] = [
   { flow: 'manage', icon: <RefreshCw /> },
 ];
 
+const WEBHOOK_POLL_MS = 2_000;
+const WEBHOOK_WAIT_MS = 30_000;
+
+const isPaidPlan = (plans: readonly Plan[], planId: string | undefined) =>
+  plans.some((plan) => plan.id === planId && plan.price.amount > 0);
+
 /** Subscription & usage: the current plan, this month's usage, plan choice and billing. */
 export function SubscriptionPage() {
   const { t, i18n } = useTranslation('account');
-  const { data: subscription } = useSuspenseQuery(subscriptionQueryOptions());
   const { data: plans } = useSuspenseQuery(plansQueryOptions());
   const [params] = useSearchParams();
   const returned = billingReturn(params);
+  const [arrivedAt] = useState(() => Date.now());
+  const { data: subscription } = useSuspenseQuery({
+    ...subscriptionQueryOptions(),
+    // Back from Stripe Checkout: the plan changes when Stripe's webhook reaches the backend,
+    // which can be a few seconds after the redirect. Refresh until it shows, for up to 30 s.
+    refetchInterval: ({ state }) =>
+      returned === 'checkoutSuccess' &&
+      !isPaidPlan(plans, state.data?.planId) &&
+      Date.now() - arrivedAt < WEBHOOK_WAIT_MS
+        ? WEBHOOK_POLL_MS
+        : false,
+  });
   const billing = useBillingActions();
   const plan = plans.find((candidate) => candidate.id === subscription.planId);
-  const paid = plan !== undefined && plan.price.amount > 0;
+  const paid = isPaidPlan(plans, subscription.planId);
 
   return (
     <div className={styles.page}>
