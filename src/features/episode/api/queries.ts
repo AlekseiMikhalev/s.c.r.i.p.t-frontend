@@ -108,6 +108,8 @@ export function useSavePosition(showId: string, episodeId: string) {
       apiRequest(`${episodePath(showId, episodeId)}/position`, z.undefined(), {
         method: 'PUT',
         body: { positionSeconds: Math.floor(positionSeconds) },
+        // Often sent as the learner leaves (route change, tab closed); keepalive lets it finish.
+        keepalive: true,
       }),
   });
 }

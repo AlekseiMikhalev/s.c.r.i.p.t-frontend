@@ -250,4 +250,53 @@ describe('Password reset', () => {
       await screen.findByRole('heading', { level: 1, name: 'Log in to your account' }),
     ).toBeVisible();
   });
+
+  it('sets a new password from the emailed link, even in a signed-in browser', async () => {
+    // Signed in: the link must still open instead of bouncing to Home.
+    const { user } = renderApp('/signin?mode=reset&token=a-one-time-reset-token');
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Choose a new password' }),
+    ).toBeVisible();
+    await user.type(screen.getByLabelText('Password (at least 8 characters)'), 'short');
+    await user.click(screen.getByRole('button', { name: 'Save new password' }));
+    expect(screen.getByText('Use at least 8 characters.')).toBeVisible();
+
+    await user.clear(screen.getByLabelText('Password (at least 8 characters)'));
+    await user.type(screen.getByLabelText('Password (at least 8 characters)'), 'a-new-password');
+    await user.click(screen.getByRole('button', { name: 'Save new password' }));
+
+    expect(await screen.findByRole('status')).toHaveTextContent(
+      'Your password has been changed. Log in with your new password.',
+    );
+    expect(db.session.user).toBeNull();
+    await user.click(screen.getByRole('link', { name: 'Log in' }));
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Log in to your account' }),
+    ).toBeVisible();
+  });
+
+  it('explains an expired link and offers a new one', async () => {
+    const { user } = await renderSignIn('/signin?mode=reset&token=expired');
+
+    await user.type(screen.getByLabelText('Password (at least 8 characters)'), 'a-new-password');
+    await user.click(screen.getByRole('button', { name: 'Save new password' }));
+
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('This reset link has expired or was already used.');
+    await user.click(screen.getByRole('link', { name: 'Request a new link' }));
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Reset your password' }),
+    ).toBeVisible();
+  });
+});
+
+describe('Social sign-in failure', () => {
+  it('says so when the provider sends the learner back with an error', async () => {
+    await renderSignIn('/signin?error=oauth');
+
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Signing in with Google or Apple didn’t work. Try again or use your email.',
+    );
+  });
 });

@@ -12,6 +12,7 @@ const AUTH_ERROR_CODES = [
   'credentials',
   'emailTaken',
   'rateLimited',
+  'resetLinkInvalid',
   'generic',
 ] as const;
 export type AuthErrorCode = (typeof AUTH_ERROR_CODES)[number];
@@ -59,6 +60,9 @@ export function formErrorCode(error: unknown): AuthErrorCode | null {
       return 'emailTaken';
     case 'rate_limited':
       return 'rateLimited';
+    case 'bad_request':
+      // The only 400 the auth endpoints send: a reset link that is used, expired or unknown.
+      return error.reason === 'invalid_token' ? 'resetLinkInvalid' : 'generic';
     case 'validation':
       // Shown next to the fields instead.
       return Object.keys(error.fieldErrors).length > 0 ? null : 'generic';

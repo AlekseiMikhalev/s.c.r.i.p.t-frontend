@@ -180,6 +180,36 @@ describe('Cinematic player', () => {
     });
   });
 
+  it('saves the position when the tab is closed mid-play', async () => {
+    const { user } = await renderEpisode('watch');
+
+    await user.click(screen.getByRole('button', { name: 'Play' }));
+    seekTo(1320);
+    window.dispatchEvent(new Event('pagehide'));
+
+    await waitFor(() => {
+      expect(db.catalog.progress.get(KEY)).toBeCloseTo(0.5, 1);
+    });
+  });
+
+  it('explains a Premium-only episode and offers the plans', async () => {
+    server.use(
+      http.get('*/shows/:showId/episodes/:episodeId/script', () =>
+        HttpResponse.json(
+          { detail: { code: 'premium_required', message: 'Premium includes every episode' } },
+          { status: 402 },
+        ),
+      ),
+    );
+    renderApp(`${EPISODE}/watch`);
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'This episode is part of Premium' }),
+    ).toBeVisible();
+    expect(screen.getByRole('link', { name: 'See plans' })).toHaveAttribute('href', '/plan');
+    expect(screen.queryByRole('button', { name: 'Reload page' })).not.toBeInTheDocument();
+  });
+
   it('moves on to practice at the end of the episode', async () => {
     const { user, router } = await renderEpisode('watch');
 
@@ -224,6 +254,25 @@ describe('Interactive practice', () => {
       expect(router.state.location.pathname).toBe(`${EPISODE}/decide`);
     });
     expect(db.episodes.completedSteps.get(KEY)?.has('practice')).toBe(true);
+  });
+
+  it('offers the plans when the free practice allowance is used up', async () => {
+    server.use(
+      http.post('*/shows/:showId/episodes/:episodeId/practice/:turnId/answers', () =>
+        HttpResponse.json(
+          { detail: { code: 'plan_limit_reached', message: 'Monthly limit reached' } },
+          { status: 402 },
+        ),
+      ),
+    );
+    const { user } = await renderEpisode('practice');
+
+    const suggestions = screen.getByRole('list', { name: 'Suggested replies' });
+    await user.click(within(suggestions).getByRole('button', { name: /Me gusta viajar\./ }));
+
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('Upgrade to Premium to keep learning now');
+    expect(within(alert).getByRole('link', { name: 'See plans' })).toHaveAttribute('href', '/plan');
   });
 
   it('types a reply when the browser cannot record, and can try again', async () => {

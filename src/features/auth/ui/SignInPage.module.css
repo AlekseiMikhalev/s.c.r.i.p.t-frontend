@@ -137,3 +137,12 @@
     width: min(100%, 620px);
   }
 }
+
+.notice {
+  margin: 0;
+  padding: 12px 18px;
+  border-left: 3px solid var(--color-notification);
+  border-radius: var(--radius-sm);
+  background: var(--color-scrim);
+  color: var(--color-text);
+}

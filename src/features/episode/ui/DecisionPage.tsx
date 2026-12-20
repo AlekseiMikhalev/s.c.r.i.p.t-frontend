@@ -15,6 +15,7 @@ import { useNavigate, useParams } from 'react-router';
 import { paths } from '@/shared/lib/paths';
 import { Backdrop } from '@/shared/ui/Backdrop';
 import { Button } from '@/shared/ui/Button';
+import { ErrorNotice } from '@/shared/ui/ErrorNotice';
 import { decisionQueryOptions, episodeQueryOptions, useChooseOption } from '../api/queries';
 import type { DecisionOption } from '../api/schemas';
 import styles from './DecisionPage.module.css';
@@ -144,9 +145,7 @@ export function DecisionPage() {
             </section>
           )}
           {choose.isError && (
-            <p className={styles.alert} role="alert">
-              {t('error')}
-            </p>
+            <ErrorNotice className={styles.alert} error={choose.error} fallback={t('error')} />
           )}
         </form>
       </main>

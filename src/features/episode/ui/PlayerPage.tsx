@@ -16,6 +16,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { paths } from '@/shared/lib/paths';
 import { Button } from '@/shared/ui/Button';
+import { ErrorNotice } from '@/shared/ui/ErrorNotice';
 import {
   episodeQueryOptions,
   scriptQueryOptions,
@@ -70,19 +71,24 @@ export function PlayerPage() {
   const lang = episode.contentLanguage;
   const canFullscreen = typeof document !== 'undefined' && document.fullscreenEnabled;
 
-  // Remember where the learner stopped: on pause and when leaving the player.
+  // Remember where the learner stopped: on pause, when leaving the player and when the tab is
+  // closed or hidden (the request is sent with keepalive, so it survives the page).
   const { mutate: save } = savePosition;
   const playedRef = useRef(false);
   useEffect(() => {
     if (playing) playedRef.current = true;
     else if (playedRef.current) save(timeRef.current);
   }, [playing, save, timeRef]);
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    const saveOnExit = () => {
       if (playedRef.current) save(timeRef.current);
-    },
-    [save, timeRef],
-  );
+    };
+    window.addEventListener('pagehide', saveOnExit);
+    return () => {
+      window.removeEventListener('pagehide', saveOnExit);
+      saveOnExit();
+    };
+  }, [save, timeRef]);
 
   const closeWord = () => {
     setTermId(null);
@@ -228,9 +234,11 @@ export function PlayerPage() {
             }}
           />
           {completeStep.isError && (
-            <p className={styles.alert} role="alert">
-              {t('error')}
-            </p>
+            <ErrorNotice
+              className={styles.alert}
+              error={completeStep.error}
+              fallback={t('error')}
+            />
           )}
 
           <div className={styles.controls}>

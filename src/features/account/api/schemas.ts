@@ -16,11 +16,14 @@ export const settingsSchema = z.object({
     offlineMode: z.boolean(),
   }),
   reminder: z.object({ enabled: z.boolean(), time: z.string().regex(/^\d{2}:\d{2}$/) }),
+  /** IANA time zone; the backend uses it for streaks, "today" and reminder times. */
+  timeZone: z.string().min(1),
 });
 export type Settings = z.infer<typeof settingsSchema>;
 export interface SettingsUpdate {
   preferences?: Partial<Settings['preferences']>;
   reminder?: Partial<Settings['reminder']>;
+  timeZone?: string;
 }
 
 /** Amounts are in the currency's minor unit (cents), as Stripe sends them. */

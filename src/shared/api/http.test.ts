@@ -1,8 +1,8 @@
 import { http, HttpResponse } from 'msw';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { server } from '@/mocks/node';
-import { ApiContractError, ApiError } from './errors';
+import { ApiContractError, ApiError, upgradeReason } from './errors';
 import { apiRequest, apiUrl, CSRF_HEADER } from './http';
 
 const itemSchema = z.object({ id: z.string() });
@@ -104,8 +104,36 @@ describe('apiRequest', () => {
     );
     await expect(apiRequest('/items/1', itemSchema)).rejects.toMatchObject({
       code: 'not_found',
+      reason: 'gone',
       message: 'Episode removed',
     });
+  });
+
+  it('tells the two plan blocks (402) apart by their reason', async () => {
+    const blocked = async (detail: unknown) => {
+      server.use(
+        http.get('*/api/v1/items/1', () => HttpResponse.json({ detail }, { status: 402 })),
+      );
+      return upgradeReason(await apiRequest('/items/1', itemSchema).catch((e: unknown) => e));
+    };
+
+    expect(await blocked({ code: 'plan_limit_reached', message: 'Limit' })).toBe(
+      'plan_limit_reached',
+    );
+    expect(await blocked({ code: 'premium_required', message: 'Premium' })).toBe(
+      'premium_required',
+    );
+    expect(await blocked('Upgrade required')).toBe('premium_required');
+    expect(upgradeReason(new ApiError(404, 'not_found', 'Missing'))).toBeNull();
+    expect(upgradeReason(new Error('boom'))).toBeNull();
+  });
+
+  it('can let a request outlive the page', async () => {
+    server.use(http.put('*/api/v1/position', () => new HttpResponse(null, { status: 204 })));
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    await apiRequest('/position', z.undefined(), { method: 'PUT', body: {}, keepalive: true });
+    expect(fetchSpy.mock.calls[0]?.[1]).toMatchObject({ keepalive: true });
+    fetchSpy.mockRestore();
   });
 
   it('maps FastAPI 422 validation errors to field errors', async () => {

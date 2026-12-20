@@ -9,7 +9,8 @@
     "reminder": {
       "enabled": true,
       "time": "18:00"
-    }
+    },
+    "timeZone": "UTC"
   },
   "plans": [
     {

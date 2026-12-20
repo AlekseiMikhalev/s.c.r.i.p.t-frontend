@@ -156,6 +156,21 @@ describe('Subscription & usage', () => {
     expect(leaveApp).not.toHaveBeenCalled();
   });
 
+  it('refreshes the plan until Stripe’s webhook has upgraded it', async () => {
+    db.account.subscription.planId = 'free';
+    await renderSubscription('/plan?checkout=success');
+    expect(screen.getByRole('region', { name: 'Your plan' })).toHaveTextContent('Free');
+
+    // The webhook lands a moment after the learner is back.
+    db.account.subscription.planId = 'premium';
+    await waitFor(
+      () => {
+        expect(screen.getByRole('region', { name: 'Your plan' })).toHaveTextContent('Premium');
+      },
+      { timeout: 5_000 },
+    );
+  });
+
   it('leaves for Stripe Checkout', async () => {
     server.use(
       http.post('*/billing/checkout-session', () =>

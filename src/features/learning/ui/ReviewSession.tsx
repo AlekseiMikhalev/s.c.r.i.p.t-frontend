@@ -2,6 +2,7 @@ import { Check, CheckCheck, PartyPopper, Waves, X } from 'lucide-react';
 import { type ReactNode, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, ButtonLink } from '@/shared/ui/Button';
+import { ErrorNotice } from '@/shared/ui/ErrorNotice';
 import { useReviewWord } from '../api/queries';
 import { RATINGS, type Rating, type Word } from '../api/schemas';
 import { formatInDays, upcomingReviews, wordListParam } from '../model/vocabulary';
@@ -123,9 +124,7 @@ export function ReviewSession({ queue, words, lang }: ReviewSessionProps) {
       )}
 
       {review.isError && (
-        <p className={styles.error} role="alert">
-          {t('review.failed')}
-        </p>
+        <ErrorNotice className={styles.error} error={review.error} fallback={t('review.failed')} />
       )}
       <p className="visually-hidden" role="status">
         {t('review.remaining', { count: queue.length })}

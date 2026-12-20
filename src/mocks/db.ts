@@ -28,6 +28,8 @@ export interface AccountSettings {
     offlineMode: boolean;
   };
   reminder: { enabled: boolean; time: string };
+  /** IANA name; day boundaries (streaks, "today") and reminder times use it. */
+  timeZone: string;
 }
 
 interface ReviewSchedule {
