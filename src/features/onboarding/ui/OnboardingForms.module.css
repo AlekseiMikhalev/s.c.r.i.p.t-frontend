@@ -25,7 +25,6 @@
   padding: 0 60px 0 64px;
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-pill);
-  appearance: none;
   background: var(--glass-bg);
   color: var(--color-text);
   font: inherit;
@@ -33,8 +32,8 @@
   cursor: pointer;
 }
 
-.select option {
-  background: var(--color-surface);
+.select select::picker-icon {
+  display: none; /* this select draws its own chevron */
 }
 
 .selectIcon,

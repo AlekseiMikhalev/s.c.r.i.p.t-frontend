@@ -41,10 +41,6 @@
   backdrop-filter: var(--glass-blur);
 }
 
-.localeSelect option {
-  background: var(--color-surface);
-}
-
 .main {
   display: grid;
   max-width: var(--page-max);

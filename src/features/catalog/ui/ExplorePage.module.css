@@ -132,10 +132,6 @@
   backdrop-filter: var(--glass-blur);
 }
 
-.level option {
-  background: var(--color-bg);
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

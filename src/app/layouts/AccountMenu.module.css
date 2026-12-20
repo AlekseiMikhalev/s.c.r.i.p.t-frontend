@@ -104,10 +104,6 @@
   color: var(--color-text);
 }
 
-.select option {
-  background: var(--color-bg);
-}
-
 @media (width <= 760px) {
   .name,
   .chevron {

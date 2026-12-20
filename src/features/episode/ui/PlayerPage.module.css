@@ -55,10 +55,6 @@
   cursor: pointer;
 }
 
-.select option {
-  background: var(--color-surface);
-}
-
 .iconButton {
   display: inline-grid;
   width: 52px;
